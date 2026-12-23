@@ -105,7 +105,7 @@
   function stop() {
     playing = false; clearInterval(timer);
     $('play').textContent = '[ PLAY ]'; $('play').classList.remove('on'); $('play').setAttribute('aria-pressed', 'false');
-    $('playhead').style.display = 'none'; $('grid').classList.remove('passB'); setLamp('P'); status();
+    $('playhead').style.display = 'none'; setLamp('P'); posTick = 0; updateViews(0, true); status();
   }
   function setTempo(bpm) {
     bpm = Math.max(60, Math.min(200, bpm | 0 || 120));
@@ -129,7 +129,7 @@
     posTick = Math.max(0, anchorTick + (ctx.currentTime - (ctx.outputLatency || 0) - anchorTime) / tickSec());
     const li = refLane(), pa = E.passAt(pat, li, Math.floor(posTick), cycles), g = E.laneGeom(pat, li);
     setLamp(pa.kind);
-    $('grid').classList.toggle('passB', pa.kind !== 'P');
+    updateViews(Math.floor(posTick), false);
     const ph = $('playhead'), tr = document.querySelector('.track');
     if (tr) {
       const frac = (pa.offset % g.len) / g.len, lw = tr.getBoundingClientRect().left - $('grid').getBoundingClientRect().left;
@@ -171,37 +171,93 @@
     const next = (later.length ? later[0] : len + (hits.find(h => h.sound === hit.sound) || hit).t) - hit.t;
     return Math.max(0, Math.min(nat, next / g.res));
   }
+  // What each lane shows: pass A as written, or the pass it is playing right now.
+  // While playing, a lane on a flipped pass draws that pass and marks what differs from A.
+  const SHORT_ROLE = ['K', 'Sn', 'H', 'R', 'T', 'Sh', 'Tx'];
+  const views = Array.from({ length: NL }, () => ({ kind: 'P', key: 'P' }));
+  let showB = false;
+  function viewFor(li, T) {
+    const g = E.laneGeom(pat, li), L = pat.mobius.lanes[li];
+    if (L.anchor || !Object.keys(pat.rows[li].steps).length) return { kind: 'P', key: 'P' };
+    if (playing) {
+      const pa = E.passAt(pat, li, T, cycles), barOff = Math.floor(pa.offset / g.len);
+      const si = cycles[li].segs.indexOf(pa.seg);
+      return { kind: pa.kind, seg: pa.seg, barOff, nBars: Math.max(1, Math.round(pa.seg.len / g.len)), key: pa.kind + ':' + si + ':' + barOff };
+    }
+    if (showB && !L.anchor) {
+      const seg = cycles[li].segs.find(x => x.kind !== 'P');
+      if (seg) return { kind: seg.kind, seg, barOff: 0, nBars: Math.max(1, Math.round(seg.len / g.len)), key: 'show:' + seg.kind };
+    }
+    return { kind: 'P', key: 'P' };
+  }
+  const diamond = (cls, color, x, sz, top, extra = '') => `<div class="${cls}" style="--c:${color};left:calc(${x}% - ${sz * 0.36}px);top:${top - sz * 0.36}px;width:${sz * 0.72}px;height:${sz * 0.72}px"${extra}></div>`;
   function drawLane(li) {
-    const { tr, gh, rs, lb, el } = laneEls[li], g = E.laneGeom(pat, li), n = g.n, L = pat.mobius.lanes[li];
+    const { tr, gh, rs, lb, el } = laneEls[li], g = E.laneGeom(pat, li), n = g.n, L = pat.mobius.lanes[li], v = views[li];
+    const onB = v.kind !== 'P';
     el.classList.toggle('anch', L.anchor);
+    el.classList.toggle('onB', onB);
     lb.querySelector('[data-a=L]').classList.toggle('on', L.anchor);
     lb.querySelector('[data-a=M]').classList.toggle('on', mutes.has(li));
     lb.querySelector('[data-a=S]').classList.toggle('on', solos.has(li));
-    rs.textContent = pat.rows[li].res + ' · s' + (sel[li] + 1);
+    rs.textContent = onB ? 'B \u00b7 ' + KIND[v.kind] + (v.nBars > 1 ? ' \u00b7 bar ' + (v.barOff + 1) + '/' + v.nBars : '') : pat.rows[li].res + ' \u00b7 s' + (sel[li] + 1);
     const A = E.baseHits(pat, li);
     let html = '';
     for (let i = 0; i < n; i++) html += `<div class="st ${i % 4 === 0 ? 'b' : ''}" style="left:${(i + 0.5) / n * 100}%"></div>`;
-    for (const h of A) {
-      const sz = 7 + h.velocity / 127 * 9, x = (h.t / g.res + 0.5) / n * 100, ring = ringSteps(li, h, A, g.len);
-      if (ring > 0.6) html += `<div class="tr" style="left:${x}%;width:${ring / n * 100}%"></div>`;
-      html += `<div class="hit ${h.accent ? 'acc' : ''}" style="left:calc(${x}% - ${sz * 0.36}px);top:${20 - sz * 0.36}px;width:${sz * 0.72}px;height:${sz * 0.72}px"></div>`;
+    const xOf = t => (t / g.res + 0.5) / n * 100;
+    if (!onB) {
+      for (const h of A) {
+        const sz = 7 + h.velocity / 127 * 9, ring = ringSteps(li, h, A, g.len);
+        if (ring > 0.6) html += `<div class="tr" style="left:${xOf(h.t)}%;width:${ring / n * 100}%"></div>`;
+        html += diamond('hit' + (h.accent ? ' acc' : ''), COLORS[li], xOf(h.t), sz, 20);
+      }
+    } else {
+      // the bar of the flipped pass that is playing, compared hit by hit with pass A
+      const off = v.barOff * g.len;
+      const B = v.seg.hits.filter(h => h.t >= off && h.t < off + g.len).map(h => ({ ...h, t: h.t - off }));
+      const aAt = new Map(A.map(h => [h.t, h])), bAt = new Set(B.map(h => h.t));
+      v.changed = B.length !== A.length || B.some(h => { const a = aAt.get(h.t); return !a || h.layer || h.sound !== li || a.velocity !== h.velocity || a.accent !== h.accent || a.gate !== h.gate; });
+      for (const h of B) {
+        const a = aAt.get(h.t), eff = x => x.velocity + (x.accent ? 20 : 0), sz = 7 + Math.min(127, eff(h)) / 127 * 9;
+        let cls = 'hit';
+        if (!a || h.layer) cls += ' new';
+        else if (h.sound !== li) cls += ' swap';
+        if (a && Math.abs(eff(a) - eff(h)) >= 6) html += diamond('was', COLORS[li], xOf(h.t), 7 + Math.min(127, eff(a)) / 127 * 9, 20, ' title="was this loud on pass A"');
+        const ring = ringSteps(li, h, B, g.len);
+        if (ring > 0.6) html += `<div class="tr" style="--c:${COLORS[h.sound]};left:${xOf(h.t)}%;width:${ring / n * 100}%"></div>`;
+        html += diamond(cls, COLORS[h.sound], xOf(h.t), sz, 20, h.sound !== li ? ` title="plays the ${ROLES[h.sound]} sound"` : '');
+        if (h.sound !== li) html += `<div class="sw" style="--c:${COLORS[h.sound]};left:${xOf(h.t)}%">${SHORT_ROLE[h.sound]}</div>`;
+      }
+      for (const a of A) if (!bAt.has(a.t)) html += `<div class="gone" style="left:${xOf(a.t)}%" title="moved away on this pass">\u00d7</div>`;
     }
+    if (onB && !v.changed) rs.textContent += ' \u00b7 same';
     tr.innerHTML = html;
-    // ghost row: the first flipped pass of the cycle
-    const seg = cycles[li].segs.find(s => s.kind !== 'P');
+    // ghost row: the other side of the strip (pass B while A plays, pass A while B plays)
     let gHtml = '', lab = '';
     const empty = !Object.keys(pat.rows[li].steps).length;
-    if (seg && !L.anchor && !empty) {
-      for (const h of seg.hits) {
-        if (h.t >= g.len) continue;
-        const sz = 5 + h.velocity / 127 * 7, x = (h.t / g.res + 0.5) / n * 100;
-        gHtml += `<div class="gh" style="--c:${COLORS[h.sound]};left:calc(${x}% - ${sz * 0.36}px);top:${8 - sz * 0.36}px;width:${sz * 0.72}px;height:${sz * 0.72}px" title="${ROLES[h.sound]}"></div>`;
-      }
-      lab = 'B ' + KIND[seg.kind] + (seg.len !== g.len ? ' · ' + (+(seg.len / E.barTicks(pat)).toFixed(2)) + ' bars' : '');
-    } else if (L.anchor && !empty) lab = 'anchored';
+    if (onB) {
+      for (const h of A) gHtml += diamond('gh', COLORS[li], xOf(h.t), 5 + h.velocity / 127 * 7, 8);
+      lab = 'A as written';
+    } else {
+      const seg = cycles[li].segs.find(x => x.kind !== 'P');
+      if (seg && !L.anchor && !empty) {
+        for (const h of seg.hits) if (h.t < g.len) gHtml += diamond('gh', COLORS[h.sound], xOf(h.t), 5 + h.velocity / 127 * 7, 8, ` title="${ROLES[h.sound]}"`);
+        lab = 'B ' + KIND[seg.kind] + (seg.len !== g.len ? ' \u00b7 ' + (+(seg.len / E.barTicks(pat)).toFixed(2)) + ' bars' : '');
+      } else if (L.anchor && !empty) lab = 'anchored';
+    }
     gh.innerHTML = `<span class="glab">${lab}</span>` + gHtml;
   }
-  function drawAll() { for (let li = 0; li < NL; li++) drawLane(li); }
+  // Recomputes every lane's view; redraws only lanes whose view changed, and flashes a
+  // lane at the moment it twists.
+  function updateViews(T, force) {
+    for (let li = 0; li < NL; li++) {
+      const v = viewFor(li, T), old = views[li];
+      if (!force && v.key === old.key) continue;
+      const twisted = playing && old.kind !== v.kind && Object.keys(pat.rows[li].steps).length && !pat.mobius.lanes[li].anchor;
+      views[li] = v; drawLane(li);
+      if (twisted && (v.changed || old.changed)) { const el = laneEls[li].el; el.classList.remove('twist'); void el.offsetWidth; el.classList.add('twist'); }
+    }
+  }
+  function drawAll() { updateViews(Math.floor(posTick), true); }
 
   function bindTrack(li, tr) {
     let drag = null;
@@ -209,6 +265,7 @@
     tr.addEventListener('pointerdown', ev => {
       if (ev.button !== 0) return;
       const s = stepAt(ev), steps = pat.rows[li].steps;
+      if (views[li].kind !== 'P') say(ROLES[li] + ' is showing pass B. Your edit changes pass A, the written pattern, and pass B follows.');
       const existed = !!steps[s];
       if (!existed) steps[s] = E.makeStep(100);
       drag = { s, y: ev.clientY, v0: steps[s].velocity, moved: false, existed };
@@ -358,6 +415,8 @@
       const bar = E.barTicks(pat);
       parts.push(`BAR <b>${Math.floor(T / bar) + 1}</b>`, `STEP <b>${Math.floor((T % bar) / E.STEP16) + 1}</b>`, `PASS <b>${pa.kind === 'P' ? 'A' : 'B'}</b> ${KIND[pa.kind]}`);
     } else parts.push('Press [ PLAY ] or Space. Arrow keys change preset.');
+    const onB = views.map((v, i) => v.kind !== 'P' && v.changed ? ROLES[i] : null).filter(Boolean);
+    if (onB.length) parts.push(`ON B <b>${onB.join(', ')}</b>`);
     parts.push(`<span>${E.describe(pat)}</span>`);
     if (msg) parts.push(`<span id="msg">${msg}</span>`);
     $('status').innerHTML = parts.map(p => p.startsWith('<span') ? p : `<span>${p}</span>`).join('');
@@ -375,6 +434,7 @@
     if (restore()) { afterChange(true); say('Restored your last session.'); } else loadPreset(+$('preset').options[0].value);
     drawPools();
     $('play').onclick = () => playing ? stop() : start();
+    $('showB').onclick = () => { showB = !showB; $('showB').classList.toggle('on', showB); $('showB').setAttribute('aria-pressed', String(showB)); say(showB ? 'Showing pass B: rings mark new hits, \u00d7 marks hits that moved away, dashed outlines show the old loudness.' : 'Showing pass A.'); updateViews(0, true); status(); };
     const menuOrder = () => [...$('preset').options].map(o => +o.value);
     const step = d => { const o = menuOrder(), k = o.indexOf(presetIdx); loadPreset(o[(k + d + o.length) % o.length]); };
     $('prev').onclick = () => step(-1);

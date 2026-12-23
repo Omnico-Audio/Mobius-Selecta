@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2
+
+You can now see what changed on every flipped pass.
+
+- While playing, each lane draws the pass it is playing. On pass B it marks what differs from pass A: a ring around a new hit, × where a hit moved away, a dashed outline showing the old loudness, and a letter above a hit that plays another lane's sound (in that lane's colour). The ghost row then shows pass A.
+- A lane flashes when it twists, and its label says which pass it is on, for example "B · backwards · bar 2/3". A lane whose pass B sounds the same says "same".
+- The status line lists the lanes that are changed right now.
+- [show B] previews pass B in the grid while stopped.
+- Editing a lane while it shows pass B changes pass A, the written pattern, and says so.
+
 ## 0.2.1
 
 - The wordmark reads MÖBIUS_SELECTA, with the umlaut.

@@ -64,7 +64,16 @@ input[type=number]::-webkit-inner-spin-button{display:none}
 .gh{position:absolute;top:8px;border:1px solid var(--c);transform:rotate(45deg);pointer-events:none;opacity:.8}
 .tr{position:absolute;top:19px;height:2px;background:repeating-linear-gradient(90deg,var(--c) 0 2px,transparent 2px 5px);opacity:.55;pointer-events:none}
 .ghost .glab{position:absolute;right:100%;top:0;margin-right:18px;font-size:10px;color:var(--mute);white-space:nowrap}
-.grid.passB .track{opacity:.45}.grid.passB .ghost .gh{opacity:1}
+.lane.onB .track{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.lane.onB .rs{color:var(--acc)}
+.hit.new{box-shadow:0 0 0 1.5px var(--bg),0 0 0 3px var(--acc)}
+.hit.swap{outline:1px solid var(--bg)}
+.was{position:absolute;border:1px dashed var(--c);transform:rotate(45deg);opacity:.75;pointer-events:none}
+.sw{position:absolute;top:1px;transform:translateX(-50%);font-size:9px;line-height:1;color:var(--c);pointer-events:none}
+.gone{position:absolute;top:11px;transform:translateX(-50%);font-size:13px;line-height:1;color:var(--mute);pointer-events:none}
+@keyframes twistband{from{background:color-mix(in srgb,var(--acc) 30%,transparent)}}
+@keyframes twistlab{from{color:var(--ink)}}
+.lane.twist .track{animation:twistband .6s ease-out}.lane.twist .rs{animation:twistlab .6s ease-out}
 #playhead{position:absolute;top:18px;bottom:0;width:1px;background:var(--acc);pointer-events:none;display:none}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:10px;font-size:11px;color:var(--mute)}
 @media(max-width:720px){.grid{--lw:120px}.lname{gap:5px;padding-right:8px}.rs{display:none}.lb button[data-a=prev],.lb button[data-a=next]{display:none}.ghost .glab{display:none}}
@@ -103,7 +112,7 @@ input[type=number]::-webkit-inner-spin-button{display:none}
 <body>
 <div class="wrap">
   <div class="bar">
-    <span class="brand">MÖBIUS_SELECTA</span><span class="ver">0.2.1 sketch</span>
+    <span class="brand">MÖBIUS_SELECTA</span><span class="ver">0.2.2 sketch</span>
     <button id="play" aria-pressed="false" title="Play or stop (Space)">[ PLAY ]</button>
     <input id="bpm" type="number" min="60" max="200" value="120" aria-label="Tempo" title="Tempo in beats per minute"><span class="ver">BPM</span>
     <label class="ctl" title="Swing on 8th-note pairs: 50 is straight">SWING <input id="swing" type="range" min="50" max="66" value="50"><span id="swingV"></span></label>
@@ -128,7 +137,9 @@ input[type=number]::-webkit-inner-spin-button{display:none}
     <div id="playhead"></div>
   </section>
   <div class="foot">
-    <span>diamond size = velocity · ringed = accent · hollow row = pass B · dotted trail = how long it rings</span>
+    <span>diamond size = velocity · ringed = accent · hollow row = the other pass · dotted trail = how long it rings</span>
+    <span>on pass B: <span style="color:var(--acc)">ring</span> = new hit · × = moved away · dashed = old loudness · letter = plays another lane’s sound</span>
+    <button id="showB" aria-pressed="false" title="Show pass B in the grid while stopped, with what changed marked">[show B]</button>
     <span class="sp"></span>
     <span>click = hit on/off · drag up/down = velocity (Shift = fine) · right-click = accent</span>
   </div>
