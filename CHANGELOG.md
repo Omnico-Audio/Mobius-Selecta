@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4
+
+- The placeholder Texture sounds are tonal instead of filtered noise: glass chime, kalimba, beating shimmer, pre-swell, low hum and bubble. They measure as pure tones (spectral flatness about 0), where the old texture hissed.
+- The recording drop box says what the plugin will do: analyse a recording of up to 30 minutes and pick out sounds for each lane, Texture included.
+
 ## 0.2.3
 
 Hits you place yourself now go through the Möbius treatment with everything else.

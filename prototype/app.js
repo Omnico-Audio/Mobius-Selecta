@@ -45,7 +45,18 @@
   function makeBuf(sr, secs, fn) { const n = Math.floor(sr * secs), b = ctx.createBuffer(1, n, sr); fn(b.getChannelData(0), sr, n); return b; }
   function normalize(buf, db) { const d = buf.getChannelData(0); let m = 1e-9; for (let i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i])); const g = Math.pow(10, db / 20) / m; for (let i = 0; i < d.length; i++) d[i] *= g; return buf; }
   const ROLE_DB = [-2, -6, -11, -9, -9, -13, -15];
-  const SYN_LEN = [0.5, 0.35, 0.18, 0.08, 0.9, 0.22, 2.6];
+  const SYN_LEN = [0.5, 0.35, 0.18, 0.08, 0.9, 0.22, 0.7];
+  // Texture voices: glass chime, kalimba, beating shimmer, pre-swell, low hum, bubble.
+  // Each is a few sine partials with its own envelope, so nothing hisses.
+  const partials = (d, sr, n, f, P, attack) => { for (let i = 0; i < n; i++) { const t = i / sr; let s = 0; for (const [m, a, dk] of P) s += a * Math.sin(6.2832 * f * m * t) * Math.exp(-t / dk); d[i] = s * Math.min(1, t / attack); } };
+  const TEXTURE = [
+    (d, sr, n) => partials(d, sr, n, 1046.5, [[1, 1, 0.45], [2.76, 0.35, 0.2], [5.4, 0.12, 0.09]], 0.004),
+    (d, sr, n) => partials(d, sr, n, 523.25, [[1, 1, 0.35], [3.01, 0.3, 0.12], [5.97, 0.08, 0.05]], 0.002),
+    (d, sr, n) => { for (let i = 0; i < n; i++) { const t = i / sr; d[i] = (Math.sin(6.2832 * 1318.5 * t) + Math.sin(6.2832 * 1324.5 * t) + 0.5 * Math.sin(6.2832 * 1977.8 * t)) * Math.min(1, t / 0.04) * Math.exp(-t / 0.35); } },
+    (d, sr, n) => { const up = 0.32; for (let i = 0; i < n; i++) { const t = i / sr, env = t < up ? Math.pow(t / up, 2) : Math.exp(-(t - up) / 0.03); d[i] = (Math.sin(6.2832 * 659.3 * t) + 0.4 * Math.sin(6.2832 * 988 * t)) * env; } },
+    (d, sr, n) => { let ph = 0; for (let i = 0; i < n; i++) { const t = i / sr, f = 110 * (1 + 0.004 * Math.sin(6.2832 * 5 * t)); ph += 6.2832 * f / sr; d[i] = (Math.sin(ph) + 0.45 * Math.sin(1.5 * ph) + 0.2 * Math.sin(2 * ph)) * Math.min(1, t / 0.06) * Math.exp(-t / 0.4); } },
+    (d, sr, n) => { let ph = 0; for (let i = 0; i < n; i++) { const t = i / sr, f = 380 + 620 * (1 - Math.exp(-t / 0.035)); ph += 6.2832 * f / sr; d[i] = Math.sin(ph) * Math.min(1, t / 0.002) * Math.exp(-t / 0.09); } },
+  ];
   const SYN_GEN = [
     (v, sr) => makeBuf(sr, 0.5, (d, sr, n) => { let ph = 0; const f0 = 44 + v * 5, f1 = 150 + v * 22, dk = 0.16 + v * 0.03; for (let i = 0; i < n; i++) { const t = i / sr, f = f0 + (f1 - f0) * Math.exp(-t / 0.03); ph += 6.2832 * f / sr; d[i] = Math.sin(ph) * Math.exp(-t / dk) + (t < 0.004 ? (1 - t / 0.004) * 0.4 : 0); } }),
     (v, sr) => makeBuf(sr, 0.35, (d, sr, n) => { const r = lcg(11 + v); let lp = 0, prev = 0; for (let i = 0; i < n; i++) { const t = i / sr, w = r(); lp += (w - lp) * (0.35 + v * 0.06); const hp = lp - prev; prev = lp; d[i] = hp * 1.6 * Math.exp(-t / (0.09 + v * 0.015)) + Math.sin(6.2832 * (178 + v * 14) * t) * 0.7 * Math.exp(-t / 0.05); } }),
@@ -53,7 +64,8 @@
     (v, sr) => makeBuf(sr, 0.08, (d, sr, n) => { const r = lcg(31 + v); for (let i = 0; i < n; i++) { const t = i / sr; d[i] = Math.sin(6.2832 * (1650 + v * 140) * t) * Math.exp(-t / 0.012) + Math.sin(6.2832 * (520 + v * 40) * t) * 0.5 * Math.exp(-t / 0.018) + r() * 0.5 * Math.exp(-t / 0.002); } }),
     (v, sr) => makeBuf(sr, 0.9, (d, sr, n) => { const f = 290 + v * 45, P = [[1, 1, 0.35], [2.76, 0.55, 0.18], [5.4, 0.3, 0.09], [8.93, 0.14, 0.05]]; for (let i = 0; i < n; i++) { const t = i / sr; let s = 0; for (const [m, a, dk] of P) s += a * Math.sin(6.2832 * f * m * t) * Math.exp(-t / dk); d[i] = s * Math.min(1, t / 0.0015); } }),
     (v, sr) => makeBuf(sr, 0.22, (d, sr, n) => { const r = lcg(41 + v); let a = 0; const at = 0.012 + v * 0.004, dk = 0.05 + v * 0.012; for (let i = 0; i < n; i++) { const t = i / sr, w = r(); const h = w - a; a = w * 0.6; d[i] = h * Math.min(1, t / at) * Math.exp(-Math.max(0, t - at) / dk) * (0.7 + 0.3 * Math.sin(6.2832 * 38 * t)); } }),
-    (v, sr) => makeBuf(sr, 2.6, (d, sr, n) => { const r = lcg(53 + v); let lp = 0; for (let i = 0; i < n; i++) { const t = i / sr, w = r(); const c = 0.02 + 0.06 * (0.5 + 0.5 * Math.sin(6.2832 * (0.6 + v * 0.15) * t)); lp += (w - lp) * c; d[i] = lp * 3 * Math.min(1, t / 0.7) * Math.exp(-Math.max(0, t - 0.9) / 0.6); } }),
+    // Texture: six short tonal colours, no broadband noise (placeholder until a recording is loaded).
+    (v, sr) => makeBuf(sr, 1.0, (d, sr, n) => TEXTURE[v](d, sr, n)),
   ];
   function ensureAudio() {
     if (ctx) return;
