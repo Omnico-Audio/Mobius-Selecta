@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<title>Mobius Selecta sketch</title>
+<meta name="claude:search" content="Mobius Selecta: a browser sketch of a drum sequencer whose loop comes back flipped on every other pass, like a Möbius strip. Edit a 7-lane step grid; a ghost row under each lane shows pass B. Choose a pass cycle (Möbius, back-and-forth, upside-back, all four, layer) and which things flip per lane: velocity, lane (kick becomes hat), rests (hits move into the gaps), back (time mirror), ring length and gaps on a note-value ladder.">
+<style>
+:root{color-scheme:dark;--bg:#070807;--panel:#0D0E0B;--ink:#E8E6DA;--ink2:#BDBBAF;--mute:#6A6B60;--faint:#1A1B17;--beat:#34362E;--track:#171814;--acc:#C79BE8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:6px 2px;min-height:32px;font-size:12px;color:var(--mute);cursor:pointer;white-space:nowrap}
+button:hover{color:var(--ink)}button.hi{color:var(--ink)}button.on{color:var(--acc)}button:disabled{opacity:.35;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:1px solid var(--acc);outline-offset:2px}
+select{background:none;border:0;color:var(--ink);font-size:13px;padding:4px 2px;min-height:32px;appearance:none;cursor:pointer}
+select option{background:var(--bg);color:var(--ink)}
+input[type=number]{background:none;border:0;border-bottom:1px solid var(--faint);width:5ch;padding:2px 0;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{display:none}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 34px}
+.sp{flex:1}
+.lab{font-size:11px;letter-spacing:.08em;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:720px){.wrap{padding:16px}}
+
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;min-height:32px}
+.brand{font-weight:700;font-size:15px}
+.ver{font-size:11px;color:var(--mute)}
+#bpm{font-size:22px;font-weight:500;width:3.4ch;border:0}
+#play{color:var(--ink)}#play.on{color:var(--acc)}
+#preset{width:240px;max-width:100%}
+.ctl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+.ctl input[type=range]{width:90px;-webkit-appearance:none;appearance:none;height:16px;background:transparent}
+.ctl input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--track);border-radius:4px}
+.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:12px;margin-top:-4px;background:var(--ink)}
+.ctl input[type=range]::-moz-range-track{height:4px;background:var(--track)}.ctl input[type=range]::-moz-range-thumb{width:2px;height:12px;background:var(--ink);border:0;border-radius:0}
+#lamp{font-size:12px;letter-spacing:.04em;color:var(--mute);min-width:9ch;text-align:right}
+#lamp.b{color:var(--acc)}
+#family{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 200px}
+#status{font-size:11px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 6px;min-height:18px}
+#status b{color:var(--ink);font-weight:500}
+#msg{color:var(--ink2)}
+
+.grid{position:relative;margin-top:4px;--lw:300px}
+.nums{position:relative;height:18px;margin-left:var(--lw)}
+.nums div{position:absolute;top:0;width:24px;margin-left:-12px;text-align:center;font-size:10px;color:var(--mute)}
+.nums div.b{color:var(--ink2)}
+.lane{display:flex;align-items:stretch}
+.lname{width:var(--lw);flex:none;display:flex;align-items:center;gap:8px;padding-right:18px;height:40px}
+.mk{width:6px;height:6px;background:var(--c);flex:none}
+.nm{font-size:13px;color:var(--ink2);white-space:nowrap}
+.lane.anch .nm::after{content:' \2693';font-size:11px;color:var(--mute)}
+.rs{font-size:11px;color:var(--mute);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb{white-space:nowrap;display:flex}
+.lb button{padding:4px 2px;min-height:28px;font-size:11px;min-width:14px;text-align:center}
+.tracks{position:relative;flex:1}
+.track{position:relative;height:40px;cursor:pointer;touch-action:none;overflow:hidden}
+.ghost{position:relative;height:16px;pointer-events:none}
+.st{position:absolute;top:20px;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;background:var(--faint)}
+.st.b{background:var(--beat)}
+.hit{position:absolute;background:var(--c);transform:rotate(45deg);pointer-events:none}
+.hit.acc{box-shadow:0 0 0 1px var(--bg),0 0 0 2px var(--c)}
+.gh{position:absolute;top:8px;border:1px solid var(--c);transform:rotate(45deg);pointer-events:none;opacity:.8}
+.tr{position:absolute;top:19px;height:2px;background:repeating-linear-gradient(90deg,var(--c) 0 2px,transparent 2px 5px);opacity:.55;pointer-events:none}
+.ghost .glab{position:absolute;right:100%;top:0;margin-right:18px;font-size:10px;color:var(--mute);white-space:nowrap}
+.grid.passB .track{opacity:.45}.grid.passB .ghost .gh{opacity:1}
+#playhead{position:absolute;top:18px;bottom:0;width:1px;background:var(--acc);pointer-events:none;display:none}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:10px;font-size:11px;color:var(--mute)}
+@media(max-width:720px){.grid{--lw:120px}.lname{gap:5px;padding-right:8px}.rs{display:none}.lb button[data-a=prev],.lb button[data-a=next]{display:none}.ghost .glab{display:none}}
+
+.mob{margin-top:22px;border-top:1px solid var(--faint);padding-top:16px}
+.mrowline{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:32px}
+.mrowline .lab{width:120px}
+.chips{display:flex;flex-wrap:wrap;gap:2px 10px}
+.matrix{display:grid;grid-template-columns:110px repeat(7,minmax(64px,1fr));gap:0 6px;margin-top:10px;align-items:center}
+.matrix .hd{font-size:10px;letter-spacing:.08em;color:var(--mute);padding:4px 0}
+.matrix .ln{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}
+.matrix button{text-align:left;min-height:28px;padding:2px 0}
+@media(max-width:820px){.matrix{grid-template-columns:72px repeat(7,minmax(48px,1fr));font-size:11px}}
+
+.macros{display:flex;flex-direction:column;gap:22px;margin-top:24px;border-top:1px solid var(--faint);padding-top:20px}
+.mrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.mac{display:flex;flex-direction:column;gap:8px}
+.mac .hd{display:flex;justify-content:space-between;align-items:baseline}
+.mac .v{font-size:15px;white-space:nowrap}
+.mac input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:18px;background:transparent;margin:0;cursor:ew-resize;touch-action:pan-y}
+.mac input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--acc) var(--a),var(--track) var(--a))}
+.mac input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--acc) var(--a),var(--track) var(--a))}
+.mac input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:14px;margin-top:-4px;background:var(--ink);border:0}
+.mac input[type=range]::-moz-range-thumb{width:2px;height:14px;background:var(--ink);border:0;border-radius:0}
+@media(max-width:720px){.mrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}}
+
+.kit{margin-top:30px;border-top:1px solid var(--faint);padding-top:18px}
+#drop{border:1px dashed var(--beat);padding:14px 16px;margin-top:10px;font-size:12px;color:var(--mute)}
+#drop b{color:var(--ink2);font-weight:500}
+#pools{display:flex;flex-direction:column;gap:2px;margin-top:12px}
+.pool{display:grid;grid-template-columns:6px 80px minmax(0,1fr);align-items:center;gap:6px 12px;min-height:34px}
+.pool .chips button{padding:4px 5px;min-height:26px}
+.pool .chips button[aria-current]{background:var(--acc);color:#000}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span class="brand">MOBIUS_SELECTA</span><span class="ver">0.1 sketch</span>
+    <button id="play" aria-pressed="false" title="Play or stop (Space)">[ PLAY ]</button>
+    <input id="bpm" type="number" min="60" max="200" value="120" aria-label="Tempo" title="Tempo in beats per minute"><span class="ver">BPM</span>
+    <label class="ctl" title="Swing on 8th-note pairs: 50 is straight">SWING <input id="swing" type="range" min="50" max="66" value="50"><span id="swingV"></span></label>
+    <span class="sp"></span>
+    <label class="ctl" title="The seed decides which hits flip when TWIST is below 100%, where rests land, and chance rolls">SEED <input id="seed" type="number" value="1234" style="width:7ch;font-size:13px;color:var(--ink)"></label>
+    <button id="random" title="Pick a new seed">[Random]</button>
+    <span id="lamp" title="Which pass is playing: A as written, B flipped">pass ▲ A</span>
+  </div>
+  <div class="bar">
+    <button id="prev" aria-label="Previous preset" title="Previous preset (left arrow)">[‹]</button>
+    <select id="preset" aria-label="Preset"></select>
+    <button id="next" aria-label="Next preset" title="Next preset (right arrow)">[›]</button>
+    <span id="family"></span>
+    <button id="reload" title="Load this preset again, losing your edits">[Reset]</button>
+    <button id="clear" title="Clear every step in every lane">[Clear]</button>
+  </div>
+  <div id="status"><span>Press [ PLAY ] or Space. Arrow keys change preset.</span></div>
+
+  <section class="grid" id="grid" aria-label="Pattern grid">
+    <div class="nums" id="nums"></div>
+    <div id="lanes"></div>
+    <div id="playhead"></div>
+  </section>
+  <div class="foot">
+    <span>diamond size = velocity · ringed = accent · hollow row = pass B · dotted trail = how long it rings</span>
+    <span class="sp"></span>
+    <span>click = hit on/off · drag up/down = velocity (Shift = fine) · right-click = accent</span>
+  </div>
+
+  <section class="mob" aria-label="Möbius">
+    <div class="mrowline"><span class="lab">CYCLE</span><div class="chips" id="cycle"></div></div>
+    <div class="mrowline"><span class="lab">TWIST EVERY</span><div class="chips" id="every"></div><span class="sp"></span><span class="lab" style="width:auto">LANE PAIRS</span><div class="chips" id="table"></div></div>
+    <div class="matrix" id="matrix"></div>
+    <p class="foot" id="warn" style="margin:8px 0 0"></p>
+  </section>
+
+  <section class="macros" aria-label="Macros"><div class="mrow" id="macros"></div></section>
+
+  <section class="kit">
+    <div class="bar"><span class="lab">KIT</span><span class="ver">synth kit · 6 sounds per lane</span></div>
+    <div id="pools"></div>
+    <div id="drop"><b>[+] Drop a long recording</b> · comes with the plugin: the shared recording analyser fills each lane from a recording</div>
+  </section>
+</div>
+<script>/*ENGINE*/</script>
+<script>/*PRESETS*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

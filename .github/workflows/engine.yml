@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: engine checks
+on: [push, pull_request]
+jobs:
+  sketch-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Engine checks and golden events
+        run: node tests/engine_check.mjs
+      - name: Generated page is up to date
+        run: |
+          node tools/build_prototype.mjs
+          git diff --exit-code prototype/index.html
