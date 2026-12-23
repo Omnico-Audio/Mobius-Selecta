@@ -112,7 +112,7 @@ input[type=number]::-webkit-inner-spin-button{display:none}
 <body>
 <div class="wrap">
   <div class="bar">
-    <span class="brand">MÖBIUS_SELECTA</span><span class="ver">0.2.4 sketch</span>
+    <span class="brand">MÖBIUS_SELECTA</span><span class="ver">0.2.5 sketch</span>
     <button id="play" aria-pressed="false" title="Play or stop (Space)">[ PLAY ]</button>
     <input id="bpm" type="number" min="60" max="200" value="120" aria-label="Tempo" title="Tempo in beats per minute"><span class="ver">BPM</span>
     <label class="ctl" title="Swing on 8th-note pairs: 50 is straight">SWING <input id="swing" type="range" min="50" max="66" value="50"><span id="swingV"></span></label>
@@ -154,11 +154,12 @@ input[type=number]::-webkit-inner-spin-button{display:none}
   <section class="macros" aria-label="Macros"><div class="mrow" id="macros"></div></section>
 
   <section class="kit">
-    <div class="bar"><span class="lab">KIT</span><span class="ver">synth kit · 6 sounds per lane</span></div>
+    <div class="bar"><span class="lab">KIT</span><span class="ver">synth kit · 6 sounds per lane · Texture s1 is a recorded sample</span></div>
     <div id="pools"></div>
     <div id="drop"><b>[+] Drop a long recording</b> · comes with the plugin: drop a recording of up to 30 minutes and the shared analyser picks out the sounds that suit each lane, Texture included. Until then the lanes use the placeholder synth kit.</div>
   </section>
 </div>
+<script>/*TEXTURE*/</script>
 <script>/*ENGINE*/</script>
 <script>/*LIBRARY*/</script>
 <script>/*PRESETS*/</script>

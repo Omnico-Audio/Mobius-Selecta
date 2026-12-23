@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.5
+
+- Texture can play a recorded sample: when `prototype/samples/texture.mp3` is present, the build inlines it and it becomes Texture's **rec** sound (s1), with the tonal voices on s2 to s6. It is peak-normalised to sit behind the drums, and a new texture hit fades out the previous one so long tails don't pile up.
+- Ring trails follow each sound's real length.
+- Samples are kept out of the repository (`prototype/samples/` is ignored) until their owner decides to add them.
+
 ## 0.2.4
 
 - The placeholder Texture sounds are tonal instead of filtered noise: glass chime, kalimba, beating shimmer, pre-swell, low hum and bubble. They measure as pure tones (spectral flatness about 0), where the old texture hissed.

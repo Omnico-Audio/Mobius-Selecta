@@ -14,7 +14,8 @@
   const sel = Array(NL).fill(0), mutes = new Set(), solos = new Set();
   let ctx = null, master = null, kit = null;
   let playing = false, timer = null, anchorTime = 0, anchorTick = 0, schedTick = 0;
-  const lastHat = { v: null };
+  const lastHat = { v: null }, lastTex = { v: null };
+  const HAS_REC = typeof window.MOBIUS_TEXTURE === 'string' && window.MOBIUS_TEXTURE.startsWith('data:audio');
 
   // ---------------------------------------------------------------- state
   const clone = o => JSON.parse(JSON.stringify(o));
@@ -74,6 +75,21 @@
     comp.threshold.value = -10; comp.ratio.value = 3; comp.attack.value = 0.003; comp.release.value = 0.15;
     master = ctx.createGain(); master.gain.value = 0.9; master.connect(comp); comp.connect(ctx.destination);
     kit = SYN_GEN.map((g, li) => Array.from({ length: 6 }, (_, v) => normalize(g(v, ctx.sampleRate), ROLE_DB[li] - v * 0.6)));
+    // Texture s1 is the recorded texture sample when the page carries one; the tonal
+    // voices move to s2-s6. Until it decodes, s1 plays the first tonal voice.
+    if (HAS_REC) {
+      kit[6] = [kit[6][0], kit[6][0], kit[6][1], kit[6][2], kit[6][3], kit[6][4]];
+      try {
+        const bin = atob(window.MOBIUS_TEXTURE.split(',')[1]), bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        ctx.decodeAudioData(bytes.buffer).then(buf => {
+          // peak-normalise to -12 dBFS so it sits behind the drums like the other textures
+          let m = 1e-9; for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c); for (let i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i])); }
+          const g = Math.pow(10, -12 / 20) / m; for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] *= g; }
+          kit[6][0] = buf; drawAll();
+        }).catch(() => say('The texture sample could not be decoded in this browser; s1 plays a synth texture instead.'));
+      } catch (e) { /* keep the synth texture */ }
+    }
   }
   const FADE = 0.008; // every hit ends with an 8 ms linear fade, wherever it stops
   function playBuf(buf, when, vel, gate) {
@@ -94,8 +110,12 @@
     if (e.sound === 2 && lastHat.v && lastHat.v.end > t) { // closed hats cut each other, with the same fade
       try { lastHat.v.g.gain.cancelScheduledValues(t); lastHat.v.g.gain.setValueAtTime(lastHat.v.g.gain.value || 0.5, t); lastHat.v.g.gain.linearRampToValueAtTime(0, t + FADE); } catch (x) { /* already ended */ }
     }
+    if (e.sound === 6 && lastTex.v && lastTex.v.end > t) { // a new texture hit fades out the last one
+      try { lastTex.v.g.gain.cancelScheduledValues(t); lastTex.v.g.gain.setValueAtTime(lastTex.v.g.gain.value || 0.3, t); lastTex.v.g.gain.linearRampToValueAtTime(0, t + 0.06); } catch (x) { /* already ended */ }
+    }
     const v = playBuf(kit[e.sound][sel[e.sound]], Math.max(ctx.currentTime + 0.002, t), e.vel, e.gate);
     if (e.sound === 2) lastHat.v = v;
+    if (e.sound === 6) lastTex.v = v;
   }
 
   // ---------------------------------------------------------------- transport
@@ -178,7 +198,8 @@
   }
   function ringSteps(li, hit, hits, len) {
     const g = E.laneGeom(pat, li), stepSec = g.res * tickSec();
-    const nat = SYN_LEN[hit.sound] * Math.min(1, hit.gate / 100) / stepSec;
+    const soundSec = kit && kit[hit.sound] ? kit[hit.sound][sel[hit.sound]].duration : (hit.sound === 6 && HAS_REC && sel[6] === 0 ? 6.4 : SYN_LEN[hit.sound]);
+    const nat = soundSec * Math.min(1, hit.gate / 100) / stepSec;
     const later = hits.filter(h => h.t > hit.t && h.sound === hit.sound).map(h => h.t);
     const next = (later.length ? later[0] : len + (hits.find(h => h.sound === hit.sound) || hit).t) - hit.t;
     return Math.max(0, Math.min(nat, next / g.res));
@@ -421,7 +442,7 @@
       d.innerHTML = `<span class="mk" style="background:${COLORS[li]}"></span><span class="nm">${role}</span><div class="chips"></div>`;
       const ch = d.querySelector('.chips');
       for (let v = 0; v < 6; v++) {
-        const b = document.createElement('button'); b.textContent = 's' + (v + 1); b.title = 'Use synth sound ' + (v + 1) + ' for ' + role + ' (click to hear it)';
+        const rec = li === 6 && v === 0 && HAS_REC; const b = document.createElement('button'); b.textContent = rec ? 'rec' : 's' + (v + 1); b.title = rec ? 'Use the recorded texture sample (click to hear it)' : 'Use synth sound ' + (v + 1) + ' for ' + role + ' (click to hear it)';
         if (sel[li] === v) b.setAttribute('aria-current', 'true');
         b.onclick = () => { sel[li] = v; save(); drawPools(); drawLane(li); audition(li); };
         ch.appendChild(b);
