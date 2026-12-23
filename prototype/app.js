@@ -365,16 +365,20 @@
 
   // ---------------------------------------------------------------- wiring
   function init() {
-    // Presets are grouped by family (the part of "Family › Sub-category" before the ›).
-    const groups = new Map();
-    PRESETS.forEach((p, i) => { const fam = (p.category || 'Demo').split('›')[0].trim(); if (!groups.has(fam)) groups.set(fam, []); groups.get(fam).push(i); });
+    // Presets are grouped by what pass B does; each option also names the style.
+    // Within a group: the one-idea demos first, then the styles in library order.
     const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    $('preset').innerHTML = [...groups].map(([fam, idx]) => `<optgroup label="${esc(fam)}">` + idx.map(i => `<option value="${i}">${esc(PRESETS[i].name)}</option>`).join('') + '</optgroup>').join('');
-    if (restore()) { afterChange(true); say('Restored your last session.'); } else loadPreset(0);
+    const groups = new Map(E.FUNCTIONS.map(f => [f, []]));
+    PRESETS.forEach((p, i) => groups.get(E.presetFunction(E.normalise(p))).push(i));
+    const style = p => (p.category || '').startsWith('Start here') ? 'demo' : (p.category || '').split('\u203a').pop().trim();
+    $('preset').innerHTML = [...groups].filter(([, idx]) => idx.length).map(([fn, idx]) => `<optgroup label="${esc(fn)}">` + idx.map(i => `<option value="${i}">${esc(PRESETS[i].name)} \u00b7 ${esc(style(PRESETS[i]))}</option>`).join('') + '</optgroup>').join('');
+    if (restore()) { afterChange(true); say('Restored your last session.'); } else loadPreset(+$('preset').options[0].value);
     drawPools();
     $('play').onclick = () => playing ? stop() : start();
-    $('prev').onclick = () => loadPreset(presetIdx - 1);
-    $('next').onclick = () => loadPreset(presetIdx + 1);
+    const menuOrder = () => [...$('preset').options].map(o => +o.value);
+    const step = d => { const o = menuOrder(), k = o.indexOf(presetIdx); loadPreset(o[(k + d + o.length) % o.length]); };
+    $('prev').onclick = () => step(-1);
+    $('next').onclick = () => step(1);
     $('preset').onchange = e => loadPreset(+e.target.value);
     $('reload').onclick = () => loadPreset(presetIdx);
     $('clear').onclick = () => { pat.rows.forEach(r => { r.steps = {}; }); say('Cleared every lane.'); afterChange(); };
@@ -385,8 +389,8 @@
     document.addEventListener('keydown', e => {
       if (e.target.closest && e.target.closest('input,select,textarea')) return;
       if (e.code === 'Space') { e.preventDefault(); playing ? stop() : start(); }
-      else if (e.key === 'ArrowLeft') loadPreset(presetIdx - 1);
-      else if (e.key === 'ArrowRight') loadPreset(presetIdx + 1);
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
     });
   }
   init();

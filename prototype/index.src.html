@@ -29,7 +29,7 @@ input[type=number]::-webkit-inner-spin-button{display:none}
 .ver{font-size:11px;color:var(--mute)}
 #bpm{font-size:22px;font-weight:500;width:3.4ch;border:0}
 #play{color:var(--ink)}#play.on{color:var(--acc)}
-#preset{width:280px;max-width:100%}
+#preset{width:360px;max-width:100%}
 .ctl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
 .ctl input[type=range]{width:90px;-webkit-appearance:none;appearance:none;height:16px;background:transparent}
 .ctl input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--track);border-radius:4px}
@@ -103,7 +103,7 @@ input[type=number]::-webkit-inner-spin-button{display:none}
 <body>
 <div class="wrap">
   <div class="bar">
-    <span class="brand">MOBIUS_SELECTA</span><span class="ver">0.2 sketch</span>
+    <span class="brand">MOBIUS_SELECTA</span><span class="ver">0.2.1 sketch</span>
     <button id="play" aria-pressed="false" title="Play or stop (Space)">[ PLAY ]</button>
     <input id="bpm" type="number" min="60" max="200" value="120" aria-label="Tempo" title="Tempo in beats per minute"><span class="ver">BPM</span>
     <label class="ctl" title="Swing on 8th-note pairs: 50 is straight">SWING <input id="swing" type="range" min="50" max="66" value="50"><span id="swingV"></span></label>

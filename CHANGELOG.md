@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- The preset menu is grouped by what pass B does instead of by genre: flipped (loud and soft, sounds swap, into the gaps, gaps mirrored, long and short), backwards, flipped and backwards, all four ways, and layered. Each preset's style is shown beside its name, and the arrow keys follow the menu order.
+
 ## 0.2
 
 A preset library that goes well beyond four-on-the-floor: 56 presets in nine families, each chosen for what its flipped pass does on a dance floor.

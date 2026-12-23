@@ -152,6 +152,7 @@ for (const pr of PRESETS) {
 for (const pr of PRESETS) {
   const p = E.normalise(pr), cyc = E.ROLES.map((_, i) => E.laneCycle(p, i));
   ok(!!pr.category && pr.category.includes('\u203a'), `${pr.name}: has a Family \u203a Sub-category`);
+  ok(E.FUNCTIONS.includes(E.presetFunction(p)), `${pr.name}: belongs to a function group`);
   const changed = cyc.some(c => { const a = c.segs.find(s => s.kind === 'P'), b = c.segs.find(s => s.kind !== 'P'); return a && b && JSON.stringify(a.hits.map(h => [h.t, h.sound, h.velocity, h.gate])) !== JSON.stringify(b.hits.map(h => [h.t, h.sound, h.velocity, h.gate])); });
   ok(p.mobius.cycle === 'same' || changed, `${pr.name}: pass B differs from pass A`);
   if (p.rows[0].steps[0]) {

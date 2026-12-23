@@ -371,11 +371,40 @@
     return null;
   }
 
+  // What pass B does, for grouping presets by function. Worked out from the settings,
+  // so a preset always sits where it sounds; a preset can name its group in fn when it
+  // uses several flips and one is the point.
+  const FUNCTIONS = ['Flipped · loud and soft', 'Flipped · sounds swap', 'Flipped · into the gaps', 'Flipped · gaps mirrored', 'Flipped · long and short', 'Backwards', 'Flipped and backwards', 'All four ways', 'Layered'];
+  function presetFunction(pat) {
+    if (pat.fn && FUNCTIONS.includes(pat.fn)) return pat.fn;
+    const m = pat.mobius;
+    if (m.cycle === 'backforth') return 'Backwards';
+    if (m.cycle === 'upsideback') return 'Flipped and backwards';
+    if (m.cycle === 'all4') return 'All four ways';
+    if (m.cycle === 'layer' || m.blend > 0) return 'Layered';
+    const ch = { vel: 0, lane: 0, rests: 0, gaps: 0, rings: 0 };
+    m.lanes.forEach((L, i) => {
+      if (L.anchor || !Object.keys(pat.rows[i].steps).length) return;
+      const a = laneVariant(pat, i, 'P').hits, b = laneVariant(pat, i, 'I').hits;
+      if (L.rests) ch.rests++;
+      if (L.gaps) ch.gaps++;
+      if (L.lane && b.some(h => h.sound !== i)) ch.lane++;
+      if (L.rings && a.some((h, k) => b[k] && b[k].gate !== h.gate)) ch.rings++;
+      if (L.vel !== 'off' && !L.rests && !L.gaps && a.some((h, k) => b[k] && b[k].velocity !== h.velocity)) ch.vel++;
+    });
+    if (ch.rests) return 'Flipped · into the gaps';
+    if (ch.gaps) return 'Flipped · gaps mirrored';
+    if (ch.lane) return 'Flipped · sounds swap';
+    if (ch.rings) return 'Flipped · long and short';
+    if (ch.vel) return 'Flipped · loud and soft';
+    return m.cycle === 'same' ? 'Layered' : 'Flipped · loud and soft';
+  }
+
   const api = {
     TPB, BAR, STEP16, ROLES, RES, LANE_TABLES, LADDER, LADDER_NAMES, CYCLES, CYCLE_NAMES, PURPOSE,
     hashRandom, hashKey, barTicks, makeStep, defaultLane, defaultMobius, emptyPattern, normalise, laneGeom, baseHits,
     flipVelocity, flipRings, flipLane, lanePartner, flipRests, ladderPos, mirrorGap, flipGaps, flipBack,
-    laneVariant, laneCycle, render, passAt, swingOffset, describe, backIsShift,
+    laneVariant, laneCycle, render, passAt, swingOffset, describe, backIsShift, FUNCTIONS, presetFunction,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MobiusEngine = api;
