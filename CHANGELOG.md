@@ -2,6 +2,7 @@
 
 ## 0.2.1
 
+- The wordmark reads MÖBIUS_SELECTA, with the umlaut.
 - The preset menu is grouped by what pass B does instead of by genre: flipped (loud and soft, sounds swap, into the gaps, gaps mirrored, long and short), backwards, flipped and backwards, all four ways, and layered. Each preset's style is shown beside its name, and the arrow keys follow the menu order.
 
 ## 0.2

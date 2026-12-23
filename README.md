@@ -1,5 +1,7 @@
 # Mobius Selecta
 
+Shown in its interface as **MÖBIUS_SELECTA**. File names, plugin IDs and the repository use the plain spelling "Mobius", because some hosts and file systems mishandle non-ASCII characters.
+
 A drum sequencer whose loop comes back changed. On pass A you hear what you wrote. On pass B the same phrase returns flipped, the way a line drawn along a Möbius strip comes back upside down. Part of the Omnico Audio Selecta family, alongside Pullup Selecta and Nodal Selecta. Accent colour: orchid `#C79BE8`.
 
 ## Status

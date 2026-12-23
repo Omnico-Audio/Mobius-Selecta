@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
-<title>Mobius Selecta sketch</title>
-<meta name="claude:search" content="Mobius Selecta: a browser sketch of a drum sequencer whose loop comes back flipped on every other pass, like a Möbius strip. Edit a 7-lane step grid; a ghost row under each lane shows pass B. Choose a pass cycle (Möbius, back-and-forth, upside-back, all four, layer) and which things flip per lane: velocity, lane (kick becomes hat), rests (hits move into the gaps), back (time mirror), ring length and gaps on a note-value ladder.">
+<title>Möbius Selecta sketch</title>
+<meta name="claude:search" content="Möbius Selecta (Mobius Selecta): a browser sketch of a drum sequencer whose loop comes back flipped on every other pass, like a Möbius strip. Edit a 7-lane step grid; a ghost row under each lane shows pass B. Choose a pass cycle (Möbius, back-and-forth, upside-back, all four, layer) and which things flip per lane: velocity, lane (kick becomes hat), rests (hits move into the gaps), back (time mirror), ring length and gaps on a note-value ladder.">
 <style>
 :root{color-scheme:dark;--bg:#070807;--panel:#0D0E0B;--ink:#E8E6DA;--ink2:#BDBBAF;--mute:#6A6B60;--faint:#1A1B17;--beat:#34362E;--track:#171814;--acc:#C79BE8}
 *{box-sizing:border-box;min-width:0}
@@ -103,7 +103,7 @@ input[type=number]::-webkit-inner-spin-button{display:none}
 <body>
 <div class="wrap">
   <div class="bar">
-    <span class="brand">MOBIUS_SELECTA</span><span class="ver">0.2.1 sketch</span>
+    <span class="brand">MÖBIUS_SELECTA</span><span class="ver">0.2.1 sketch</span>
     <button id="play" aria-pressed="false" title="Play or stop (Space)">[ PLAY ]</button>
     <input id="bpm" type="number" min="60" max="200" value="120" aria-label="Tempo" title="Tempo in beats per minute"><span class="ver">BPM</span>
     <label class="ctl" title="Swing on 8th-note pairs: 50 is straight">SWING <input id="swing" type="range" min="50" max="66" value="50"><span id="swingV"></span></label>
