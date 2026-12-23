@@ -4,13 +4,13 @@ A drum sequencer whose loop comes back changed. On pass A you hear what you wrot
 
 ## Status
 
-**Phase 0 sketch (0.1).** A single-page browser prototype to hear the idea before the C++ plugin is built. Its engine (`prototype/engine.js`) and tests (`tests/engine_check.mjs`, `tests/reference/events.json`) are the reference the Phase 1 C++ engine must match, event for event.
+**Phase 0 sketch (0.2).** A single-page browser prototype to hear the idea before the C++ plugin is built. Its engine (`prototype/engine.js`) and tests (`tests/engine_check.mjs`, `tests/reference/events.json`) are the reference the Phase 1 C++ engine must match, event for event.
 
 The plugin itself (VST3 and CLAP for Windows, macOS and Linux, built with JUCE) starts in Phase 1.
 
 ## Try the sketch
 
-Download `prototype/index.html` and open it in a browser, then press **[ PLAY ]** or Space. Arrow keys change preset.
+Download `prototype/index.html` and open it in a browser, then press **[ PLAY ]** or Space. Arrow keys change preset. The 56 presets are grouped into nine families, from breaks and trap to amapiano, dembow and 7/8 rachenitsa; hover the preset line for its notes.
 
 - Click a step to add or remove a hit; drag up or down to set its velocity (Shift for fine); right-click to accent it.
 - The hollow row under each lane shows pass B.
@@ -28,7 +28,7 @@ node tests/engine_check.mjs --update   # rewrite the golden events after an inte
 node tools/build_prototype.mjs         # rebuild prototype/index.html from its parts
 ```
 
-`prototype/index.html` is generated: edit `index.src.html`, `engine.js`, `presets.js` and `app.js`, then rebuild.
+`prototype/index.html` is generated: edit `index.src.html`, `engine.js`, `presets.js`, `app.js` and the genre library in `prototype/library/*.json`, then rebuild.
 
 ### Engine rules (shared with the Selecta family)
 

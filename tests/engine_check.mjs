@@ -84,6 +84,11 @@ for (const axis of [3, 3.5, 4, 4.5, 5]) for (const g of E.LADDER) {
   }
   p.mobius.cycle = 'mobius'; p.mobius.every = 2;
   ok(eq(E.laneCycle(p, 2).segs.map(s => s.kind), ['P', 'P', 'I', 'I']), 'twist every 2 passes');
+  p.mobius.every = 4; p.mobius.turn = true;
+  ok(eq(E.laneCycle(p, 2).segs.map(s => s.kind), ['P', 'P', 'P', 'I']), 'turnaround: flip only on the last pass of 4');
+  p.mobius.cycle = 'all4';
+  ok(eq(E.laneCycle(p, 2).segs.map(s => s.kind), ['P', 'P', 'P', 'R', 'P', 'P', 'P', 'I', 'P', 'P', 'P', 'RI']), 'turnaround with all four: each variant gets its own last pass');
+  p.mobius.turn = false; p.mobius.every = 1;
 }
 
 // ---- rendering doesn't depend on how the range is split, and chance depends on position only
@@ -114,12 +119,45 @@ for (const pr of PRESETS) {
   set(0, 'x..x...x..x.x...'); ok(E.backIsShift(p, 0) === null, 'rumba clave really changes when reversed');
 }
 
+// ---- movable back axis: son clave 3-2 mirrored about step 15 is exactly 2-3
+{
+  const p = E.emptyPattern();
+  for (const i of [0, 3, 6, 10, 12]) p.rows[3].steps[i] = E.makeStep(100);
+  p.mobius.cycle = 'backforth'; p.mobius.lanes[3].backAt = 14;
+  const B = E.laneVariant(p, 3, 'R').hits.map(h => h.t / 210);
+  ok(eq(B, [2, 4, 8, 11, 14]), `son 3-2 about step 15 = son 2-3 (got ${B})`);
+  for (let a = 0; a < 16; a++) { p.mobius.lanes[3].backAt = a; const h = E.baseHits(p, 3), len = E.laneGeom(p, 3).len; ok(eq(E.flipBack(E.flipBack(h, len, a * 210), len, a * 210).map(x => x.t), h.map(x => x.t)), `back about step ${a + 1} twice = original`); }
+  p.rows[3].steps = {}; for (const i of [0, 3, 6, 8, 11, 14]) p.rows[3].steps[i] = E.makeStep(100);
+  p.mobius.lanes[3].backAt = 0;
+}
+
+// ---- gap padding follows the pattern's meter (7/8 = 14 16ths)
+{
+  const p = E.emptyPattern(); p.length16 = 14;
+  for (const i of [0, 4, 8]) p.rows[3].steps[i] = E.makeStep(100);
+  p.mobius.lanes[3].gaps = true; p.mobius.gapAxis = 4;
+  const g = E.flipGaps(p, 3, E.baseHits(p, 3), E.laneGeom(p, 3).len, 'bars');
+  ok(g.len % (14 * 210) === 0, `7/8 gap padding lands on whole 7/8 bars (got ${g.len / 210} 16ths)`);
+}
+
 // ---- anchors and lane partners
 {
   const p = E.normalise(PRESETS[1]);
   ok(E.lanePartner(p, 0) === 2 && E.lanePartner(p, 2) === 0, 'register table pairs Kick and Hat');
   p.mobius.lanes[0].anchor = true;
   ok(E.lanePartner(p, 2) === 2, 'an anchored kick keeps the hat in place too');
+}
+
+// ---- library quality: every preset loads, pass B changes something, the kick keeps beat 1
+for (const pr of PRESETS) {
+  const p = E.normalise(pr), cyc = E.ROLES.map((_, i) => E.laneCycle(p, i));
+  ok(!!pr.category && pr.category.includes('\u203a'), `${pr.name}: has a Family \u203a Sub-category`);
+  const changed = cyc.some(c => { const a = c.segs.find(s => s.kind === 'P'), b = c.segs.find(s => s.kind !== 'P'); return a && b && JSON.stringify(a.hits.map(h => [h.t, h.sound, h.velocity, h.gate])) !== JSON.stringify(b.hits.map(h => [h.t, h.sound, h.velocity, h.gate])); });
+  ok(p.mobius.cycle === 'same' || changed, `${pr.name}: pass B differs from pass A`);
+  if (p.rows[0].steps[0]) {
+    const bar = E.barTicks(p), ev = E.render(p, 0, bar * 8, cyc);
+    for (let b = 0; b < 8; b++) ok(ev.some(e => e.t === b * bar && e.sound === 0), `${pr.name}: kick on beat 1 of bar ${b + 1}`);
+  }
 }
 
 // ---- golden events: the referee for the C++ port

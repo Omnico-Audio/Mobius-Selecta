@@ -1,0 +1,1806 @@
+[
+ {
+  "name": "Big beat turnaround",
+  "category": "Breaks & UK bass › Big beat",
+  "bpm": 112,
+  "swing": 54,
+  "length16": 16,
+  "origin": "A heavy, slightly swung funk-style breakbeat with a loud backbeat, the kind of looped drum the 1990s big beat records were built on.",
+  "popularisedBy": "The Chemical Brothers; Fatboy Slim",
+  "keyRecord": "The Dust Brothers — Chemical Beats (1994)",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "2": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "7": {
+      "velocity": 55
+     },
+     "9": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     },
+     "15": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "1": {
+      "velocity": 55
+     },
+     "2": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 55
+     },
+     "4": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 100
+     },
+     "13": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 55
+     }
+    }
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "every": 2,
+   "lanes": [
+    {
+     "anchor": false
+    },
+    {},
+    {
+     "back": false
+    },
+    {},
+    {},
+    {
+     "back": false
+    },
+    {
+     "back": false
+    }
+   ]
+  },
+  "utility": "Every other two bars the kick runs backwards: the double kick at the top becomes a pickup on the last 16th, a turnaround that drives into the next downbeat while beat 1 and the 2-and-4 snare stay put."
+ },
+ {
+  "name": "Breaks hat reload",
+  "category": "Breaks & UK bass › Nu-skool breaks",
+  "bpm": 132,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Late-1990s London nu-breaks: a straight, punchy broken kick under a hard 2-and-4 snare and driving 8th hats.",
+  "popularisedBy": "Adam Freeland; Rennie Pilgrem",
+  "keyRecord": "",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "13": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "every": 2,
+   "density": 100,
+   "lanes": [
+    {},
+    {
+     "vel": "off",
+     "back": false
+    },
+    {
+     "rests": true,
+     "vel": "off"
+    },
+    {},
+    {},
+    {},
+    {}
+   ]
+  },
+  "utility": "Pass B moves every hat off the 8ths onto the in-between 16ths: a galloping off-beat \"reload\" that lifts energy for two bars of every four while kick and snare do not move."
+ },
+ {
+  "name": "Electro cowbell answer",
+  "category": "Electro & club › Electro",
+  "bpm": 126,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Early-1980s electro: drum-machine (TR-808) breakbeat emulation with a syncopated kick, clap on the backbeat, 16th hats and cowbell.",
+  "popularisedBy": "Afrika Bambaataa",
+  "keyRecord": "Afrika Bambaataa — Planet Rock (1982)",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "1": {
+      "velocity": 55
+     },
+     "2": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 55
+     },
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "5": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     },
+     "13": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "laneTable": "subtle",
+   "lanes": [
+    {
+     "anchor": false,
+     "vel": "off",
+     "back": false
+    },
+    {
+     "vel": "off",
+     "back": false
+    },
+    {
+     "vel": "off",
+     "back": false
+    },
+    {},
+    {
+     "lane": true,
+     "vel": "off"
+    },
+    {},
+    {}
+   ]
+  },
+  "utility": "On pass B the cowbell figure is played by the 808 kick: the kick answers its own bar with three extra syncopated hits, the classic electro kick-roll feel, while the clap and hats hold the frame."
+ },
+ {
+  "name": "Jungle chop four ways",
+  "category": "Breaks & UK bass › Jungle",
+  "bpm": 165,
+  "swing": 50,
+  "length16": 32,
+  "origin": "Early-1990s jungle: a sped-up funk break chopped and resequenced over two bars, with ghost snares between the backbeats. Generic chop, not a transcription of any break.",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "2": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 110,
+      "accent": true
+     },
+     "18": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 100
+     },
+     "26": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "7": {
+      "velocity": 55
+     },
+     "9": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     },
+     "15": {
+      "velocity": 55
+     },
+     "20": {
+      "velocity": 110,
+      "accent": true
+     },
+     "23": {
+      "velocity": 55
+     },
+     "25": {
+      "velocity": 55
+     },
+     "30": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 100
+     },
+     "18": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 100
+     },
+     "26": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "all4",
+   "twist": 60,
+   "lanes": [
+    {
+     "anchor": false
+    },
+    {
+     "vel": "rank"
+    },
+    {
+     "vel": "off"
+    },
+    {},
+    {},
+    {},
+    {}
+   ]
+  },
+  "utility": "Over eight bars the chop plays as written, backwards, with ghost and main snares partly swapped, then both: the \"switched, flipped and twisted\" resequencing jungle producers do by hand, with the backbeats on 2 and 4 kept (the time mirror maps 2-and-4 onto 4-and-2); only the late snare at the end of bar 2 comes back as an early stutter just after the downbeat."
+ },
+ {
+  "name": "Two-step kick switch",
+  "category": "Breaks & UK bass › Drum & bass (two-step)",
+  "bpm": 174,
+  "swing": 50,
+  "length16": 16,
+  "origin": "The standard DnB two-step: kick on 1 and on the 8th before the second snare, snares on 2 and 4.",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "7": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "every": 4,
+   "lanes": [
+    {
+     "anchor": false
+    },
+    {
+     "back": false
+    },
+    {
+     "back": false
+    },
+    {},
+    {},
+    {
+     "back": false
+    },
+    {}
+   ]
+  },
+  "utility": "After four bars the second kick jumps from before the second snare to before the first (step 11 to step 7): a displaced-kick switch-up for the next four bars that keeps the two-step's kick-on-1, snare-on-2-and-4 anchor."
+ },
+ {
+  "name": "Half-time to full-time",
+  "category": "Breaks & UK bass › Drum & bass (half-time)",
+  "bpm": 172,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Half-time drum & bass: the two-step frame with one snare on beat 3, halving the felt speed.",
+  "popularisedBy": "dBridge; Instra:mental (Autonomic)",
+  "keyRecord": "",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "every": 4,
+   "lanes": [
+    {},
+    {},
+    {
+     "vel": "off",
+     "back": false
+    },
+    {},
+    {},
+    {},
+    {}
+   ]
+  },
+  "utility": "Flipping loud and soft turns the beat-3 snare into a ghost and the ghosts on 2 and 4 into full hits: four bars of half-time, then four of full two-step, the half-time/full-time switch DnB and footwork use, from one written bar."
+ },
+ {
+  "name": "Halfstep triplet reload",
+  "category": "Breaks & UK bass › Dubstep",
+  "bpm": 140,
+  "swing": 50,
+  "length16": 32,
+  "origin": "South London dubstep, around 140 bpm with a snare or clap on the third beat, sparse kicks and shuffled or triplet hats leaving room for the sub.",
+  "popularisedBy": "Skream; Benga; Digital Mystikz",
+  "keyRecord": "Skream — Midnight Request Line (2005)",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "24": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/8T",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 100
+     },
+     "17": {
+      "velocity": 100
+     },
+     "19": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "6": {
+      "velocity": 55
+     },
+     "18": {
+      "velocity": 55
+     },
+     "24": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "density": 100,
+   "lanes": [
+    {},
+    {
+     "anchor": true
+    },
+    {
+     "rests": true,
+     "vel": "off"
+    },
+    {
+     "rests": true,
+     "vel": "off"
+    },
+    {},
+    {},
+    {}
+   ]
+  },
+  "utility": "Every other two bars the triplet hats play exactly the triplet slots they left empty (a hocket answer) and the rim ghosts move too: a new top-line around an untouched kick and beat-3 snare: variation for long 140 rollers without touching the weight of the drop."
+ },
+ {
+  "name": "2-step clap reload",
+  "category": "Breaks & UK bass › UK garage (2-step)",
+  "bpm": 132,
+  "swing": 62,
+  "length16": 32,
+  "origin": "UK 2-step garage: the kick skips beats instead of playing four to the floor, under claps on 2 and 4, scattered rimshots and swung 16th shakers.",
+  "popularisedBy": "MJ Cole; Dem 2; Dreem Teem",
+  "keyRecord": "MJ Cole — Sincere (1998)",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 110,
+      "accent": true
+     },
+     "23": {
+      "velocity": 100
+     },
+     "26": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     },
+     "20": {
+      "velocity": 110,
+      "accent": true
+     },
+     "28": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "18": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "26": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "1": {
+      "velocity": 55
+     },
+     "3": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 55
+     },
+     "9": {
+      "velocity": 55
+     },
+     "13": {
+      "velocity": 55
+     },
+     "17": {
+      "velocity": 55
+     },
+     "20": {
+      "velocity": 55
+     },
+     "23": {
+      "velocity": 55
+     },
+     "27": {
+      "velocity": 55
+     },
+     "29": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "1": {
+      "velocity": 55
+     },
+     "2": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 55
+     },
+     "4": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 100
+     },
+     "13": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 55
+     },
+     "16": {
+      "velocity": 100
+     },
+     "17": {
+      "velocity": 55
+     },
+     "18": {
+      "velocity": 100
+     },
+     "19": {
+      "velocity": 55
+     },
+     "20": {
+      "velocity": 100
+     },
+     "21": {
+      "velocity": 55
+     },
+     "22": {
+      "velocity": 100
+     },
+     "23": {
+      "velocity": 55
+     },
+     "24": {
+      "velocity": 100
+     },
+     "25": {
+      "velocity": 55
+     },
+     "26": {
+      "velocity": 100
+     },
+     "27": {
+      "velocity": 55
+     },
+     "28": {
+      "velocity": 100
+     },
+     "29": {
+      "velocity": 55
+     },
+     "30": {
+      "velocity": 100
+     },
+     "31": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "twist": 50,
+   "lanes": [
+    {},
+    {},
+    {
+     "vel": "off",
+     "back": false
+    },
+    {
+     "lane": true,
+     "vel": "off"
+    },
+    {},
+    {
+     "vel": "off",
+     "back": false
+    },
+    {}
+   ]
+  },
+  "utility": "On pass B about half the scattered rims are played by the clap sound: a two-bar clap \"reload\" that thickens the swing between the backbeats while the kick-snare relationship dancers lock to is untouched."
+ },
+ {
+  "name": "Speed garage snare scatter",
+  "category": "Breaks & UK bass › Speed garage / bassline",
+  "bpm": 134,
+  "swing": 58,
+  "length16": 16,
+  "origin": "Late-1990s speed garage (sped-up US garage house) and its Sheffield offshoot bassline: four-to-the-floor kick, snares around 2 and 4, shuffled hats, open hats on the off-beat.",
+  "popularisedBy": "Armand Van Helden; Double 99; 187 Lockdown",
+  "keyRecord": "Double 99 — Ripgroove (1997)",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 55
+     },
+     "2": {
+      "velocity": 55
+     },
+     "4": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 55
+     },
+     "5": {
+      "velocity": 55
+     },
+     "7": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 55
+     },
+     "13": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "every": 2,
+   "density": 80,
+   "lanes": [
+    {},
+    {
+     "vel": "off",
+     "back": false
+    },
+    {
+     "vel": "off",
+     "back": false
+    },
+    {
+     "rests": true,
+     "vel": "off",
+     "lane": true
+    },
+    {},
+    {
+     "vel": "off",
+     "back": false
+    },
+    {}
+   ]
+  },
+  "utility": "For two bars of every four the rim ghosts move into the gaps and are played by the snare: scattered ghost snares that thicken the shuffle like a fill, while the four-to-the-floor and off-beat hats carry the floor."
+ },
+ {
+  "name": "Eski off-kilter answer",
+  "category": "Breaks & UK bass › Grime",
+  "bpm": 140,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Early-2000s grime/eskibeat at 140 bpm: sparse, off-kilter kicks and snares on 2 and 4, with square-wave stabs and bleeps doing rhythmic work.",
+  "popularisedBy": "Wiley; Dizzee Rascal; Roll Deep",
+  "keyRecord": "Wiley — Eskimo (2002)",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "3": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "13": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "gapAxis": 3,
+   "lanes": [
+    {},
+    {
+     "vel": "off",
+     "back": false
+    },
+    {
+     "vel": "off",
+     "back": false
+    },
+    {},
+    {
+     "gaps": true,
+     "vel": "off",
+     "gapLen": "fit"
+    },
+    {},
+    {}
+   ]
+  },
+  "utility": "Pass B keeps kick and snare and re-spaces the bleep/stab lane by mirroring its gaps about the dotted 8th, a lopsided answer phrase like an MC's second line, then the original returns."
+ },
+ {
+  "name": "Funky conga call",
+  "category": "Breaks & UK bass › UK funky",
+  "bpm": 130,
+  "swing": 56,
+  "length16": 16,
+  "origin": "Late-2000s London UK funky, around 130 bpm: syncopated (or four-to-the-floor) kick with African and Latin percussion, often a 3+3+2 figure, over a clap on 2 and 4.",
+  "popularisedBy": "Marcus Nasty; Apple; Roska; Crazy Cousinz",
+  "keyRecord": "Kyla — Do You Mind (Crazy Cousinz remix) (2008)",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 55
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "2": {
+      "velocity": 55
+     },
+     "5": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 100
+     },
+     "13": {
+      "velocity": 55
+     },
+     "15": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 55
+     },
+     "1": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 55
+     },
+     "3": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 55
+     },
+     "5": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 55
+     },
+     "7": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 55
+     },
+     "9": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 55
+     },
+     "11": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 55
+     },
+     "13": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 55
+     },
+     "15": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "lanes": [
+    {},
+    {
+     "back": false
+    },
+    {
+     "back": false
+    },
+    {
+     "back": false
+    },
+    {
+     "vel": "rank"
+    },
+    {
+     "back": false
+    },
+    {}
+   ]
+  },
+  "utility": "Only the conga lane answers, backwards and with loud and soft swapped: call-and-response percussion every other bar over a fixed kick, clap and 3+3+2 rim."
+ },
+ {
+  "name": "Footwork 3s flip",
+  "category": "Breaks & UK bass › Footwork / juke",
+  "bpm": 160,
+  "swing": 50,
+  "length16": 32,
+  "origin": "Chicago footwork, around 160 bpm: beat-skipping kicks, here grouped 3+3+3+3+4 across the first bar (a device noted in Jlin's footwork), against claps on 2 and 4, with triplet hats.",
+  "popularisedBy": "RP Boo; DJ Rashad; DJ Spinn; Traxman",
+  "keyRecord": "RP Boo — Baby Come On (1997)",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 110,
+      "accent": true
+     },
+     "19": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     },
+     "20": {
+      "velocity": 110,
+      "accent": true
+     },
+     "28": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/8T",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 100
+     },
+     "17": {
+      "velocity": 100
+     },
+     "19": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "lanes": [
+    {
+     "anchor": false
+    },
+    {
+     "back": false
+    },
+    {
+     "back": false
+    },
+    {},
+    {},
+    {},
+    {}
+   ]
+  },
+  "utility": "Pass B plays the two-bar kick backwards: the 3-groupings now lead into the downbeat instead of away from it, a beat-skipping switch-up with the claps on 2 and 4 kept for the dancers."
+ }
+]

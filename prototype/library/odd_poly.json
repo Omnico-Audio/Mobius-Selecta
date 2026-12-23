@@ -1,0 +1,1778 @@
+[
+ {
+  "name": "Rachenitsa turnaround",
+  "category": "World meters & cycles › Balkan 7/8 regroup",
+  "bpm": 132,
+  "swing": 50,
+  "length16": 14,
+  "origin": "Rachenitsa is the Bulgarian dance in 7/8 grouped 2+2+3 (short, short, long); the long group takes the stronger accent. Toussaint identifies its onset pattern as the Euclidean E(3,7).",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "utility": "Pass B plays hats, clap, rim and tapan backwards, which regroups them as 3+2+2 (lesnoto) while the anchored kick keeps 2+2+3: two bars of cross-grouping tension that resolve when pass A returns, a turnaround dancers can still step through.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "8": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 55
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "every": 2,
+   "lanes": [
+    {},
+    {
+     "vel": "off"
+    },
+    {},
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "off"
+    },
+    {},
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Daichovo four-bar horo",
+  "category": "World meters & cycles › Balkan 9/8 regroup",
+  "bpm": 140,
+  "swing": 50,
+  "length16": 18,
+  "origin": "Daichovo horo is a Bulgarian 9/8 dance grouped 2+2+2+3; here the kick steps the four dance beats and a tapan plays three even dotted quarters across them.",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "utility": "Over four passes the hats regroup from 2+2+2+3 to 3+2+2+2 (backwards passes) and the tapan accent walks from the first to the last dotted quarter (flipped passes), a four-bar horo phrase with the kick and clap never moving.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 55
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 55
+     },
+     "16": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "6": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "all4",
+   "lanes": [
+    {},
+    {
+     "back": false,
+     "vel": "off"
+    },
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "range"
+    },
+    {
+     "vel": "rank"
+    },
+    {},
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Kopanitsa mirror",
+  "category": "World meters & cycles › Balkan 11/8 palindrome",
+  "bpm": 138,
+  "swing": 50,
+  "length16": 22,
+  "origin": "Kopanitsa (gankino) is the Bulgarian 11/8 dance grouped 2+2+3+2+2. That grouping reads the same backwards, so the back flip changes nothing and the preset uses loud-soft and rest flips instead.",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "utility": "Pass B moves hat and tapan accents off the group starts onto the in-between 8ths and turns the rim into a short roll that runs into the downbeat, a turnaround that keeps the 11/8 kick intact.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "18": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "8": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 55
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 55
+     },
+     "18": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "4": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "14": {
+      "velocity": 55
+     },
+     "18": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "density": 60,
+   "lanes": [
+    {},
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "range"
+    },
+    {
+     "rests": true,
+     "vel": "off"
+    },
+    {
+     "vel": "rank"
+    },
+    {},
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Maqsum clap swap",
+  "category": "World meters & cycles › Maqsum (electro-shaabi)",
+  "bpm": 128,
+  "swing": 52,
+  "length16": 16,
+  "origin": "Maqsum is the most common Egyptian iqa’, dum-tek-.-tek-dum-.-tek-. on the darbuka; electro-shaabi (mahraganat) is built on percussive shaabi beats, so here the dum goes on the kick and the teks on rim and clap.",
+  "popularisedBy": "Mahraganat MCs and producers such as Amr Haha, Eight Percent, MC Sadat and DJ Vigo (Norient, 2014)",
+  "keyRecord": "",
+  "utility": "Pass B keeps every dum and tek where it is but swaps the clap and rim sounds, and moves the ka fills into new gaps: the maqsum stays recognisable to dancers while the colour answers itself every two bars.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "8": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 55
+     },
+     "3": {
+      "velocity": 55
+     },
+     "5": {
+      "velocity": 55
+     },
+     "7": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 55
+     },
+     "11": {
+      "velocity": 55
+     },
+     "13": {
+      "velocity": 55
+     },
+     "15": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "every": 2,
+   "density": 50,
+   "laneTable": "subtle",
+   "lanes": [
+    {},
+    {
+     "lane": true,
+     "vel": "off"
+    },
+    {
+     "rests": true,
+     "vel": "off"
+    },
+    {
+     "lane": true,
+     "vel": "off"
+    },
+    {},
+    {
+     "vel": "range"
+    },
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Krakeb tilt",
+  "category": "World meters & cycles › Gnawa 12/8 trance",
+  "bpm": 108,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Gnawa music from Morocco is built on iron castanets (krakeb/qraqab) and the guembri lute, and is characterised by interplay between triple and duple meter; here the krakeb play triplets against duple hand claps.",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "utility": "Pass B moves the krakeb accent from the first to the third triplet of each beat, tipping the long-short swing to short-long against the steady duple claps: the triple/duple ambiguity the style lives on, without touching the guembri or the beat.",
+  "rows": [
+   {
+    "res": "1/8T",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "5": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 110,
+      "accent": true
+     },
+     "11": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/8",
+    "steps": {
+     "0": {
+      "velocity": 55
+     },
+     "1": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 55
+     },
+     "3": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 55
+     },
+     "5": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 55
+     },
+     "7": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/8T",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 55
+     },
+     "3": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 55
+     },
+     "9": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/8T",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "every": 2,
+   "lanes": [
+    {},
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "range"
+    },
+    {},
+    {
+     "vel": "off"
+    },
+    {},
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Tihai launch",
+  "category": "World meters & cycles › Teentaal tihai (breakbeat)",
+  "bpm": 172,
+  "swing": 50,
+  "length16": 32,
+  "origin": "Teentaal is the 16-matra Hindustani cycle (4+4+4+4, khali on matra 9); a tihai is a phrase played three times with equal gaps so its last stroke lands on sam. Here a matra is an 8th note over a drum and bass break, as in tabla-and-breakbeat fusion.",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "utility": "Pass A ends with the tihai landing on sam; pass B plays only the tihai backwards, so it launches from sam and thins out. Cadence then departure, call and answer across the cycle, while the theka (khali included) stays in place.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 110,
+      "accent": true
+     },
+     "26": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 55
+     },
+     "18": {
+      "velocity": 55
+     },
+     "22": {
+      "velocity": 55
+     },
+     "26": {
+      "velocity": 55
+     },
+     "30": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "2": {
+      "velocity": 84
+     },
+     "4": {
+      "velocity": 84
+     },
+     "6": {
+      "velocity": 84
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 84
+     },
+     "12": {
+      "velocity": 84
+     },
+     "14": {
+      "velocity": 84
+     },
+     "16": {
+      "velocity": 55
+     },
+     "18": {
+      "velocity": 84
+     },
+     "20": {
+      "velocity": 84
+     },
+     "22": {
+      "velocity": 84
+     },
+     "24": {
+      "velocity": 100
+     },
+     "26": {
+      "velocity": 84
+     },
+     "28": {
+      "velocity": 84
+     },
+     "30": {
+      "velocity": 84
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 84
+     },
+     "4": {
+      "velocity": 84
+     },
+     "6": {
+      "velocity": 84
+     },
+     "8": {
+      "velocity": 84
+     },
+     "10": {
+      "velocity": 84
+     },
+     "12": {
+      "velocity": 84
+     },
+     "14": {
+      "velocity": 84
+     },
+     "16": {
+      "velocity": 84
+     },
+     "26": {
+      "velocity": 84
+     },
+     "28": {
+      "velocity": 84
+     },
+     "30": {
+      "velocity": 84
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "14": {
+      "velocity": 56
+     },
+     "16": {
+      "velocity": 56
+     },
+     "18": {
+      "velocity": 56
+     },
+     "21": {
+      "velocity": 84
+     },
+     "23": {
+      "velocity": 84
+     },
+     "25": {
+      "velocity": 84
+     },
+     "28": {
+      "velocity": 112
+     },
+     "30": {
+      "velocity": 112
+     }
+    }
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "lanes": [
+    {},
+    {
+     "back": false
+    },
+    {
+     "back": false
+    },
+    {
+     "back": false
+    },
+    {
+     "back": false
+    },
+    {},
+    {
+     "back": true,
+     "vel": "off"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Kotekan answer",
+  "category": "World meters & cycles › Gamelan Kotekan interlock",
+  "bpm": 124,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Balinese kotekan splits one fast figure between two players, polos and sangsih, each filling the other’s gaps. The hat plays a polos-like part and the rest flip writes its sangsih.",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "utility": "Pass A plays the hat polos with its complement on the shaker, one interlocked 16th stream; pass B drops the polos and leaves only the sangsih: a breakdown that exposes the off-beat half of the interlock while the kempli rim keeps the beat.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "13": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "blend": 100,
+   "density": 100,
+   "laneTable": "subtle",
+   "lanes": [
+    {},
+    {},
+    {
+     "rests": true,
+     "lane": true,
+     "vel": "off"
+    },
+    {
+     "anchor": true
+    },
+    {},
+    {},
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Clapping canon",
+  "category": "Minimalism, polymeter & Euclid › Phase canon (12 over 4)",
+  "bpm": 120,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Two clappers play the same 12-pulse pattern; in Steve Reich’s Clapping Music the second moves one pulse ahead at a time until they return to unison. Here the pattern runs in 8th-note triplets over a 4/4 kick, and a quiet 13-step shaker phases slowly.",
+  "popularisedBy": "Steve Reich",
+  "keyRecord": "Steve Reich — Clapping Music (1972)",
+  "utility": "The pattern reversed is a rotation of itself, so the back flip jumps the second clapper to another phase offset for four bars, then back to unison: one Reich phase section as a switch-up, with the kick and first clapper fixed.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/8T",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "1": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/8T",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "1": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/8T",
+    "steps": {
+     "0": {
+      "velocity": 56
+     },
+     "1": {
+      "velocity": 56
+     },
+     "2": {
+      "velocity": 56
+     },
+     "4": {
+      "velocity": 56
+     },
+     "5": {
+      "velocity": 56
+     },
+     "7": {
+      "velocity": 56
+     },
+     "9": {
+      "velocity": 56
+     },
+     "10": {
+      "velocity": 56
+     }
+    },
+    "loopLength": 13
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "every": 4,
+   "lanes": [
+    {},
+    {
+     "vel": "off"
+    },
+    {},
+    {
+     "anchor": true
+    },
+    {},
+    {
+     "back": false,
+     "vel": "off"
+    },
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Euclid complement",
+  "category": "Minimalism, polymeter & Euclid › Euclid Techno/IDM",
+  "bpm": 128,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Euclidean rhythms spread k hits as evenly as possible over n steps; Toussaint showed many traditional timelines are Euclidean. Here E(9,16) hats run over a 4/4 kick, with a 7-step E(3,7) rim and a 12-step E(5,12) bell looping against the bar.",
+  "popularisedBy": "Godfried Toussaint (theory)",
+  "keyRecord": "",
+  "utility": "Pass B replaces the E(9,16) hats with their exact complement, E(7,16) (the samba necklace), and the odd-length rim and bell flip accents on their own clocks, so they become 14- and 24-step cycles: more polymeter from one switch.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "13": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "3": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 100
+     }
+    },
+    "loopLength": 7
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "3": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     }
+    },
+    "loopLength": 12
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "density": 100,
+   "lanes": [
+    {},
+    {
+     "vel": "off"
+    },
+    {
+     "rests": true,
+     "vel": "off"
+    },
+    {
+     "vel": "range"
+    },
+    {
+     "vel": "rank"
+    },
+    {},
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Off-grid minimal",
+  "category": "Four-floor, kick not the story › Minimal techno",
+  "bpm": 126,
+  "swing": 56,
+  "length16": 16,
+  "origin": "Minimal techno and house keep a plain four-on-the-floor, clap on 2 and 4 and off-beat hats, and put the interest in unevenly placed glitch percussion; here a quintuplet-grid texture lane and a 3-step rim.",
+  "popularisedBy": "Robert Hood, Daniel Bell, Richie Hawtin (Pullup Selecta research)",
+  "keyRecord": "Robert Hood — Minimal Nation (1994)",
+  "utility": "Pass B moves the off-grid glitch hits into new quintuplet slots and flips the 3-step rim’s accent, which makes it a 6-step figure: the groove stays locked while the detail keeps changing, the minimal way.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "1": {
+      "velocity": 55
+     }
+    },
+    "loopLength": 3
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16Q",
+    "steps": {
+     "3": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "13": {
+      "velocity": 100
+     },
+     "19": {
+      "velocity": 100
+     }
+    }
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "every": 2,
+   "density": 50,
+   "lanes": [
+    {},
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "range"
+    },
+    {},
+    {},
+    {
+     "rests": true,
+     "vel": "off"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Shuffle push",
+  "category": "Four-floor, kick not the story › Tech house shuffle",
+  "bpm": 126,
+  "swing": 62,
+  "length16": 16,
+  "origin": "Tech and deep-tech house: kick on every beat, clap on 2 and 4, open hat on the off-beats, a swung 16th hat or shaker carrying the groove and bongo and ghost-snare syncopation around it.",
+  "popularisedBy": "Eddie Richards, Terry Francis, Nathan Coles at Wiggle (Pullup Selecta research)",
+  "keyRecord": "Flybaby — You Must Admit (1993)",
+  "utility": "Pass B pushes the 16th hat’s weight onto the swung 16ths and reverses the bongo and ghost-snare phrase, a groove lift every other bar; kick, clap and open hat are symmetric, so they don’t move.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 55
+     },
+     "1": {
+      "velocity": 42
+     },
+     "2": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 42
+     },
+     "4": {
+      "velocity": 55
+     },
+     "5": {
+      "velocity": 42
+     },
+     "6": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 42
+     },
+     "8": {
+      "velocity": 55
+     },
+     "9": {
+      "velocity": 42
+     },
+     "10": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 42
+     },
+     "12": {
+      "velocity": 55
+     },
+     "13": {
+      "velocity": 42
+     },
+     "14": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 42
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "6": {
+      "velocity": 55
+     },
+     "9": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 55
+     },
+     "7": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "upsideback",
+   "lanes": [
+    {},
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "range"
+    },
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "rank"
+    },
+    {
+     "vel": "off"
+    },
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Threes to twos",
+  "category": "Four-floor, kick not the story › 3-3-3-2-3-2 perc riff",
+  "bpm": 124,
+  "swing": 54,
+  "length16": 32,
+  "origin": "A two-bar percussion riff grouped 3+3+3+2+3+2 eighths (reading as 9/8 + 7/8) over a four-on-the-floor. The grouping comes from the analysis of Tool’s “The Pot” in the Polly Selecta library, moved onto a dance-floor percussion lane.",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "utility": "The gap flip swaps every dotted quarter for a quarter, so pass B plays 2+2+2+3+2 and then leaves a gap before the downbeat: threes become twos and the space works as a pickup into the next bar.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "18": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "26": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "6": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "18": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "gapAxis": 4.5,
+   "lanes": [
+    {},
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "off"
+    },
+    {},
+    {
+     "gaps": true,
+     "gapLen": "bars",
+     "vel": "off"
+    },
+    {},
+    {}
+   ]
+  }
+ }
+]

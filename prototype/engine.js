@@ -66,10 +66,10 @@
     return { velocity, accent: false, probability: 100, ratchet: 1, gate: 100, ...extra };
   }
   function defaultLane(role) {
-    return { anchor: role === 'Kick', vel: 'range', lane: false, rests: false, back: true, rings: false, gaps: false, gapLen: 'bars' };
+    return { anchor: role === 'Kick', vel: 'range', lane: false, rests: false, back: true, backAt: 0, rings: false, gaps: false, gapLen: 'bars' };
   }
   function defaultMobius() {
-    return { cycle: 'mobius', every: 1, twist: 100, blend: 0, density: 50, velAxis: 64, gapAxis: 3.5, laneTable: 'register', lanes: ROLES.map(defaultLane) };
+    return { cycle: 'mobius', every: 1, turn: false, twist: 100, blend: 0, density: 50, velAxis: 64, gapAxis: 3.5, laneTable: 'register', lanes: ROLES.map(defaultLane) };
   }
   function emptyPattern() {
     return {
@@ -92,6 +92,14 @@
     m.lanes = ROLES.map((role, i) => ({ ...defaultLane(role), ...((p.mobius && p.mobius.lanes && p.mobius.lanes[i]) || {}) }));
     out.mobius = m;
     return out;
+  }
+
+  // One bar of the pattern in ticks. A pattern of 32 or 64 16ths is several 4/4 bars;
+  // any other length (14 = 7/8, 18 = 9/8, 12 = 3/4) is one bar of that meter.
+  // A preset can set bar16 to say otherwise.
+  function barTicks(pat) {
+    const n = pat.bar16 || (pat.length16 % 16 === 0 ? 16 : pat.length16);
+    return n * STEP16;
   }
 
   // Steps in a lane's loop and the loop length in ticks.
@@ -196,8 +204,9 @@
       outT = pos.map(t => mod(Math.round(((t - ts[0]) / total) * len / res) * res + ts[0], len));
     } else if (policy === 'run') {
       outLen = total; outT = pos.map(t => mod(t, total));
-    } else { // bars: pad to whole bars so every seam lands on a bar line
-      outLen = Math.max(BAR, Math.ceil(total / BAR) * BAR); outT = pos.map(t => mod(t, outLen));
+    } else { // bars: pad to whole bars of the pattern's meter so every seam lands on a bar line
+      const bar = barTicks(pat);
+      outLen = Math.max(bar, Math.ceil(total / bar) * bar); outT = pos.map(t => mod(t, outLen));
     }
     const seen = new Set(), out = [];
     hits.forEach((h, i) => { const t = outT[i]; if (!seen.has(t)) { seen.add(t); out.push({ ...h, t, src: h.src }); } });
@@ -205,9 +214,11 @@
     return { hits: out, len: outLen, approx };
   }
 
-  // Back: mirror about beat 1 of the pass, t' = (-t) mod len.
-  function flipBack(hits, len) {
-    return hits.map(h => ({ ...h, t: mod(-h.t, len) })).sort((a, b) => a.t - b.t);
+  // Back: mirror about a step of the pass, t' = (axis - t) mod len. The default axis is
+  // beat 1, which keeps beats 1 and 3 and swaps 2 and 4. Moving it changes what lands where:
+  // on step 15 (axis tick 14 x 210) son clave 3-2 becomes exactly 2-3.
+  function flipBack(hits, len, axisTick = 0) {
+    return hits.map(h => ({ ...h, t: mod(axisTick - h.t, len) })).sort((a, b) => a.t - b.t);
   }
 
   // ---------------------------------------------------------------- variants and cycles
@@ -223,7 +234,7 @@
       if (L.rings) hits = flipRings(pat, li, hits);
       if (L.lane) hits = flipLane(pat, li, hits);
     }
-    if (kind.includes('R') && L.back) hits = flipBack(hits, len);
+    if (kind.includes('R') && L.back) hits = flipBack(hits, len, (L.backAt | 0) * laneGeom(pat, li).res);
     return { hits, len, approx };
   }
 
@@ -244,8 +255,15 @@
   function laneCycle(pat, li) {
     const m = pat.mobius, shape = CYCLES[m.cycle] || CYCLES.mobius, every = Math.max(1, m.every | 0);
     const P = laneVariant(pat, li, 'P'), I = laneVariant(pat, li, 'I');
+    // Order of passes. "every N" holds each variant for N passes (P P I I for N = 2).
+    // With turn on, the flip lands only on the last pass of N, the way dance phrases
+    // change on the last bar of 4 or 8: P P P I (and P P P R P P P I ... for longer cycles).
+    let order = [];
+    if (m.turn && every > 1 && shape.length > 1) {
+      for (let i = 1; i < shape.length; i++) { for (let e = 0; e < every - 1; e++) order.push(shape[0]); order.push(shape[i]); }
+    } else for (const kind of shape) for (let e = 0; e < every; e++) order.push(kind);
     const segs = []; let start = 0;
-    for (const kind of shape) for (let e = 0; e < every; e++) {
+    for (const kind of order) {
       let v;
       if (kind === 'PI') v = { len: P.len, approx: I.approx, hits: layerHits(P.hits, I.hits, P.len, 1) };
       else v = laneVariant(pat, li, kind);
@@ -331,28 +349,31 @@
     const shape = CYCLES[m.cycle] || CYCLES.mobius;
     const flip = parts.length ? parts.join(', ') : 'nothing flips yet';
     const back = m.lanes.some((L, i) => !L.anchor && L.back && Object.keys(pat.rows[i].steps).length) ? 'plays backwards' : 'nothing plays backwards';
+    const when = m.turn && m.every > 1 ? ' (last pass of ' + m.every + ')' : m.every > 1 ? ' (every ' + m.every + ' passes)' : '';
     switch (m.cycle) {
       case 'same': return 'Same every pass: the M\u00f6bius loop is off.';
-      case 'backforth': return 'Pass B: the phrase ' + back + '.';
-      case 'upsideback': return 'Pass B: ' + flip + ', and it ' + back.replace('nothing ', 'nothing ') + '.';
+      case 'backforth': return 'Pass B' + when + ': the phrase ' + back + '.';
+      case 'upsideback': return 'Pass B' + when + ': ' + flip + ', and it ' + back + '.';
       case 'all4': return 'Four passes: as written, backwards, flipped (' + flip + '), then both.';
       case 'layer': return 'Every pass plays the phrase and its flip together: ' + flip + '.';
-      default: return 'Pass B: ' + flip + '.';
+      default: return 'Pass B' + when + ': ' + flip + '.';
     }
   }
 
-  // Warn when "back" changes nothing new: the lane reverses into a plain shift of itself.
+  // Warn when "back" changes nothing new: the lane reverses into a plain shift of itself
+  // (0 means it comes out identical).
   function backIsShift(pat, li) {
     const { n } = laneGeom(pat, li), s = Object.keys(pat.rows[li].steps).map(Number).filter(x => x < n);
     if (s.length < 2) return null;
-    const set = new Set(s), rev = s.map(x => mod(-x, n));
+    const a = (pat.mobius && pat.mobius.lanes[li] && pat.mobius.lanes[li].backAt) | 0;
+    const set = new Set(s), rev = s.map(x => mod(a - x, n));
     for (let k = 0; k < n; k++) if (rev.every(x => set.has(mod(x + k, n)))) return k;
     return null;
   }
 
   const api = {
     TPB, BAR, STEP16, ROLES, RES, LANE_TABLES, LADDER, LADDER_NAMES, CYCLES, CYCLE_NAMES, PURPOSE,
-    hashRandom, hashKey, makeStep, defaultLane, defaultMobius, emptyPattern, normalise, laneGeom, baseHits,
+    hashRandom, hashKey, barTicks, makeStep, defaultLane, defaultMobius, emptyPattern, normalise, laneGeom, baseHits,
     flipVelocity, flipRings, flipLane, lanePartner, flipRests, ladderPos, mirrorGap, flipGaps, flipBack,
     laneVariant, laneCycle, render, passAt, swingOffset, describe, backIsShift,
   };

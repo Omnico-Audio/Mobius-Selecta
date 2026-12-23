@@ -1,0 +1,1773 @@
+[
+ {
+  "name": "Boom bap: two-bar answer",
+  "category": "Hip-hop, R&B & trap › Boom bap (swung)",
+  "bpm": 90,
+  "swing": 62,
+  "length16": 16,
+  "origin": "Mid-tempo East Coast hip-hop beat built on a sampled kick and loud snare on 2 and 4, programmed with heavy MPC/SP-1200 16th swing, New York, late 1980s to 1990s.",
+  "popularisedBy": "DJ Premier; Pete Rock",
+  "keyRecord": "KRS-One — Return of the Boom Bap (1993)",
+  "utility": "Pass B plays kick, hats and ghost snares backwards about beat 1, which keeps the one and the 2-and-4 snare exactly but moves the kick pick-ups after the beat (and of 2, e of 3): a one-bar loop becomes the classic two-bar call-and-answer phrase.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "7": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 55
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "6": {
+      "velocity": 55
+     },
+     "15": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "lanes": [
+    {
+     "anchor": false,
+     "vel": "off"
+    },
+    {
+     "anchor": true
+    },
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "off"
+    },
+    {},
+    {},
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Neo-soul: swing reverses",
+  "category": "Hip-hop, R&B & trap › Neo-soul (Dilla-era drunk swing)",
+  "bpm": 86,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Post-Dilla neo-soul and beat-music groove: straight kick and snare under hats on quintuplet partials 1, 3 and 5, a feel between straight and triplet.",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "utility": "Reversing the quintuplet hats about the beat turns their 2-2-1 spacing into 1-2-2, so the swing leans the other way (a hat right after each beat instead of just before the next), so every two bars the hats lean forward over an unchanged kick and snare: a lift that feels like the drummer pushing, not a new pattern.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "7": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 100
+     },
+     "13": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16Q",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 100
+     },
+     "17": {
+      "velocity": 100
+     },
+     "19": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "3": {
+      "velocity": 55
+     },
+     "11": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "every": 2,
+   "lanes": [
+    {},
+    {
+     "anchor": true
+    },
+    {
+     "vel": "off"
+    },
+    {
+     "back": false
+    },
+    {},
+    {},
+    {}
+   ]
+  }
+ },
+ {
+  "name": "New jack: swingbeat flip",
+  "category": "Hip-hop, R&B & trap › New Jack Swing",
+  "bpm": 104,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Late-1980s New York R&B with hip-hop drum machines: a very loud, bright snare on 2 and 4 over a swung, accented 16th-note-triplet hat pattern (the swingbeat).",
+  "popularisedBy": "Teddy Riley",
+  "keyRecord": "Keith Sweat — I Want Her (1987)",
+  "utility": "Pass B mirrors the hat accents (the loud swung off-beat becomes soft and the soft partials speak) while the loud snare that defines the style and the kick never move: a call-and-response inside the hats alone, best as a 4-bar switch.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "3": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16T",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 110,
+      "accent": true
+     },
+     "4": {
+      "velocity": 55
+     },
+     "5": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 55
+     },
+     "11": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 110,
+      "accent": true
+     },
+     "16": {
+      "velocity": 55
+     },
+     "17": {
+      "velocity": 100
+     },
+     "18": {
+      "velocity": 100
+     },
+     "21": {
+      "velocity": 110,
+      "accent": true
+     },
+     "22": {
+      "velocity": 55
+     },
+     "23": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "10": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "lanes": [
+    {},
+    {
+     "anchor": true
+    },
+    {
+     "vel": "rank",
+     "back": false
+    },
+    {},
+    {},
+    {
+     "anchor": true
+    },
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Trap: roll answers",
+  "category": "Hip-hop, R&B & trap › Half-time hat rolls",
+  "bpm": 140,
+  "swing": 50,
+  "length16": 32,
+  "origin": "Atlanta trap at about 140 BPM felt in half time: 808 kick and sub, snare or clap on beat 3, and 8th-note hats broken by 32nd and triplet rolls.",
+  "popularisedBy": "Lex Luger; Zaytoven; Shawty Redd",
+  "keyRecord": "Waka Flocka Flame — Flockaveli (2010)",
+  "utility": "Pass B reverses only the hats: the roll that ran into the beat-3 snare now bounces out of it, and the end-of-phrase roll lands just after the one. Rolls become answers instead of pick-ups, with the snare on 3 and the 808 untouched.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 100
+     },
+     "19": {
+      "velocity": 100
+     },
+     "26": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "24": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100,
+      "ratchet": 2
+     },
+     "7": {
+      "velocity": 100,
+      "ratchet": 3
+     },
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 100
+     },
+     "18": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 110,
+      "accent": true
+     },
+     "26": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     },
+     "29": {
+      "velocity": 100,
+      "ratchet": 2
+     },
+     "30": {
+      "velocity": 100,
+      "ratchet": 3
+     },
+     "31": {
+      "velocity": 100,
+      "ratchet": 4
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true,
+      "gate": 100
+     },
+     "10": {
+      "velocity": 100,
+      "gate": 40
+     },
+     "16": {
+      "velocity": 100,
+      "gate": 100
+     },
+     "19": {
+      "velocity": 100,
+      "gate": 40
+     },
+     "26": {
+      "velocity": 100,
+      "gate": 70
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "14": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "lanes": [
+    {},
+    {
+     "anchor": true
+    },
+    {
+     "vel": "off"
+    },
+    {},
+    {
+     "anchor": true
+    },
+    {
+     "vel": "off"
+    },
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Trap: flow switch",
+  "category": "Hip-hop, R&B & trap › Triplet-flow switch",
+  "bpm": 140,
+  "swing": 50,
+  "length16": 32,
+  "origin": "Later trap hats switch subdivision from straight 16ths to triplets to suit a triplet rap flow; here bar 1 is straight and bar 2 is triplet.",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "utility": "Reversing a two-bar pass swaps the bars: straight hats move into bar 2 and the triplet hats move into bar 1, so the flow switch flips every other phrase while the snare on 3 of each bar and the kick stay put.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 110,
+      "accent": true
+     },
+     "22": {
+      "velocity": 100
+     },
+     "26": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "24": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100,
+      "ratchet": 2
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    },
+    "loopLength": 32
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16T",
+    "steps": {
+     "25": {
+      "velocity": 100
+     },
+     "27": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     },
+     "29": {
+      "velocity": 100
+     },
+     "31": {
+      "velocity": 100
+     },
+     "32": {
+      "velocity": 100
+     },
+     "34": {
+      "velocity": 100
+     },
+     "35": {
+      "velocity": 100
+     },
+     "37": {
+      "velocity": 100
+     },
+     "38": {
+      "velocity": 100
+     },
+     "40": {
+      "velocity": 100
+     },
+     "41": {
+      "velocity": 100
+     },
+     "43": {
+      "velocity": 100
+     },
+     "44": {
+      "velocity": 100
+     },
+     "45": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "lanes": [
+    {},
+    {
+     "anchor": true
+    },
+    {
+     "vel": "off"
+    },
+    {},
+    {},
+    {
+     "vel": "off"
+    },
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Drill: 808 slides answer",
+  "category": "Hip-hop, R&B & trap › UK and Brooklyn drill",
+  "bpm": 142,
+  "swing": 52,
+  "length16": 32,
+  "seed": 32,
+  "origin": "UK drill from Brixton in the 2010s: half-time snare displaced across two bars, skippy tresillo-based hats from grime, and gliding 808 bass; Brooklyn drill took the same production.",
+  "popularisedBy": "67; Harlem Spartans; 808Melo",
+  "keyRecord": "67 — Skengman (2015)",
+  "utility": "Pass B inverts the 808 note lengths (long slides become stabs and the stabs ring), moves the ghost snares into new holes and mirrors the hat accents, but leaves the displaced snares and kick alone: the bass answers itself over the same drum skeleton.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "14": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 100
+     },
+     "19": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "28": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 55
+     },
+     "16": {
+      "velocity": 110,
+      "accent": true
+     },
+     "19": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 55
+     },
+     "24": {
+      "velocity": 100
+     },
+     "27": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100,
+      "ratchet": 3
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "23": {
+      "velocity": 55
+     },
+     "31": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true,
+      "gate": 100
+     },
+     "14": {
+      "velocity": 100,
+      "gate": 25
+     },
+     "16": {
+      "velocity": 110,
+      "accent": true,
+      "gate": 100
+     },
+     "22": {
+      "velocity": 100,
+      "gate": 60
+     },
+     "30": {
+      "velocity": 100,
+      "gate": 25
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "density": 40,
+   "lanes": [
+    {},
+    {
+     "anchor": true
+    },
+    {
+     "vel": "rank",
+     "back": false
+    },
+    {
+     "rests": true,
+     "vel": "off"
+    },
+    {
+     "vel": "off",
+     "rings": true
+    },
+    {},
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Phonk: cowbell in the gaps",
+  "category": "Hip-hop, R&B & trap › Memphis rap and phonk",
+  "bpm": 140,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Memphis rap’s lo-fi half-time 808 beats with the 808 cowbell, revived in phonk and the faster drift-phonk style built on cowbell melodies.",
+  "popularisedBy": "DJ Paul; DJ Spanish Fly; Three 6 Mafia",
+  "keyRecord": "",
+  "utility": "Pass B moves the cowbell into the steps it left empty, so the riff answers itself in the gaps like a second player, while kick, triplet hats and the beat-3 snare repeat unchanged.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "3": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "8": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/8T",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "1": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "density": 70,
+   "lanes": [
+    {},
+    {
+     "anchor": true
+    },
+    {
+     "vel": "off",
+     "back": false
+    },
+    {},
+    {
+     "rests": true,
+     "vel": "off"
+    },
+    {},
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Miami bass: stop-start boom",
+  "category": "Electro & club › Miami bass",
+  "bpm": 132,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Mid-1980s Miami dance-rap built on straight TR-808 drums: a long, sustained 808 kick, snare and clap on the backbeat, hissy 16th hats with gaps and electro zaps.",
+  "popularisedBy": "2 Live Crew; Amos Larkins",
+  "keyRecord": "2 Live Crew — Throw The D (1986)",
+  "utility": "Pass B keeps every kick where it is but swaps their lengths: the long boom on the one goes short and the short pick-up booms, a stop-start bass move that keeps dancers on the grid.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true,
+      "gate": 100
+     },
+     "3": {
+      "velocity": 100,
+      "gate": 25
+     },
+     "10": {
+      "velocity": 100,
+      "gate": 70
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "1": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "9": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "6": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "lanes": [
+    {
+     "anchor": false,
+     "vel": "off",
+     "back": false,
+     "rings": true
+    },
+    {
+     "anchor": true
+    },
+    {
+     "vel": "range"
+    },
+    {
+     "anchor": true
+    },
+    {},
+    {
+     "anchor": true
+    },
+    {}
+   ]
+  }
+ },
+ {
+  "name": "Electro: palindrome kick",
+  "category": "Electro & club › Detroit electro",
+  "bpm": 128,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Early-1980s electro: TR-808 emulation of a breakbeat with a syncopated kick, backbeat clap and 16th hats, carried on in Detroit from Cybotron to Drexciya.",
+  "popularisedBy": "Cybotron; Drexciya",
+  "keyRecord": "Afrika Bambaataa — Planet Rock (1982)",
+  "utility": "The kick (1, and of 2, and of 3) is a palindrome about beat 3, so reversing leaves it identical; meanwhile hats flip accents and run backwards and the toms answer with mirrored gaps. The floor keeps the same kick while everything above it turns over.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 110,
+      "accent": true
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "13": {
+      "velocity": 110,
+      "accent": true
+     },
+     "14": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     }
+    },
+    "loopLength": 12
+   }
+  ],
+  "mobius": {
+   "cycle": "upsideback",
+   "lanes": [
+    {
+     "anchor": false,
+     "vel": "off"
+    },
+    {
+     "anchor": true
+    },
+    {
+     "vel": "range"
+    },
+    {},
+    {
+     "gaps": true,
+     "gapLen": "fit",
+     "vel": "off"
+    },
+    {},
+    {
+     "back": false
+    }
+   ]
+  }
+ },
+ {
+  "name": "Bmore: chops answer back",
+  "category": "Electro & club › Baltimore club",
+  "bpm": 130,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Baltimore club from the early 1990s: breakbeat and house at about 130 BPM, kicks on 1, 2 and 3 plus a push after 4, Think-break snares and hats, and chopped call-and-response vocal stabs.",
+  "popularisedBy": "Scottie B; Frank Ski; DJ Technics; Rod Lee",
+  "keyRecord": "",
+  "utility": "Pass B reverses only the chopped stabs (Rim and Texture): the phrase that answered at the end of the bar now calls at the start, like the genre’s vocal call-and-response, over the unchanged kick and Think-break drums.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "13": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "6": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "lanes": [
+    {},
+    {
+     "anchor": true
+    },
+    {
+     "anchor": true
+    },
+    {
+     "vel": "off"
+    },
+    {},
+    {
+     "anchor": true
+    },
+    {
+     "vel": "off"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Jersey: bounce up front",
+  "category": "Electro & club › Jersey club",
+  "bpm": 140,
+  "swing": 50,
+  "length16": 32,
+  "origin": "Newark’s Baltimore-derived club music at about 140 BPM: kicks on 1, 2 and 3, then a dotted 3+3+2 bounce, with bed-squeak samples.",
+  "popularisedBy": "DJ Tameil; Brick Bandits; DJ Tim Dolla",
+  "keyRecord": "",
+  "utility": "Reversing the kick moves the 3+3+2 bounce to the front of each bar (1, e, a of 2, 3, 4) while keeping kicks on 1, 3 and 4, and the bed squeak answers from after the one; the triplet kick fill and claps stay as the fixed turnaround.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 110,
+      "accent": true
+     },
+     "20": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 100
+     },
+     "27": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "11": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 110,
+      "accent": true
+     },
+     "26": {
+      "velocity": 55
+     },
+     "27": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/8T",
+    "steps": {
+     "21": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "23": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/8T",
+    "steps": {
+     "9": {
+      "velocity": 55
+     },
+     "11": {
+      "velocity": 110,
+      "accent": true
+     },
+     "21": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "23": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "lanes": [
+    {
+     "anchor": false,
+     "vel": "off"
+    },
+    {
+     "anchor": true
+    },
+    {},
+    {},
+    {
+     "back": false
+    },
+    {},
+    {
+     "vel": "off"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Ghettotech: clap roll answer",
+  "category": "Electro & club › Ghetto house and ghettotech",
+  "bpm": 148,
+  "swing": 52,
+  "length16": 16,
+  "origin": "Detroit ghettotech (and its Chicago ghetto-house roots) at 140–150 BPM: 909/808 four-on-the-floor with a ghost kick before the bar, claps on 2 and 4, off-beat hats and clap rolls.",
+  "popularisedBy": "DJ Godfather; DJ Assault; DJ Funk",
+  "keyRecord": "",
+  "utility": "Four-on-the-floor and off-beat hats are their own reverse, so pass B keeps the pulse exactly; only the ghost kick and the clap roll jump from before the one to just after it, turning a pick-up into a stutter answer.",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "6": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 100,
+      "ratchet": 2
+     },
+     "15": {
+      "velocity": 100,
+      "ratchet": 3
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "lanes": [
+    {
+     "anchor": false,
+     "vel": "off"
+    },
+    {
+     "anchor": true
+    },
+    {},
+    {
+     "vel": "off"
+    },
+    {},
+    {
+     "vel": "range"
+    },
+    {}
+   ]
+  }
+ }
+]

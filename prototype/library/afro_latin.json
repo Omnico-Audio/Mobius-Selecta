@@ -1,0 +1,2179 @@
+[
+ {
+  "name": "Conga talkback",
+  "category": "Afro & Caribbean › Afro house",
+  "bpm": 122,
+  "swing": 54,
+  "length16": 32,
+  "origin": "Afro house is house music developed mainly in South Africa from the 1990s, with African percussion over a steady house kick. Here the congas and rim carry the conversation while kick, clap and hats hold still.",
+  "popularisedBy": "Black Coffee",
+  "keyRecord": "Master KG feat. Nomcebo Zikode — Jerusalema (2020)",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "18": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "26": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "19": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "25": {
+      "velocity": 100
+     },
+     "29": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 55
+     },
+     "4": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "18": {
+      "velocity": 55
+     },
+     "20": {
+      "velocity": 100
+     },
+     "23": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 55
+     },
+     "27": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 110,
+      "accent": true
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 55
+     },
+     "1": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 55
+     },
+     "3": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 55
+     },
+     "5": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 55
+     },
+     "7": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 55
+     },
+     "9": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 55
+     },
+     "11": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 55
+     },
+     "13": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 55
+     },
+     "15": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 55
+     },
+     "17": {
+      "velocity": 100
+     },
+     "18": {
+      "velocity": 55
+     },
+     "19": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 55
+     },
+     "21": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 55
+     },
+     "23": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 55
+     },
+     "25": {
+      "velocity": 100
+     },
+     "26": {
+      "velocity": 55
+     },
+     "27": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 55
+     },
+     "29": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 55
+     },
+     "31": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "every": 1,
+   "lanes": [
+    {},
+    {
+     "back": false
+    },
+    {
+     "back": false
+    },
+    {},
+    {},
+    {
+     "back": false
+    },
+    {}
+   ]
+  },
+  "utility": "Pass B plays the two-bar conga and rim phrase backwards, so the percussion answers its own call while kick, clap, hats and shaker (all back-proof or locked) keep the floor steady."
+ },
+ {
+  "name": "Log drum answer",
+  "category": "Afro & Caribbean › Amapiano",
+  "bpm": 113,
+  "swing": 56,
+  "length16": 32,
+  "origin": "Amapiano emerged in Gauteng townships in the mid-2010s from local house scenes. Its signature is the log drum, a wide percussive bass that plays syncopated phrases over kick, shakers and rim.",
+  "popularisedBy": "Kabza De Small, DJ Maphorisa",
+  "keyRecord": "Tyla — Water (2023)",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 55
+     },
+     "18": {
+      "velocity": 55
+     },
+     "22": {
+      "velocity": 55
+     },
+     "26": {
+      "velocity": 55
+     },
+     "30": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "6": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "25": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 110,
+      "accent": true
+     },
+     "19": {
+      "velocity": 100
+     },
+     "23": {
+      "velocity": 100
+     },
+     "26": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "1": {
+      "velocity": 55
+     },
+     "2": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 55
+     },
+     "4": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 100
+     },
+     "13": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 55
+     },
+     "16": {
+      "velocity": 110,
+      "accent": true
+     },
+     "17": {
+      "velocity": 55
+     },
+     "18": {
+      "velocity": 100
+     },
+     "19": {
+      "velocity": 55
+     },
+     "20": {
+      "velocity": 100
+     },
+     "21": {
+      "velocity": 55
+     },
+     "22": {
+      "velocity": 100
+     },
+     "23": {
+      "velocity": 55
+     },
+     "24": {
+      "velocity": 100
+     },
+     "25": {
+      "velocity": 55
+     },
+     "26": {
+      "velocity": 100
+     },
+     "27": {
+      "velocity": 55
+     },
+     "28": {
+      "velocity": 100
+     },
+     "29": {
+      "velocity": 55
+     },
+     "30": {
+      "velocity": 100
+     },
+     "31": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "upsideback",
+   "every": 2,
+   "lanes": [
+    {},
+    {
+     "back": false,
+     "vel": "off"
+    },
+    {
+     "back": false,
+     "vel": "off"
+    },
+    {
+     "back": false,
+     "vel": "off"
+    },
+    {
+     "vel": "rank"
+    },
+    {
+     "back": false,
+     "vel": "off"
+    },
+    {}
+   ]
+  },
+  "utility": "After four bars as written, the log drum phrase runs backwards for four bars with its loud and soft notes swapped: a new bassline from the same notes, while drums and shakers are untouched."
+ },
+ {
+  "name": "Three-step palindrome",
+  "category": "Afro & Caribbean › Gqom",
+  "bpm": 126,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Gqom came out of Durban in the early 2010s: minimal, raw, bass-heavy and tom-led, and it does not use the house four-on-the-floor; kicks are grouped in threes.",
+  "popularisedBy": "DJ Lag, Babes Wodumo",
+  "keyRecord": "Distruction Boyz — Omunye (2017)",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "8": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 55
+     },
+     "5": {
+      "velocity": 55
+     }
+    },
+    "loopLength": 6
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     }
+    }
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "lanes": [
+    {
+     "anchor": false,
+     "vel": "off"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {
+     "back": false
+    }
+   ]
+  },
+  "utility": "Pass B reverses the 3+3+3+3+4 kick into 4+3+3+3+3, so the two-bar phrase becomes a palindrome: the threes push away from the one in bar 1 and land on it at the end of bar 2. The 6-step tom loop reverses every pass for extra lopsidedness."
+ },
+ {
+  "name": "Clave-locked percussion",
+  "category": "Afro & Caribbean › Afrobeats",
+  "bpm": 104,
+  "swing": 56,
+  "length16": 16,
+  "origin": "Afrobeats took shape in Nigeria, Ghana and the UK from the late 1990s; songs usually sit in 4/4 over a driving drum beat organised by a 3-2 or 2-3 clave.",
+  "popularisedBy": "Wizkid, D’banj, Fuse ODG",
+  "keyRecord": "Drake & Wizkid — One Dance (2016)",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 55
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "1": {
+      "velocity": 55
+     },
+     "2": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 55
+     },
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "5": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     },
+     "13": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "density": 50,
+   "lanes": [
+    {},
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "off"
+    },
+    {
+     "anchor": true
+    },
+    {
+     "rests": true,
+     "vel": "off"
+    },
+    {
+     "vel": "rank"
+    },
+    {}
+   ]
+  },
+  "utility": "On pass B the congas play in their own gaps and the shaker accents move from 2 and 4 onto the in-between 16ths, a groove lift; the clave and kick are locked so the 3-2 never crosses."
+ },
+ {
+  "name": "Bell and its shadow",
+  "category": "Afro & Caribbean › 12/8 bell timeline",
+  "bpm": 118,
+  "swing": 50,
+  "length16": 16,
+  "origin": "The West African standard bell pattern: seven strokes in twelve pulses (2-2-1-2-2-2-1), the timeline every other part is measured against while dancers feel four beats. It is also the Afro-Cuban 6/8 bell.",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "rows": [
+   {
+    "res": "1/8T",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/8T",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/8T",
+    "steps": {
+     "1": {
+      "velocity": 55
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 55
+     },
+     "5": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 55
+     },
+     "11": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "density": 100,
+   "lanes": [
+    {},
+    {},
+    {},
+    {},
+    {
+     "rests": true,
+     "vel": "off"
+    },
+    {
+     "vel": "off",
+     "back": false
+    },
+    {}
+   ]
+  },
+  "utility": "Pass B plays the bell in its own holes: the five empty pulses, which form the 12/8 rumba clave started one pulse late. Bell and shadow interlock like answering drums, and the four dance beats never move."
+ },
+ {
+  "name": "Dembow timbal switch",
+  "category": "Latin & Brazil › Reggaeton / dembow",
+  "bpm": 94,
+  "swing": 50,
+  "length16": 32,
+  "origin": "Dembow is the two-bar \"boom-ch-boom-chick\" loop named after Shabba Ranks’ 1990 \"Dem Bow\" (Steely & Clevie riddim); via Panama and Puerto Rico it became the backbone of reggaeton.",
+  "popularisedBy": "Steely & Clevie, Shabba Ranks, DJ Playero",
+  "keyRecord": "Shabba Ranks — Dem Bow (1990)",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "19": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "27": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 100
+     },
+     "18": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 100
+     },
+     "26": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 55
+     },
+     "18": {
+      "velocity": 55
+     },
+     "26": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "26": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     },
+     "29": {
+      "velocity": 100
+     },
+     "31": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "1": {
+      "velocity": 55
+     },
+     "3": {
+      "velocity": 55
+     },
+     "5": {
+      "velocity": 55
+     },
+     "7": {
+      "velocity": 55
+     },
+     "9": {
+      "velocity": 55
+     },
+     "11": {
+      "velocity": 55
+     },
+     "13": {
+      "velocity": 55
+     },
+     "15": {
+      "velocity": 55
+     },
+     "17": {
+      "velocity": 55
+     },
+     "19": {
+      "velocity": 55
+     },
+     "21": {
+      "velocity": 55
+     },
+     "23": {
+      "velocity": 55
+     },
+     "25": {
+      "velocity": 55
+     },
+     "27": {
+      "velocity": 55
+     },
+     "29": {
+      "velocity": 55
+     },
+     "31": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "every": 2,
+   "laneTable": "subtle",
+   "lanes": [
+    {},
+    {
+     "lane": true,
+     "vel": "off"
+    },
+    {
+     "lane": true,
+     "vel": "off"
+    },
+    {
+     "lane": true,
+     "vel": "off"
+    },
+    {
+     "vel": "off"
+    },
+    {
+     "lane": true,
+     "vel": "off"
+    },
+    {}
+   ]
+  },
+  "utility": "Every four bars the dembow moves from snare to rimshot/timbal and the hats hand over to the shaker: the rhythm the dancers know stays exactly in place, only the colour switches, like a verse-to-hook change."
+ },
+ {
+  "name": "Four-floor to dembow kick",
+  "category": "Latin & Brazil › Moombahton",
+  "bpm": 108,
+  "swing": 52,
+  "length16": 32,
+  "origin": "Moombahton began in late 2009 when Washington DJ Dave Nada slowed Afrojack’s remix of \"Moombah\" from 128 to 108 BPM; it pairs house sounds with reggaeton’s bouncy percussion, usually at 100-110 BPM.",
+  "popularisedBy": "Dave Nada",
+  "keyRecord": "",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "19": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "27": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "18": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "26": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "20": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 100
+     },
+     "19": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 100
+     },
+     "27": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "30": {
+      "velocity": 100
+     },
+     "31": {
+      "velocity": 100
+     }
+    }
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "every": 2,
+   "laneTable": "subtle",
+   "lanes": [
+    {
+     "anchor": false,
+     "lane": true,
+     "vel": "off"
+    },
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "off"
+    },
+    {
+     "lane": true,
+     "vel": "off"
+    },
+    {},
+    {
+     "vel": "off"
+    }
+   ]
+  },
+  "utility": "Every four bars kick and tom trade parts: the four-on-the-floor kick becomes a tom and the 3-3-2 tom figure becomes the kick, a switch from house drive to reggaeton bounce with no new notes written."
+ },
+ {
+  "name": "Tamborzão accent flip",
+  "category": "Latin & Brazil › Baile funk",
+  "bpm": 130,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Funk carioca from Rio de Janeiro; its tamborzão groove lays sampled atabaque hand-drum figures over a Volt Mix/808 base, often voiced \"bum-cha-cha, bum-cha-cha\".",
+  "popularisedBy": "DJ Luciano, DJ Marlboro",
+  "keyRecord": "",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "11": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "lanes": [
+    {},
+    {
+     "vel": "off"
+    },
+    {},
+    {},
+    {
+     "vel": "rank"
+    },
+    {},
+    {}
+   ]
+  },
+  "utility": "Pass B keeps every atabaque stroke in place but swaps loud and soft, so \"BUM-cha-cha\" answers as \"bum-cha-CHA\": a call-and-response in accents that keeps the 808 base untouched."
+ },
+ {
+  "name": "Tresillo bounce back",
+  "category": "Afro & Caribbean › Dancehall",
+  "bpm": 96,
+  "swing": 52,
+  "length16": 16,
+  "origin": "Digital dancehall grew from Jamaica’s mid-1980s drum-machine riddims; many riddims ride a 3+3+2 tresillo kick under a clap on 2 and 4.",
+  "popularisedBy": "King Jammy",
+  "keyRecord": "Wayne Smith — Under Mi Sleng Teng (1985)",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "lanes": [
+    {
+     "anchor": false,
+     "vel": "off"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ]
+  },
+  "utility": "Pass B turns each 3+3+2 kick into 2+3+3: still on 1 and 3, but the push now comes after the beat instead of before it, a bounce-and-answer that dancers feel as a lift. Clap and hats are back-proof."
+ },
+ {
+  "name": "Clave-safe tumbao",
+  "category": "Latin & Brazil › Salsa / son (2-3 clave)",
+  "bpm": 96,
+  "swing": 50,
+  "length16": 32,
+  "origin": "Son and salsa are governed by clave; most salsa is in 2-3. The bass tumbao anticipates on 2& and 4, and the conga tumbao repeats every bar.",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "6": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "12": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 110,
+      "accent": true
+     },
+     "20": {
+      "velocity": 100
+     },
+     "24": {
+      "velocity": 110,
+      "accent": true
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 100
+     },
+     "28": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 55
+     },
+     "2": {
+      "velocity": 55
+     },
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "6": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     },
+     "16": {
+      "velocity": 55
+     },
+     "18": {
+      "velocity": 55
+     },
+     "20": {
+      "velocity": 110,
+      "accent": true
+     },
+     "22": {
+      "velocity": 55
+     },
+     "24": {
+      "velocity": 55
+     },
+     "26": {
+      "velocity": 55
+     },
+     "28": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "2": {
+      "velocity": 55
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 55
+     },
+     "8": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 55
+     },
+     "16": {
+      "velocity": 100
+     },
+     "18": {
+      "velocity": 55
+     },
+     "20": {
+      "velocity": 100
+     },
+     "22": {
+      "velocity": 55
+     },
+     "24": {
+      "velocity": 100
+     },
+     "26": {
+      "velocity": 55
+     },
+     "28": {
+      "velocity": 100
+     },
+     "30": {
+      "velocity": 55
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "backforth",
+   "lanes": [
+    {},
+    {},
+    {
+     "back": false
+    },
+    {
+     "anchor": true
+    },
+    {},
+    {
+     "back": false
+    },
+    {}
+   ]
+  },
+  "utility": "Pass B reverses only the one-bar conga bar: every stroke stays on its 8th, but the slap moves from 2 to 4 and the open tones from 4-4& to 1&-2, a clave-neutral variation (the figure repeats every bar). Clave, bass and bell stay put; reversing the clave itself would cross it."
+ },
+ {
+  "name": "Surdo-safe tamborim",
+  "category": "Latin & Brazil › Samba batucada",
+  "bpm": 100,
+  "swing": 53,
+  "length16": 16,
+  "origin": "Samba batucada is a fast, syncopated percussion ensemble; the low surdo marks the second beat of each 2/4 bar, a higher surdo the first, while caixa, tamborim and agogô play over them.",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 55
+     },
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "8": {
+      "velocity": 55
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "2": {
+      "velocity": 55
+     },
+     "3": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 55
+     },
+     "7": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 55
+     },
+     "11": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 55
+     },
+     "15": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "4": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "11": {
+      "velocity": 100
+     },
+     "13": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "1": {
+      "velocity": 55
+     },
+     "2": {
+      "velocity": 55
+     },
+     "3": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 100
+     },
+     "5": {
+      "velocity": 55
+     },
+     "6": {
+      "velocity": 55
+     },
+     "7": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     },
+     "9": {
+      "velocity": 55
+     },
+     "10": {
+      "velocity": 55
+     },
+     "11": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     },
+     "13": {
+      "velocity": 55
+     },
+     "14": {
+      "velocity": 55
+     },
+     "15": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "all4",
+   "lanes": [
+    {},
+    {
+     "back": false,
+     "vel": "off"
+    },
+    {},
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "range"
+    },
+    {
+     "back": false,
+     "vel": "off"
+    },
+    {}
+   ]
+  },
+  "utility": "Over four passes the tamborim and agogô play as written, backwards, accent-flipped and both, a built-in variation cycle like a bateria leader cueing new figures; the surdos stay anchored so the weight on 2 never moves."
+ },
+ {
+  "name": "Guacharaca lift",
+  "category": "Latin & Brazil › Cumbia / digital cumbia",
+  "bpm": 95,
+  "swing": 50,
+  "length16": 16,
+  "origin": "Cumbia is Colombian music in 2/2 or 2/4; the guacharaca scraper gives its \"chu-chucu-chu\" rhythm. Digital cumbia puts that rhythm on electronic drums.",
+  "popularisedBy": "",
+  "keyRecord": "",
+  "rows": [
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "4": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "2": {
+      "velocity": 100
+     },
+     "6": {
+      "velocity": 100
+     },
+     "10": {
+      "velocity": 100
+     },
+     "14": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {
+     "0": {
+      "velocity": 110,
+      "accent": true
+     },
+     "2": {
+      "velocity": 100
+     },
+     "3": {
+      "velocity": 100
+     },
+     "4": {
+      "velocity": 110,
+      "accent": true
+     },
+     "6": {
+      "velocity": 100
+     },
+     "7": {
+      "velocity": 100
+     },
+     "8": {
+      "velocity": 110,
+      "accent": true
+     },
+     "10": {
+      "velocity": 100
+     },
+     "11": {
+      "velocity": 100
+     },
+     "12": {
+      "velocity": 110,
+      "accent": true
+     },
+     "14": {
+      "velocity": 100
+     },
+     "15": {
+      "velocity": 100
+     }
+    }
+   },
+   {
+    "res": "1/16",
+    "steps": {}
+   }
+  ],
+  "mobius": {
+   "cycle": "mobius",
+   "lanes": [
+    {},
+    {
+     "vel": "off"
+    },
+    {},
+    {},
+    {
+     "vel": "off"
+    },
+    {
+     "vel": "range"
+    },
+    {}
+   ]
+  },
+  "utility": "Pass B moves the guacharaca accent from the \"chu\" onto the \"chucu\" 16ths, so the scrape leans forward into each beat: a lift for the second half of a phrase with every stroke still in place."
+ }
+]

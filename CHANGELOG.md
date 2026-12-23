@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2
+
+A preset library that goes well beyond four-on-the-floor: 56 presets in nine families, each chosen for what its flipped pass does on a dance floor.
+
+- 48 new presets with sub-categories: Breaks & UK bass, Hip-hop, R&B & trap, Electro & club, Afro & Caribbean, Latin & Brazil, Four-floor with the kick not the story, World meters & cycles (7/8, 9/8, 11/8, maqsum, gnawa, tihai, kotekan), and Minimalism, polymeter & Euclid. Only 5 use a plain four-on-the-floor kick.
+- Each preset carries notes: what the rhythm is and where it's from, who popularised it and a key record where a source confirms it, and what pass B does musically. Hover the preset line to read them.
+- The preset menu is grouped by family.
+- [last of 4] and [last of 8]: the flip lands only on the last pass, like a turnaround bar (A A A B).
+- BACK can mirror about any step, not just beat 1. Right-click or Shift-click it to move the mirror. On step 15, son clave 3-2 becomes 2-3.
+- Gap flips pad to whole bars of the pattern's own meter, so they work in 7/8 and 9/8. The bar counter follows the meter too.
+- A warning when backwards would sound identical.
+
 ## 0.1
 
 The first sketch of Mobius Selecta, a playable browser page to hear the idea before the plugin is built.

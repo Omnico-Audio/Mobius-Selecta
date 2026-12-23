@@ -197,7 +197,7 @@
         const sz = 5 + h.velocity / 127 * 7, x = (h.t / g.res + 0.5) / n * 100;
         gHtml += `<div class="gh" style="--c:${COLORS[h.sound]};left:calc(${x}% - ${sz * 0.36}px);top:${8 - sz * 0.36}px;width:${sz * 0.72}px;height:${sz * 0.72}px" title="${ROLES[h.sound]}"></div>`;
       }
-      lab = 'B ' + KIND[seg.kind] + (seg.len !== g.len ? ' · ' + (seg.len / E.BAR) + ' bars' : '');
+      lab = 'B ' + KIND[seg.kind] + (seg.len !== g.len ? ' · ' + (+(seg.len / E.barTicks(pat)).toFixed(2)) + ' bars' : '');
     } else if (L.anchor && !empty) lab = 'anchored';
     gh.innerHTML = `<span class="glab">${lab}</span>` + gHtml;
   }
@@ -252,13 +252,14 @@
   const VEL_TIPS = { range: 'Loud becomes soft within this lane\u2019s own range', axis: 'Mirror about the VEL AXIS macro', rank: 'Mirror the lane\u2019s own loudness levels: loudest becomes quietest', off: 'Velocity doesn\u2019t flip' };
   const GAP_MODES = ['off', 'bars', 'run', 'fit'];
   const GAP_TIPS = { off: 'Gaps between hits don\u2019t change', bars: 'Mirror the gaps on the note-value ladder; pass B is padded to whole bars', run: 'Mirror the gaps and let pass B run at its new length', fit: 'Mirror the gaps, then squeeze pass B back into the loop (the axis has little effect here)' };
-  function chip(label, on, tip, fn) { const b = document.createElement('button'); b.textContent = '[' + label + ']'; if (on) b.classList.add('on'); b.title = tip; b.onclick = fn; return b; }
+  function chip(label, on, tip, fn) { const b = document.createElement('button'); b.textContent = '[' + label + ']'; if (on) b.classList.add('on'); b.title = tip; b.onclick = ev => fn(ev); return b; }
   function buildMobius() {
     const m = pat.mobius;
     const cyc = $('cycle'); cyc.innerHTML = '';
     for (const k of Object.keys(E.CYCLES)) cyc.appendChild(chip(E.CYCLE_NAMES[k], m.cycle === k, CYCLE_TIPS[k], () => { m.cycle = k; say('Cycle: ' + E.CYCLE_NAMES[k] + '.'); afterChange(); }));
     const ev = $('every'); ev.innerHTML = '';
-    for (const k of [1, 2, 4]) ev.appendChild(chip(k === 1 ? '1 pass' : k + ' passes', m.every === k, 'How many passes play before the cycle moves on', () => { m.every = k; afterChange(); }));
+    for (const k of [1, 2, 4]) ev.appendChild(chip(k === 1 ? '1 pass' : k + ' passes', m.every === k && !m.turn, 'Each pass of the cycle plays this many times (2 passes: A A B B)', () => { m.every = k; m.turn = false; afterChange(); }));
+    for (const k of [4, 8]) ev.appendChild(chip('last of ' + k, m.every === k && !!m.turn, 'The flip plays only on the last pass of ' + k + ' (A A A B), like a turnaround bar', () => { m.every = k; m.turn = true; afterChange(); }));
     const tb = $('table'); tb.innerHTML = '';
     tb.appendChild(chip('kick↔hat', m.laneTable === 'register', 'Lane flip pairs: Kick\u2194Hat, Snare\u2194Rim, Tom/Bell\u2194Shaker', () => { m.laneTable = 'register'; afterChange(); }));
     tb.appendChild(chip('kick↔tom', m.laneTable === 'subtle', 'Lane flip pairs: Kick\u2194Tom/Bell, Snare\u2194Rim, Hat\u2194Shaker', () => { m.laneTable = 'subtle'; afterChange(); }));
@@ -273,7 +274,13 @@
       const partner = E.LANE_TABLES[m.laneTable][li];
       add(t('lane', L.lane ? '→ ' + ROLES[partner].toLowerCase() : 'off', 'Pass B plays this lane on its partner\u2019s sound (' + ROLES[partner] + ')'));
       add(t('rests', L.rests ? 'on' : 'off', 'Pass B plays in this lane\u2019s gaps instead of its hits, never more hits than written'));
-      add(t('back', L.back ? 'on' : 'off', 'This lane plays backwards in cycles that include back'));
+      const bk = chip(L.back ? 'on @' + ((L.backAt | 0) + 1) : 'off', L.back, 'Plays backwards in cycles that include back, mirrored about step ' + ((L.backAt | 0) + 1) + '. Click: on/off. Right-click or Shift-click: move the mirror step (step 1 keeps beats 1 and 3; on step 15, son clave 3-2 becomes 2-3).', ev => {
+        if (ev && ev.shiftKey && L.back) { L.backAt = ((L.backAt | 0) + 1) % E.laneGeom(pat, li).n; afterChange(); return; }
+        L.back = !L.back; afterChange();
+      });
+      bk.dataset.k = 'back';
+      bk.addEventListener('contextmenu', ev => { ev.preventDefault(); if (!L.back) return; L.backAt = ((L.backAt | 0) + 1) % E.laneGeom(pat, li).n; say(ROLES[li] + ' plays backwards about step ' + (L.backAt + 1) + '.'); afterChange(); });
+      add(bk);
       add(t('rings', L.rings ? 'on' : 'off', 'Long notes become short and short become long (uses each hit\u2019s gate)'));
       add(chip(L.gaps ? L.gapLen : 'off', L.gaps, GAP_TIPS[L.gaps ? L.gapLen : 'off'] + '. Click to change.', () => {
         const cur = L.gaps ? L.gapLen : 'off', nx = GAP_MODES[(GAP_MODES.indexOf(cur) + 1) % GAP_MODES.length];
@@ -285,7 +292,7 @@
     const w = [];
     const hasR = (E.CYCLES[m.cycle] || []).some(k => k.includes('R'));
     m.lanes.forEach((L, li) => {
-      if (hasR && L.back && !L.anchor) { const k = E.backIsShift(pat, li); if (k !== null) w.push(`${ROLES[li]}: backwards is the same pattern shifted by ${k} step${k === 1 ? '' : 's'}, so you may hear no change.`); }
+      if (hasR && L.back && !L.anchor) { const k = E.backIsShift(pat, li); if (k === 0) w.push(`${ROLES[li]}: backwards is identical, so this lane won't change.`); else if (k !== null) w.push(`${ROLES[li]}: backwards is the same pattern shifted by ${k} step${k === 1 ? '' : 's'}` + (m.lanes.some(x => x.anchor) ? ', heard as a new grouping against the anchored lanes.' : '.')); }
       const ap = Math.max(...cycles[li].segs.map(s => s.approx || 0));
       if (ap) w.push(`${ROLES[li]}: ${ap} gap${ap > 1 ? 's' : ''} rounded to the nearest note value.`);
     });
@@ -340,14 +347,16 @@
   function syncTop() {
     $('bpm').value = pat.bpm; $('swing').value = pat.swing; $('swingV').textContent = pat.swing; $('seed').value = pat.seed;
     $('preset').value = presetIdx;
-    $('family').textContent = [pat.family, pat.origin].filter(Boolean).join(' · ');
-    $('family').title = pat.origin || '';
+    const sub = (pat.category || pat.family || '').split('›').pop().trim();
+    $('family').textContent = [sub, pat.origin].filter(Boolean).join(' · ');
+    $('family').title = [pat.category, pat.origin, pat.utility && ('Pass B: ' + pat.utility), pat.keyRecord && ('Key record: ' + pat.keyRecord)].filter(Boolean).join('\n');
   }
   function status() {
     const parts = [];
     if (playing) {
       const T = Math.floor(posTick), li = refLane(), pa = E.passAt(pat, li, T, cycles);
-      parts.push(`BAR <b>${Math.floor(T / E.BAR) + 1}</b>`, `STEP <b>${Math.floor((T % E.BAR) / E.STEP16) + 1}</b>`, `PASS <b>${pa.kind === 'P' ? 'A' : 'B'}</b> ${KIND[pa.kind]}`);
+      const bar = E.barTicks(pat);
+      parts.push(`BAR <b>${Math.floor(T / bar) + 1}</b>`, `STEP <b>${Math.floor((T % bar) / E.STEP16) + 1}</b>`, `PASS <b>${pa.kind === 'P' ? 'A' : 'B'}</b> ${KIND[pa.kind]}`);
     } else parts.push('Press [ PLAY ] or Space. Arrow keys change preset.');
     parts.push(`<span>${E.describe(pat)}</span>`);
     if (msg) parts.push(`<span id="msg">${msg}</span>`);
@@ -356,7 +365,11 @@
 
   // ---------------------------------------------------------------- wiring
   function init() {
-    $('preset').innerHTML = PRESETS.map((p, i) => `<option value="${i}">${p.name}</option>`).join('');
+    // Presets are grouped by family (the part of "Family › Sub-category" before the ›).
+    const groups = new Map();
+    PRESETS.forEach((p, i) => { const fam = (p.category || 'Demo').split('›')[0].trim(); if (!groups.has(fam)) groups.set(fam, []); groups.get(fam).push(i); });
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    $('preset').innerHTML = [...groups].map(([fam, idx]) => `<optgroup label="${esc(fam)}">` + idx.map(i => `<option value="${i}">${esc(PRESETS[i].name)}</option>`).join('') + '</optgroup>').join('');
     if (restore()) { afterChange(true); say('Restored your last session.'); } else loadPreset(0);
     drawPools();
     $('play').onclick = () => playing ? stop() : start();
