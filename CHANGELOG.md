@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.3
+
+Hits you place yourself now go through the Möbius treatment with everything else.
+
+- New hits all start at the same level, and the default flip mirrors loud and soft within a lane's own range, so a lane at one level used to come out unchanged. A lane at one level now mirrors about VEL AXIS instead (100 becomes 28), so your hits flip straight away.
+- After each edit, if a lane would still sound the same on pass B, the status line says why: it's anchored (press L), its flips are off in the lane table, or played backwards it comes out the same.
+- Every preset sounds exactly as before: where a preset relied on a steady lane staying steady (a backbeat snare, for example), that lane's velocity flip is now set to off explicitly.
+
 ## 0.2.2
 
 You can now see what changed on every flipped pass.

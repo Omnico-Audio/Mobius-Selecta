@@ -132,7 +132,10 @@
     let out;
     if (mode === 'range') {
       const lo = Math.min(...vs), hi = Math.max(...vs);
-      out = vs.map(v => lo + hi - v);
+      // With a single level (for example freshly placed hits, all at 100) the lane's range
+      // has no width and the mirror would change nothing, so it mirrors about VEL AXIS instead.
+      const a = pat.mobius.velAxis;
+      out = lo === hi ? vs.map(v => clamp(2 * a - v, 1, 127)) : vs.map(v => lo + hi - v);
     } else if (mode === 'axis') {
       const a = pat.mobius.velAxis;
       out = vs.map(v => clamp(2 * a - v, 1, 127));

@@ -259,13 +259,29 @@
   }
   function drawAll() { updateViews(Math.floor(posTick), true); }
 
+  // After an edit, say plainly if this lane still sounds the same on pass B, and why.
+  function laneChanges(li) {
+    const c = cycles[li], a = c.segs.find(x => x.kind === 'P'), key = h => [h.t, h.sound, h.velocity, h.accent, h.gate].join();
+    return c.segs.some(x => x.kind !== 'P' && (x.len !== a.len || x.hits.map(key).join('|') !== a.hits.map(key).join('|')));
+  }
+  function explainLane(li) {
+    if (!Object.keys(pat.rows[li].steps).length || pat.mobius.cycle === 'same' || laneChanges(li)) return '';
+    const L = pat.mobius.lanes[li], hasR = (E.CYCLES[pat.mobius.cycle] || []).some(k => k.includes('R')), hasI = (E.CYCLES[pat.mobius.cycle] || []).some(k => k.includes('I'));
+    if (L.anchor) return ` ${ROLES[li]} is anchored, so it never flips: press L on the lane to let it.`;
+    if (hasR && L.back && E.backIsShift(pat, li) === 0) return ` Played backwards, ${ROLES[li]} comes out the same; move its mirror step (right-click BACK) or add an off-beat hit.`;
+    const offI = L.vel === 'off' && !L.lane && !L.rests && !L.gaps && !L.rings;
+    if (hasI && offI && (!hasR || !L.back)) return ` ${ROLES[li]} doesn\u2019t change on pass B: all its flips are off in the lane table below.`;
+    if (hasR && !hasI && !L.back) return ` ${ROLES[li]} doesn\u2019t change on pass B: its BACK is off in the lane table below.`;
+    return ` ${ROLES[li]} sounds the same on pass B with these settings; try another flip in the lane table below.`;
+  }
+
   function bindTrack(li, tr) {
     let drag = null;
     const stepAt = ev => { const r = tr.getBoundingClientRect(), n = E.laneGeom(pat, li).n; return Math.max(0, Math.min(n - 1, Math.floor((ev.clientX - r.left) / r.width * n))); };
     tr.addEventListener('pointerdown', ev => {
       if (ev.button !== 0) return;
       const s = stepAt(ev), steps = pat.rows[li].steps;
-      if (views[li].kind !== 'P') say(ROLES[li] + ' is showing pass B. Your edit changes pass A, the written pattern, and pass B follows.');
+      if (views[li].kind !== 'P') say(ROLES[li] + ' is showing pass B: edits change pass A, the written pattern, and pass B follows.');
       const existed = !!steps[s];
       if (!existed) steps[s] = E.makeStep(100);
       drag = { s, y: ev.clientY, v0: steps[s].velocity, moved: false, existed };
@@ -283,16 +299,18 @@
     });
     const end = () => {
       if (!drag) return;
-      if (!drag.moved && drag.existed) { delete pat.rows[li].steps[drag.s]; say(ROLES[li] + ' step ' + (drag.s + 1) + ' removed.'); }
-      else if (!drag.moved) say(ROLES[li] + ' step ' + (drag.s + 1) + ' added.');
-      drag = null; afterChange();
+      let m = '';
+      if (!drag.moved && drag.existed) { delete pat.rows[li].steps[drag.s]; m = ROLES[li] + ' step ' + (drag.s + 1) + ' removed.'; }
+      else if (!drag.moved) m = ROLES[li] + ' step ' + (drag.s + 1) + ' added.';
+      else m = msg;
+      drag = null; rebuild(); say(m + explainLane(li)); afterChange();
     };
     tr.addEventListener('pointerup', end); tr.addEventListener('pointercancel', end);
     tr.addEventListener('contextmenu', ev => {
       ev.preventDefault();
       const s = stepAt(ev), st = pat.rows[li].steps[s];
       if (!st) return;
-      st.accent = !st.accent; say(ROLES[li] + ' step ' + (s + 1) + (st.accent ? ' accented.' : ': accent off.')); afterChange();
+      st.accent = !st.accent; rebuild(); say(ROLES[li] + ' step ' + (s + 1) + (st.accent ? ' accented.' : ': accent off.') + explainLane(li)); afterChange();
     });
   }
 

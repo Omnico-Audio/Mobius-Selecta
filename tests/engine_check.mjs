@@ -57,6 +57,28 @@ for (const axis of [3, 3.5, 4, 4.5, 5]) for (const g of E.LADDER) {
   if (2 * axis - E.ladderPos(g) >= 0 && 2 * axis - E.ladderPos(g) <= E.LADDER.length - 1 && lo >= 0) ok(twice === g, `ladder mirror twice = original (gap ${g}, axis ${axis})`);
 }
 
+// ---- hits you place yourself flip too: a lane at one level mirrors about VEL AXIS
+{
+  const p = E.emptyPattern();
+  for (const i of [2, 6, 11]) p.rows[3].steps[i] = E.makeStep(100);
+  const b = E.flipVelocity(p, 3, E.baseHits(p, 3), 'range').map(h => h.velocity);
+  ok(eq(b, [28, 28, 28]), `fresh hits at 100 flip to 28 about axis 64 (got ${b})`);
+  ok(eq(E.flipVelocity(p, 3, E.flipVelocity(p, 3, E.baseHits(p, 3), 'range'), 'range').map(h => h.velocity), [100, 100, 100]), 'single-level flip undoes itself');
+  // every empty lane of every preset: three new hits at 100 sound different on pass B unless anchored
+  let same = 0, tested = 0;
+  for (const pr of PRESETS) {
+    const q = E.normalise(pr);
+    q.rows.forEach((row, li) => {
+      if (Object.keys(row.steps).length || q.mobius.lanes[li].anchor || q.mobius.cycle === 'same') return;
+      for (const st of [2, 6, 11]) row.steps[st] = E.makeStep(100);
+      const c = E.laneCycle(q, li), A = c.segs.find(x => x.kind === 'P'), key = h => [h.t, h.sound, h.velocity, h.gate].join();
+      tested++; if (!c.segs.some(x => x.kind !== 'P' && x.hits.map(key).join('|') !== A.hits.map(key).join('|'))) same++;
+      row.steps = {};
+    });
+  }
+  ok(same === 0, `new hits in empty lanes change on pass B (${tested - same} of ${tested})`);
+}
+
 // ---- the source video's duration examples
 {
   const m = (g, a) => E.mirrorGap(g, a).g;

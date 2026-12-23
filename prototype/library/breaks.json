@@ -1167,7 +1167,9 @@
    "twist": 50,
    "lanes": [
     {},
-    {},
+    {
+     "vel": "off"
+    },
     {
      "vel": "off",
      "back": false
