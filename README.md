@@ -22,6 +22,10 @@ Download `prototype/index.html` and open it in a browser, then press **[ PLAY ]*
 
 Edits are kept in your browser between visits.
 
+## Sounds
+
+The sketch plays a synthesised kit, except Texture's first sound (**rec**), which is a recording supplied by Omnico Audio for this project. The original is `assets/samples/texture.wav` (6.4 s, 48 kHz stereo); the sketch uses a compressed copy in `prototype/samples/texture.mp3`. The plugin will fill every lane from your own recordings through the shared recording analyser.
+
 ## Development
 
 ```

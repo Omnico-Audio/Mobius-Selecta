@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6
+
+- The Texture recording is part of the standard release. The original file is in `assets/samples/texture.wav`, unchanged, for the plugin's built-in kit; the sketch plays a compressed copy, `prototype/samples/texture.mp3` (192 kbps, leading silence trimmed).
+
 ## 0.2.5
 
 - Texture can play a recorded sample: when `prototype/samples/texture.mp3` is present, the build inlines it and it becomes Texture's **rec** sound (s1), with the tonal voices on s2 to s6. It is peak-normalised to sit behind the drums, and a new texture hit fades out the previous one so long tails don't pile up.
