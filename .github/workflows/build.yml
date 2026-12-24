@@ -60,17 +60,12 @@ jobs:
   macos:
     name: macOS (Apple Silicon)
     runs-on: macos-latest
-    outputs:
-      version: ${{ steps.ver.outputs.v }}
     steps:
       - uses: actions/checkout@v5
       - name: Configure
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64
       - name: Read version
-        id: ver
-        run: |
-          echo "MS_VERSION=$(cat build/ms_version.txt)" >> "$GITHUB_ENV"
-          echo "v=$(cat build/ms_version.txt)" >> "$GITHUB_OUTPUT"
+        run: echo "MS_VERSION=$(cat build/ms_version.txt)" >> "$GITHUB_ENV"
       - name: Build
         run: cmake --build build --config Release -j 4
       - name: Test
@@ -107,6 +102,8 @@ jobs:
   linux:
     name: Linux (x64)
     runs-on: ubuntu-22.04
+    outputs:
+      version: ${{ steps.ver.outputs.v }}
     steps:
       - uses: actions/checkout@v5
       - name: Install build libraries
@@ -121,7 +118,10 @@ jobs:
       - name: Configure
         run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
       - name: Read version
-        run: echo "MS_VERSION=$(cat build/ms_version.txt)" >> "$GITHUB_ENV"
+        id: ver
+        run: |
+          echo "MS_VERSION=$(cat build/ms_version.txt)" >> "$GITHUB_ENV"
+          echo "v=$(cat build/ms_version.txt)" >> "$GITHUB_OUTPUT"
       - name: Build
         run: cmake --build build -j 4
       - name: C++ engine matches the sketch
@@ -160,25 +160,33 @@ jobs:
   release:
     name: Publish
     needs: [windows, macos, linux]
+    # A preview goes out once Windows and Linux pass, so a long queue for GitHub's Mac machines
+    # can't hold it back; the Mac zip is included when that build passed. A tagged release
+    # needs all three.
     if: >-
-      (github.event_name == 'push' && github.ref == 'refs/heads/main') || startsWith(github.ref, 'refs/tags/v')
+      always() && needs.windows.result == 'success' && needs.linux.result == 'success' && (
+        (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+        (startsWith(github.ref, 'refs/tags/v') && needs.macos.result == 'success'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with: { pattern: '*-zip', path: dist, merge-multiple: true }
+      # (download-artifact skips the Mac zip when that build didn't run)
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-          MS_VERSION: ${{ needs.macos.outputs.version }}
+          MS_VERSION: ${{ needs.linux.outputs.version }}
+          MAC_RESULT: ${{ needs.macos.result }}
         run: |
           zips=$(ls dist/*.zip)
           notes="Install.md in each zip says where the files go. Windows: copy the .vst3 folder to C:\\Program Files\\Common Files\\VST3 and the .clap file to C:\\Program Files\\Common Files\\CLAP, then rescan in your DAW."
           if [ "$GITHUB_REF" = "refs/heads/main" ]; then
             tag="v$MS_VERSION-preview"
             gh release delete "$tag" --yes --cleanup-tag >/dev/null 2>&1 || true
+            mac=""; [ "$MAC_RESULT" = "success" ] || mac=" The Mac build didn't finish this time (result: $MAC_RESULT); the previous Mac zip is not included."
             gh release create "$tag" $zips --target "$GITHUB_SHA" --prerelease \
-              --title "Mobius Selecta $MS_VERSION (preview)" --notes "Latest build of main ($(git rev-parse --short HEAD)). $notes"
+              --title "Mobius Selecta $MS_VERSION (preview)" --notes "Latest build of main ($(git rev-parse --short HEAD)). $notes$mac"
           else
             tag="$GITHUB_REF_NAME"
             body=$(awk -v v="## $MS_VERSION" '$0 ~ "^## " { p = index($0, v) == 1 } p' CHANGELOG.md)
