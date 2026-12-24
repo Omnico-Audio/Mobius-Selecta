@@ -6,9 +6,11 @@ A drum sequencer whose loop comes back changed. On pass A you hear what you wrot
 
 ## Status
 
-**Phase 0 sketch (0.2).** A single-page browser prototype to hear the idea before the C++ plugin is built. Its engine (`prototype/engine.js`) and tests (`tests/engine_check.mjs`, `tests/reference/events.json`) are the reference the Phase 1 C++ engine must match, event for event.
+**Phase 1 plugin (0.3), first build.** VST3 and CLAP for Windows, macOS and Linux, plus a standalone app, built with JUCE. It plays the 56 presets on a built-in kit, follows your DAW's tempo and transport, sends the pattern out as MIDI on channel 10, and has the sketch's grid, pass-B view and Möbius lane table. Loading your own recordings comes later.
 
-The plugin itself (VST3 and CLAP for Windows, macOS and Linux, built with JUCE) starts in Phase 1.
+Downloads: every push to `main` builds all three platforms and replaces the **preview** release on the [Releases page](https://github.com/Omnico-Audio/Mobius-Selecta/releases). `docs/INSTALL.md` (also in each zip) says where the files go.
+
+The Phase 0 browser sketch is still the reference: the C++ engine (`Source/engine/`) must match `prototype/engine.js` event for event, which `tests/EngineGolden.cpp` checks on every build.
 
 ## Try the sketch
 
@@ -29,12 +31,17 @@ The sketch plays a synthesised kit, except Texture's first sound (**rec**), whic
 ## Development
 
 ```
-node tests/engine_check.mjs            # engine checks and golden events
+node tests/engine_check.mjs            # sketch engine checks and golden events
 node tests/engine_check.mjs --update   # rewrite the golden events after an intended change
 node tools/build_prototype.mjs         # rebuild prototype/index.html from its parts
+node tools/export_presets.mjs          # rewrite presets/presets.json, which the plugin embeds
+
+cmake -B build -DCMAKE_BUILD_TYPE=Release   # downloads JUCE 9.0.7 and clap-juce-extensions
+cmake --build build -j 4
+ctest --test-dir build                      # C++ engine against the sketch's golden events
 ```
 
-`prototype/index.html` is generated: edit `index.src.html`, `engine.js`, `presets.js`, `app.js` and the genre library in `prototype/library/*.json`, then rebuild.
+Use `-DMS_JUCE_DIR=… -DMS_CLAP_DIR=…` to build against local checkouts, and `-DMS_BUILD_PLUGIN=OFF` to build only the engine and its test. `prototype/index.html` is generated: edit `index.src.html`, `engine.js`, `presets.js`, `app.js` and the genre library in `prototype/library/*.json`, then rebuild.
 
 ### Engine rules (shared with the Selecta family)
 

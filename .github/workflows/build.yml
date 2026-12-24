@@ -1,0 +1,186 @@
+name: Build
+
+# Builds the plugin for Windows, macOS and Linux on every push, checks each one loads the way a DAW
+# loads it, and publishes the zips: a preview release for each push to main (replaced every push),
+# or a full release for a v* tag.
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write # lets builds of main publish the preview release
+
+env:
+  ZIP_NAME: MobiusSelecta
+
+jobs:
+  windows:
+    name: Windows (x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Configure
+        run: cmake -B build -A x64
+      - name: Read version
+        shell: bash
+        run: echo "MS_VERSION=$(cat build/ms_version.txt)" >> "$GITHUB_ENV"
+      - name: Build
+        run: cmake --build build --config Release -j 4
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Package
+        shell: pwsh
+        run: |
+          $dir = "dist/Mobius Selecta $env:MS_VERSION"
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          Copy-Item -Recurse build/MobiusSelecta_artefacts/Release/VST3/*.vst3 $dir
+          Copy-Item build/MobiusSelecta_artefacts/Release/CLAP/*.clap $dir
+          Copy-Item build/MobiusSelecta_artefacts/Release/Standalone/*.exe $dir
+          Copy-Item docs/INSTALL.md "$dir/Install.md"
+      - name: Load the plugin the way a DAW does (pluginval)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip -OutFile pluginval.zip
+          Expand-Archive pluginval.zip -DestinationPath pluginval
+          $exe = Get-ChildItem -Recurse pluginval -Filter pluginval.exe | Select-Object -First 1
+          & $exe.FullName --strictness-level 5 --timeout-ms 120000 --validate-in-process --output-dir pluginval-log --validate "dist/Mobius Selecta $env:MS_VERSION/Mobius Selecta $env:MS_VERSION.vst3"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pluginval-log-windows, path: pluginval-log, if-no-files-found: ignore }
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path "dist/Mobius Selecta $env:MS_VERSION" -DestinationPath "dist/$env:ZIP_NAME-$env:MS_VERSION-Windows-x64.zip"
+      - uses: actions/upload-artifact@v4
+        with: { name: windows-zip, path: 'dist/*.zip' }
+
+  macos:
+    name: macOS (Apple Silicon)
+    runs-on: macos-latest
+    outputs:
+      version: ${{ steps.ver.outputs.v }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64
+      - name: Read version
+        id: ver
+        run: |
+          echo "MS_VERSION=$(cat build/ms_version.txt)" >> "$GITHUB_ENV"
+          echo "v=$(cat build/ms_version.txt)" >> "$GITHUB_OUTPUT"
+      - name: Build
+        run: cmake --build build --config Release -j 4
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Package
+        # Ad-hoc sign the bundles (Apple Silicon refuses to load unsigned code) and zip with ditto,
+        # which keeps the executable bits and symlinks.
+        run: |
+          out="dist/Mobius Selecta $MS_VERSION"
+          mkdir -p "$out"
+          cp -R build/MobiusSelecta_artefacts/Release/VST3/*.vst3 "$out/"
+          cp -R build/MobiusSelecta_artefacts/Release/CLAP/*.clap "$out/"
+          cp -R build/MobiusSelecta_artefacts/Release/Standalone/*.app "$out/"
+          cp docs/INSTALL.md "$out/Install.md"
+          for b in "$out"/*.vst3 "$out"/*.clap "$out"/*.app; do
+            xattr -cr "$b"
+            codesign --force --deep --sign - --timestamp=none "$b"
+            codesign --verify --deep --strict --verbose=2 "$b"
+          done
+      - name: Load the plugin the way a DAW does (pluginval)
+        run: |
+          curl -sSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip
+          unzip -q pluginval.zip
+          pluginval.app/Contents/MacOS/pluginval --strictness-level 5 --timeout-ms 120000 --validate-in-process \
+            --output-dir pluginval-log --validate "dist/Mobius Selecta $MS_VERSION/Mobius Selecta $MS_VERSION.vst3"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pluginval-log-macos, path: pluginval-log, if-no-files-found: ignore }
+      - name: Zip
+        run: cd dist && ditto -c -k --keepParent "Mobius Selecta $MS_VERSION" "$ZIP_NAME-$MS_VERSION-macOS-arm64.zip"
+      - uses: actions/upload-artifact@v4
+        with: { name: macos-zip, path: 'dist/*.zip' }
+
+  linux:
+    name: Linux (x64)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install build libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libfreetype-dev libfontconfig1-dev libx11-dev libxext-dev \
+            libxcomposite-dev libxrandr-dev libxinerama-dev libxcursor-dev libasound2-dev xvfb
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Sketch engine checks
+        run: node tests/engine_check.mjs
+      - name: Configure
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Read version
+        run: echo "MS_VERSION=$(cat build/ms_version.txt)" >> "$GITHUB_ENV"
+      - name: Build
+        run: cmake --build build -j 4
+      - name: C++ engine matches the sketch
+        run: ctest --test-dir build --output-on-failure
+      - name: Package
+        run: |
+          out="dist/Mobius Selecta $MS_VERSION"
+          mkdir -p "$out"
+          cp -R build/MobiusSelecta_artefacts/Release/VST3/*.vst3 "$out/"
+          cp -R build/MobiusSelecta_artefacts/Release/CLAP/*.clap "$out/"
+          cp build/MobiusSelecta_artefacts/Release/Standalone/* "$out/"
+          cp docs/INSTALL.md "$out/Install.md"
+      - name: Load the plugin the way a DAW does (pluginval)
+        run: |
+          curl -sSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Linux.zip
+          unzip -q pluginval.zip
+          xvfb-run -a ./pluginval --strictness-level 5 --timeout-ms 120000 --validate-in-process \
+            --output-dir pluginval-log --validate "dist/Mobius Selecta $MS_VERSION/Mobius Selecta $MS_VERSION.vst3"
+      - name: Check the CLAP (clap-validator)
+        continue-on-error: true # advisory until it has passed a few builds
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir cv && cd cv
+          gh release download -R free-audio/clap-validator -p '*ubuntu*' -p '*linux*' || exit 0
+          for f in *; do case "$f" in *.tar.gz) tar xzf "$f";; *.zip) unzip -q "$f";; esac; done
+          exe=$(find . -type f -name clap-validator | head -1); chmod +x "$exe"
+          "$exe" validate "../dist/Mobius Selecta $MS_VERSION/Mobius Selecta $MS_VERSION.clap"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pluginval-log-linux, path: pluginval-log, if-no-files-found: ignore }
+      - name: Zip
+        run: cd dist && zip -qry "$ZIP_NAME-$MS_VERSION-Linux-x64.zip" "Mobius Selecta $MS_VERSION"
+      - uses: actions/upload-artifact@v4
+        with: { name: linux-zip, path: 'dist/*.zip' }
+
+  release:
+    name: Publish
+    needs: [windows, macos, linux]
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { pattern: '*-zip', path: dist, merge-multiple: true }
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MS_VERSION: ${{ needs.macos.outputs.version }}
+        run: |
+          zips=$(ls dist/*.zip)
+          notes="Install.md in each zip says where the files go. Windows: copy the .vst3 folder to C:\\Program Files\\Common Files\\VST3 and the .clap file to C:\\Program Files\\Common Files\\CLAP, then rescan in your DAW."
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            tag="v$MS_VERSION-preview"
+            gh release delete "$tag" --yes --cleanup-tag >/dev/null 2>&1 || true
+            gh release create "$tag" $zips --target "$GITHUB_SHA" --prerelease \
+              --title "Mobius Selecta $MS_VERSION (preview)" --notes "Latest build of main ($(git rev-parse --short HEAD)). $notes"
+          else
+            tag="$GITHUB_REF_NAME"
+            body=$(awk -v v="## $MS_VERSION" '$0 ~ "^## " { p = index($0, v) == 1 } p' CHANGELOG.md)
+            gh release create "$tag" $zips --title "Mobius Selecta $MS_VERSION" --notes "$body"$'\n\n'"$notes"
+          fi

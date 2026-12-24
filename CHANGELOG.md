@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3
+
+The first build of the plugin: VST3 and CLAP for Windows (x64), macOS (Apple Silicon) and Linux (x64), plus a standalone app. It installs as **Mobius Selecta 0.3**, next to any later version.
+
+- The engine is ported to C++ and checked against the sketch's golden events on every build: all 56 presets, 16 bars each, event for event.
+- It plays the built-in kit (six sounds per lane, with the Texture recording as **rec**) and sends the same pattern out as MIDI on channel 10 with General MIDI drum notes.
+- It follows the DAW's tempo and play/stop, and still reaches pass B when the DAW loops a single bar. With FOLLOW off it runs at its own tempo.
+- The window has the sketch's grid, the pass-B view (ring, ×, dashed outline, lane letter), the ghost row, the CYCLE and TWIST EVERY settings, the lane table, the macros and the kit. It can be resized.
+- Every stop fades over 8 ms. Saving a project keeps the pattern, preset, sounds, mutes and solos.
+
+
 ## 0.2.6
 
 - The Texture recording is part of the standard release. The original file is in `assets/samples/texture.wav`, unchanged, for the plugin's built-in kit; the sketch plays a compressed copy, `prototype/samples/texture.mp3` (192 kbps, leading silence trimmed).

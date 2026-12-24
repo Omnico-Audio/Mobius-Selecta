@@ -199,5 +199,12 @@ for (const pr of PRESETS) {
   }
 }
 
+// ---- the exported preset file the C++ engine and plugin read is up to date
+{
+  const { exportText } = await import('../tools/export_presets.mjs');
+  const onDisk = readFileSync(join(here, '..', 'presets', 'presets.json'), 'utf8');
+  ok(onDisk === exportText(), 'presets/presets.json is up to date (run node tools/export_presets.mjs)');
+}
+
 console.log(`${checks - fails}/${checks} checks passed`);
 process.exit(fails ? 1 : 0);
