@@ -58,18 +58,22 @@ jobs:
         with: { name: windows-zip, path: 'dist/*.zip' }
 
   macos:
-    name: macOS (Apple Silicon)
+    name: macOS (Apple Silicon and Intel)
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
       - name: Configure
-        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64"
       - name: Read version
         run: echo "MS_VERSION=$(cat build/ms_version.txt)" >> "$GITHUB_ENV"
       - name: Build
         run: cmake --build build --config Release -j 4
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
+      - name: Test the Intel half too (under Rosetta)
+        run: |
+          for b in build/MobiusSelecta_artefacts/Release/VST3/*.vst3/Contents/MacOS/* build/ms_plugin_tests; do lipo "$b" -verify_arch arm64 x86_64; done
+          for t in ms_performance ms_plugin_tests; do arch -x86_64 "build/$t" .; done
       - name: Package
         # Ad-hoc sign the bundles (Apple Silicon refuses to load unsigned code) and zip with ditto,
         # which keeps the executable bits and symlinks.
@@ -104,7 +108,7 @@ jobs:
         if: always()
         with: { name: pluginval-log-macos, path: pluginval-log, if-no-files-found: ignore }
       - name: Zip
-        run: cd dist && ditto -c -k --keepParent "Mobius Selecta $MS_VERSION" "$ZIP_NAME-$MS_VERSION-macOS-arm64.zip"
+        run: cd dist && ditto -c -k --keepParent "Mobius Selecta $MS_VERSION" "$ZIP_NAME-$MS_VERSION-macOS.zip"
       - uses: actions/upload-artifact@v4
         with: { name: macos-zip, path: 'dist/*.zip' }
 

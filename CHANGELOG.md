@@ -17,7 +17,7 @@ The shared Selecta modules (selecta-core 0.1.0, in `libs/selecta-core`) are in. 
 - **Floor meter and guard.** The meter reads every bar. The guard, off by default, plays a flipped bar's kick, backbeat or hats as written when the beat gets lost.
 - **Club Pass** over the built-in kit: punch, kick sub, tuning to a key. Off by default.
 - **START HERE:** one preset for each thing a flip can do. Buttons for everything that was only on right-click, plus note length per step, which RINGS needed. Labels are easier to read.
-- **AU build** for Logic and GarageBand on the Mac.
+- **AU build** for Logic and GarageBand on the Mac. The Mac download now runs on Intel Macs as well as Apple Silicon.
 
 **Fixed**
 

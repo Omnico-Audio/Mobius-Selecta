@@ -14,7 +14,7 @@ instead of replacing it.
 Windows may warn that the file comes from an unknown publisher, because the build is not
 signed with a paid certificate. Choose **More info → Run anyway** for the standalone app.
 
-## macOS (Apple Silicon)
+## macOS (Apple Silicon and Intel)
 
 - VST3: copy the `.vst3` to `~/Library/Audio/Plug-Ins/VST3`
 - CLAP: copy the `.clap` to `~/Library/Audio/Plug-Ins/CLAP`
