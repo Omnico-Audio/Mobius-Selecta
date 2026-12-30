@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Omnico Audio. All rights reserved.
 // Port of the synth kit in prototype/app.js (SYN_GEN and TEXTURE). Texture has no broadband
 // noise: its voices are a few sine partials each.
 #include "Kit.h"

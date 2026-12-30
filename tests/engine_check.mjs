@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Omnico Audio. All rights reserved.
 // Engine checks for the Phase 0 sketch. Run: node tests/engine_check.mjs
 // Add --update to rewrite tests/reference/events.json after an intended change.
 import { createRequire } from 'node:module';

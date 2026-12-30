@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Omnico Audio. All rights reserved.
 // Assembles prototype/index.html from index.src.html, engine.js, presets.js and app.js.
 // Run: node tools/build_prototype.mjs
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';

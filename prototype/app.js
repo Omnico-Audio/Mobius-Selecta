@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Omnico Audio. All rights reserved.
 // Mobius Selecta — Phase 0 sketch interface and Web Audio playback.
 // The interface only draws engine state and turns gestures into pattern edits;
 // all musical decisions are in engine.js.

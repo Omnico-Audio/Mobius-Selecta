@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Omnico Audio. All rights reserved.
 // Mobius Selecta — Phase 0 sketch engine.
 //
 // Pure functions of (pattern, settings, seed, position). No DOM, no audio, no clock,

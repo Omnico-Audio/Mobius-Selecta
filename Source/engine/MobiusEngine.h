@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Omnico Audio. All rights reserved.
 #pragma once
 // Mobius Selecta engine: patterns, Möbius flips, pass cycles and event rendering.
 // Plain C++20, no JUCE. A line-for-line port of prototype/engine.js: every decision is a

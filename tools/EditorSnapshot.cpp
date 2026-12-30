@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Omnico Audio. All rights reserved.
 // Renders the editor to a PNG without opening a window, after playing a few bars:
 //   ms_editor_snapshot out.png [preset index] [bars] [tab]
 #include "../Source/plugin/PluginEditor.h"

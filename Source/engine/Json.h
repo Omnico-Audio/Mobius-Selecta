@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Omnico Audio. All rights reserved.
 // Adapted from Nodal Selecta (same owner).
 #pragma once
 // Minimal JSON reader for the preset bank (objects, arrays, numbers, strings, true/false/null).

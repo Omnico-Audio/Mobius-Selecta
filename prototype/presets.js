@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Omnico Audio. All rights reserved.
 // Mobius Selecta — demonstration presets for the Phase 0 sketch.
 // Each one shows a single Möbius idea. Research notes (popularisedBy, keyRecord)
 // are left blank until the presets-and-research step of the development path.

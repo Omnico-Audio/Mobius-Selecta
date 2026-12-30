@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Omnico Audio. All rights reserved.
 // Port of prototype/engine.js. Keep the two in step: tests/EngineGolden.cpp compares this
 // engine's events with the sketch's, event for event.
 #include "MobiusEngine.h"

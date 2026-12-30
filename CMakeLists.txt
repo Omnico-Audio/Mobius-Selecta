@@ -1,11 +1,11 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2026 Omnico Audio. All rights reserved.
 cmake_minimum_required(VERSION 3.22)
 
 # The version names the plugin and its IDs (same scheme as Pullup and Nodal Selecta): each
 # major.minor version is its own plugin ("Mobius Selecta 0.3") with its own plugin code and
 # bundle ID, so versions install side by side. The patch number is for rebuilds.
 set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum macOS version")
-project(MobiusSelecta VERSION 0.3.0 LANGUAGES C CXX)
+project(MobiusSelecta VERSION 0.3.1 LANGUAGES C CXX)
 
 set(MS_VERSION_SHORT "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}")
 set(MS_PRODUCT_NAME "Mobius Selecta ${MS_VERSION_SHORT}")

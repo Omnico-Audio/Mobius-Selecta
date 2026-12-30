@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Omnico Audio. All rights reserved.
 // The C++ engine must render exactly the sketch's events: every preset in presets/presets.json,
 // 16 bars, compared event for event with tests/reference/events.json (written by the sketch's
 // engine, tests/engine_check.mjs --update). Also checks that splitting the range into blocks

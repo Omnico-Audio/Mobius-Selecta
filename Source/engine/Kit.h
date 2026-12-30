@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Omnico Audio. All rights reserved.
 #pragma once
 // The placeholder kit: six synthesised sounds per lane (ported from prototype/app.js), with
 // Texture's first sound replaced by the recorded texture sample when one is supplied.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Licence: © Omnico Audio, all rights reserved, the same as the other Selecta plugins. JUCE is used under its commercial licence (Starter tier) instead of the AGPLv3. Copies of 0.1 to 0.3 keep the AGPL they were marked with; from 0.3.1 it no longer applies. No change to the plugin itself, which still installs as Mobius Selecta 0.3.
+
 ## 0.3
 
 The first build of the plugin: VST3 and CLAP for Windows (x64), macOS (Apple Silicon) and Linux (x64), plus a standalone app. It installs as **Mobius Selecta 0.3**, next to any later version.

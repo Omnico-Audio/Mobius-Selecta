@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Omnico Audio. All rights reserved.
 // Writes presets/presets.json: every preset fully filled in (engine.normalise), plus its
 // function group, in menu order. The C++ engine tests and the plugin's preset menu read it.
 // Run: node tools/export_presets.mjs   (tests/engine_check.mjs fails if it is out of date)

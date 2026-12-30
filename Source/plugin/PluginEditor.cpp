@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (c) 2026 Omnico Audio. All rights reserved.
 // The interface follows the sketch (prototype/): a lane grid with a ghost row for the other
 // pass, the playing pass drawn with what changed marked, and the Möbius controls below.
 #include "PluginEditor.h"

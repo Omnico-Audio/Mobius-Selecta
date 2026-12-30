@@ -6,7 +6,7 @@ A drum sequencer whose loop comes back changed. On pass A you hear what you wrot
 
 ## Status
 
-**Phase 1 plugin (0.3), first build.** VST3 and CLAP for Windows, macOS and Linux, plus a standalone app, built with JUCE. It plays the 56 presets on a built-in kit, follows your DAW's tempo and transport, sends the pattern out as MIDI on channel 10, and has the sketch's grid, pass-B view and Möbius lane table. Loading your own recordings comes later.
+**Phase 1 plugin (0.3.1), first build.** VST3 and CLAP for Windows, macOS and Linux, plus a standalone app, built with JUCE. It plays the 56 presets on a built-in kit, follows your DAW's tempo and transport, sends the pattern out as MIDI on channel 10, and has the sketch's grid, pass-B view and Möbius lane table. Loading your own recordings comes later.
 
 Downloads: every push to `main` builds all three platforms and replaces the **preview** release on the [Releases page](https://github.com/Omnico-Audio/Mobius-Selecta/releases). `docs/INSTALL.md` (also in each zip) says where the files go.
 
@@ -49,6 +49,8 @@ Use `-DMS_JUCE_DIR=… -DMS_CLAP_DIR=…` to build against local checkouts, and 
 - Every decision is a pure function of the pattern, settings, seed and position. Chance rolls are keyed by seed, lane, pass and step, so any bar plays the same however playback reaches it.
 - Every default flip undoes itself when applied twice.
 
-## Licence
+## Licensing
 
-AGPL-3.0-or-later. Every source file carries the SPDX identifier; the full licence text goes in `LICENSE`.
+Mobius Selecta is built on **JUCE**, used under the commercial JUCE licence ([JUCE 9 EULA](https://juce.com/legal/juce-9-licence/)) rather than the AGPLv3, as with the other Selecta plugins. The free Starter tier covers annual revenue or funding up to $20,000; above that, the EULA requires a paid tier (Indie up to $300,000, Pro beyond). The CLAP wrapper (clap-juce-extensions) and the VST3 SDK are MIT-licensed, which allows this.
+
+The source is published on GitHub so CI builds are free, but it is not released under an open-source licence: © Omnico Audio, all rights reserved. The Texture recording in `assets/samples/` is © Omnico Audio too. Copies of 0.1 to 0.3, which were marked AGPL-3.0-or-later, stay under that licence for anyone who already has them; from 0.3.1 the AGPL no longer applies.
