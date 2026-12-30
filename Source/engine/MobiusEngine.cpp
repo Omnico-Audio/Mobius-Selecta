@@ -441,48 +441,57 @@ static bool eventLess (const Event& a, const Event& b)
     return a.sound < b.sound;
 }
 
-int renderInto (const Pattern& p, int64_t t0, int64_t t1, const Cycles& cycles, Event* out, int cap)
+int renderLaneInto (const Pattern& p, int li, int64_t t0, int64_t t1, const LaneCycle& cyc, Event* out, int cap)
 {
     int count = 0;
-    if (t1 <= t0) return 0;
-    for (int li = 0; li < kLanes; ++li)
+    if (t1 <= t0 || cyc.period <= 0) return 0;
+    const int res = laneGeom (p, li).res;
+    const int64_t nSeg = (int64_t) cyc.segs.size();
+    const int64_t c0 = floorDiv (t0, cyc.period), c1 = floorDiv (t1 - 1, cyc.period);
+    for (int64_t c = c0; c <= c1; ++c)
     {
-        const auto& cyc = cycles[(size_t) li];
-        if (cyc.period <= 0) continue;
-        const int res = laneGeom (p, li).res;
-        const int64_t nSeg = (int64_t) cyc.segs.size();
-        const int64_t c0 = floorDiv (t0, cyc.period), c1 = floorDiv (t1 - 1, cyc.period);
-        for (int64_t c = c0; c <= c1; ++c)
+        const int64_t base = c * cyc.period;
+        for (int64_t si = 0; si < nSeg; ++si)
         {
-            const int64_t base = c * cyc.period;
-            for (int64_t si = 0; si < nSeg; ++si)
+            const auto& seg = cyc.segs[(size_t) si];
+            const int64_t segStart = base + seg.start;
+            if (segStart >= t1 || segStart + seg.len <= t0) continue;
+            const int64_t pass = c * nSeg + si;
+            for (const auto& h : seg.hits)
             {
-                const auto& seg = cyc.segs[(size_t) si];
-                const int64_t segStart = base + seg.start;
-                if (segStart >= t1 || segStart + seg.len <= t0) continue;
-                const int64_t pass = c * nSeg + si;
-                for (const auto& h : seg.hits)
+                const int64_t T = segStart + h.t;
+                if (T < t0 || T >= t1) continue;
+                if (h.probability < 100 && rnd ({ (int64_t) p.seed, li, pass, h.src, kProb }) * 100 >= h.probability) continue;
+                const int n = std::max (1, h.ratchet);
+                for (int k = 0; k < n; ++k)
                 {
-                    const int64_t T = segStart + h.t;
-                    if (T < t0 || T >= t1) continue;
-                    if (h.probability < 100 && rnd ({ (int64_t) p.seed, li, pass, h.src, kProb }) * 100 >= h.probability) continue;
-                    const int n = std::max (1, h.ratchet);
-                    for (int k = 0; k < n; ++k)
-                    {
-                        if (count >= cap) return count;
-                        Event& e = out[count++];
-                        e.t = T; e.k = k; e.n = n; e.span = res; e.lane = li; e.sound = h.sound;
-                        e.vel = (int) clampd (jsRound ((h.velocity + (h.accent ? 20 : 0)) * (1 - 0.08 * k)), 1, 127);
-                        e.gate = h.gate; e.pass = pass; e.kind = seg.kind; e.layer = h.layer; e.off = swingOffset (T, p.swing);
-                    }
+                    if (count >= cap) return count;
+                    Event& e = out[count++];
+                    e.t = T; e.k = k; e.n = n; e.span = res; e.lane = li; e.sound = h.sound;
+                    e.vel = eventVelocity (h.velocity + (h.accent ? 20 : 0), k);
+                    e.gate = h.gate; e.pass = pass; e.kind = seg.kind; e.layer = h.layer; e.off = swingOffset (T, p.swing);
                 }
             }
         }
     }
-    // insertion sort: stable, allocation-free, and blocks hold few events
-    for (int i = 1; i < count; ++i) { Event x = out[i]; int j = i - 1; while (j >= 0 && eventLess (x, out[j])) { out[j + 1] = out[j]; --j; } out[j + 1] = x; }
     return count;
 }
+
+void sortEvents (Event* out, int count)
+{
+    // insertion sort: stable, allocation-free, and blocks hold few events
+    for (int i = 1; i < count; ++i) { Event x = out[i]; int j = i - 1; while (j >= 0 && eventLess (x, out[j])) { out[j + 1] = out[j]; --j; } out[j + 1] = x; }
+}
+
+int renderInto (const Pattern& p, int64_t t0, int64_t t1, const Cycles& cycles, Event* out, int cap)
+{
+    int count = 0;
+    for (int li = 0; li < kLanes; ++li) count += renderLaneInto (p, li, t0, t1, cycles[(size_t) li], out + count, cap - count);
+    sortEvents (out, count);
+    return count;
+}
+
+int eventVelocity (double velocity, int k) { return (int) clampd (jsRound (velocity * (1 - 0.08 * k)), 1, 127); }
 
 std::vector<Event> render (const Pattern& p, int64_t t0, int64_t t1, const Cycles& cycles)
 {

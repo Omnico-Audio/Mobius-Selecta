@@ -1,0 +1,42 @@
+cmake_minimum_required(VERSION 3.22)
+project(SelectaCore VERSION 0.1.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum macOS version")
+
+option(SELECTA_BUILD_TESTS "Build the tests" ${PROJECT_IS_TOP_LEVEL})
+option(SELECTA_BUILD_DEMO "Build the JUCE layer's tests and the demo plugin (needs JUCE)" OFF)
+set(SELECTA_JUCE_DIR "" CACHE PATH "Local JUCE checkout for the demo. Empty = download 9.0.7.")
+set(SELECTA_CLAP_DIR "" CACHE PATH "Local clap-juce-extensions checkout for the demo. Empty = download.")
+set(SELECTA_FAMILY_DIR "" CACHE PATH "Folder holding pullup-selecta, nodal-selecta and mobius-selecta: runs the shared engines on the real ones.")
+
+# The engines: plain C++20, no JUCE
+add_library(selecta_core STATIC
+    Source/selecta/SelectaOut.cpp Source/selecta/MidiClip.cpp Source/selecta/HostKit.cpp Source/selecta/Perform.cpp
+    Source/selecta/FirstSession.cpp Source/selecta/ClubPass.cpp Source/selecta/FloorMeter.cpp)
+add_library(selecta::core ALIAS selecta_core)
+target_include_directories(selecta_core PUBLIC Source)
+target_compile_features(selecta_core PUBLIC cxx_std_20)
+set_target_properties(selecta_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+if(MSVC)
+    target_compile_options(selecta_core PRIVATE /W4 /utf-8)
+else()
+    target_compile_options(selecta_core PRIVATE -Wall -Wextra -Wshadow)
+endif()
+
+include(cmake/SelectaPlugin.cmake)
+
+if(SELECTA_BUILD_TESTS)
+    enable_testing()
+    add_executable(selecta_core_tests tests/CoreTests.cpp)
+    target_link_libraries(selecta_core_tests PRIVATE selecta_core)
+    target_compile_definitions(selecta_core_tests PRIVATE SELECTA_REFERENCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/reference")
+    add_test(NAME core COMMAND selecta_core_tests)
+endif()
+if(SELECTA_FAMILY_DIR)
+    add_subdirectory(integration)
+endif()
+if(SELECTA_BUILD_DEMO)
+    add_subdirectory(example)
+endif()

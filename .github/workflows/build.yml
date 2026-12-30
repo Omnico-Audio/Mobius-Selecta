@@ -78,9 +78,10 @@ jobs:
           mkdir -p "$out"
           cp -R build/MobiusSelecta_artefacts/Release/VST3/*.vst3 "$out/"
           cp -R build/MobiusSelecta_artefacts/Release/CLAP/*.clap "$out/"
+          cp -R build/MobiusSelecta_artefacts/Release/AU/*.component "$out/"
           cp -R build/MobiusSelecta_artefacts/Release/Standalone/*.app "$out/"
           cp docs/INSTALL.md "$out/Install.md"
-          for b in "$out"/*.vst3 "$out"/*.clap "$out"/*.app; do
+          for b in "$out"/*.vst3 "$out"/*.clap "$out"/*.component "$out"/*.app; do
             xattr -cr "$b"
             codesign --force --deep --sign - --timestamp=none "$b"
             codesign --verify --deep --strict --verbose=2 "$b"
@@ -91,6 +92,14 @@ jobs:
           unzip -q pluginval.zip
           pluginval.app/Contents/MacOS/pluginval --strictness-level 5 --timeout-ms 120000 --validate-in-process \
             --output-dir pluginval-log --validate "dist/Mobius Selecta $MS_VERSION/Mobius Selecta $MS_VERSION.vst3"
+      - name: Check the AU (Apple's auval)
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R "dist/Mobius Selecta $MS_VERSION/"*.component ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar >/dev/null 2>&1 || true
+          sleep 5
+          code="Mb$(echo "$MS_VERSION" | tr -d .)"
+          auval -v aumu "$code" Omni
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: pluginval-log-macos, path: pluginval-log, if-no-files-found: ignore }
@@ -124,8 +133,8 @@ jobs:
           echo "v=$(cat build/ms_version.txt)" >> "$GITHUB_OUTPUT"
       - name: Build
         run: cmake --build build -j 4
-      - name: C++ engine matches the sketch
-        run: ctest --test-dir build --output-on-failure
+      - name: Engine, shared modules and plugin tests
+        run: xvfb-run -a ctest --test-dir build --output-on-failure
       - name: Package
         run: |
           out="dist/Mobius Selecta $MS_VERSION"
@@ -142,13 +151,11 @@ jobs:
             --output-dir pluginval-log --validate "dist/Mobius Selecta $MS_VERSION/Mobius Selecta $MS_VERSION.vst3"
       - name: Check the CLAP (clap-validator)
         continue-on-error: true # advisory until it has passed a few builds
-        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           mkdir cv && cd cv
-          gh release download -R free-audio/clap-validator -p '*ubuntu*' -p '*linux*' || exit 0
-          for f in *; do case "$f" in *.tar.gz) tar xzf "$f";; *.zip) unzip -q "$f";; esac; done
+          curl -sSfL https://github.com/free-audio/clap-validator/releases/download/0.3.2/clap-validator-0.3.2-ubuntu-18.04.tar.gz | tar xz
           exe=$(find . -type f -name clap-validator | head -1); chmod +x "$exe"
-          "$exe" validate "../dist/Mobius Selecta $MS_VERSION/Mobius Selecta $MS_VERSION.clap"
+          xvfb-run -a "$exe" validate --only-failed "../dist/Mobius Selecta $MS_VERSION/Mobius Selecta $MS_VERSION.clap"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: pluginval-log-linux, path: pluginval-log, if-no-files-found: ignore }

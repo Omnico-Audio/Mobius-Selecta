@@ -2,10 +2,10 @@
 cmake_minimum_required(VERSION 3.22)
 
 # The version names the plugin and its IDs (same scheme as Pullup and Nodal Selecta): each
-# major.minor version is its own plugin ("Mobius Selecta 0.3") with its own plugin code and
+# major.minor version is its own plugin ("Mobius Selecta 0.4") with its own plugin code and
 # bundle ID, so versions install side by side. The patch number is for rebuilds.
 set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum macOS version")
-project(MobiusSelecta VERSION 0.3.1 LANGUAGES C CXX)
+project(MobiusSelecta VERSION 0.4.0 LANGUAGES C CXX)
 
 set(MS_VERSION_SHORT "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}")
 set(MS_PRODUCT_NAME "Mobius Selecta ${MS_VERSION_SHORT}")
@@ -24,9 +24,15 @@ set(MS_JUCE_DIR "" CACHE PATH "Path to a local JUCE checkout. Leave empty to dow
 set(MS_CLAP_DIR "" CACHE PATH "Path to a local clap-juce-extensions checkout. Leave empty to download it.")
 
 # ---------------------------------------------------------------------------
+# The engines every Selecta shares: an unmodified copy of selecta-core 0.1.0. Don't edit it here;
+# change it in selecta-core and copy the new version over, so the products don't drift apart.
+set(SELECTA_CLAP_DIR "${MS_CLAP_DIR}" CACHE PATH "" FORCE)
+add_subdirectory(libs/selecta-core)
+
 # Engine and kit: plain C++, no JUCE. Shared by the plugin and the tests.
-add_library(ms_core STATIC Source/engine/MobiusEngine.cpp Source/engine/Kit.cpp)
+add_library(ms_core STATIC Source/engine/MobiusEngine.cpp Source/engine/Performance.cpp Source/engine/Kit.cpp)
 target_include_directories(ms_core PUBLIC Source/engine)
+target_link_libraries(ms_core PUBLIC selecta::core)
 set_target_properties(ms_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 if(MSVC)
     target_compile_definitions(ms_core PUBLIC _USE_MATH_DEFINES)
@@ -43,6 +49,12 @@ if(MS_BUILD_TESTS)
         target_compile_options(ms_golden PRIVATE /utf-8)
     endif()
     add_test(NAME engine_matches_sketch COMMAND ms_golden ${CMAKE_SOURCE_DIR})
+    add_executable(ms_performance tests/PerformanceTests.cpp)
+    target_link_libraries(ms_performance PRIVATE ms_core)
+    if(MSVC)
+        target_compile_options(ms_performance PRIVATE /utf-8)
+    endif()
+    add_test(NAME flips_survive_shared_modules COMMAND ms_performance ${CMAKE_SOURCE_DIR})
 endif()
 
 # ---------------------------------------------------------------------------
@@ -55,14 +67,11 @@ if(MS_BUILD_PLUGIN)
         FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 9.0.7 GIT_SHALLOW TRUE)
         FetchContent_MakeAvailable(JUCE)
     endif()
-    if(MS_CLAP_DIR)
-        add_subdirectory(${MS_CLAP_DIR} clap-juce-extensions EXCLUDE_FROM_ALL)
-    else()
-        FetchContent_Declare(clap-juce-extensions GIT_REPOSITORY https://github.com/free-audio/clap-juce-extensions.git GIT_TAG 86d8ada7fce5fb05d728f20032eb790f2a88647d GIT_SUBMODULES_RECURSE TRUE)
-        FetchContent_MakeAvailable(clap-juce-extensions)
-    endif()
 
     set(MS_FORMATS VST3 Standalone)
+    if(APPLE)
+        list(APPEND MS_FORMATS AU)   # Logic and GarageBand
+    endif()
 
     juce_add_plugin(MobiusSelecta
         COMPANY_NAME "Omnico Audio"
@@ -82,9 +91,8 @@ if(MS_BUILD_PLUGIN)
         COPY_PLUGIN_AFTER_BUILD FALSE
         VST3_CATEGORIES Instrument Drum)
 
-    clap_juce_extensions_plugin(TARGET MobiusSelecta
-        CLAP_ID "com.omnicoaudio.mobiusselecta.v${PROJECT_VERSION_MAJOR}-${PROJECT_VERSION_MINOR}"
-        CLAP_FEATURES instrument drum-machine sampler stereo)
+    selecta_add_clap(MobiusSelecta "com.omnicoaudio.mobiusselecta.v${PROJECT_VERSION_MAJOR}-${PROJECT_VERSION_MINOR}")
+    selecta_add_juce_layer(MobiusSelecta)
 
     juce_add_binary_data(ms_data SOURCES presets/presets.json assets/samples/texture.wav)
 
@@ -102,6 +110,17 @@ if(MS_BUILD_PLUGIN)
     target_link_libraries(MobiusSelecta
         PRIVATE ms_core ms_data juce::juce_audio_utils juce::juce_audio_formats
         PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags juce::juce_recommended_warning_flags)
+endif()
+
+if(MS_BUILD_PLUGIN AND MS_BUILD_TESTS)
+    add_executable(ms_plugin_tests tests/PluginTests.cpp)
+    target_include_directories(ms_plugin_tests PRIVATE $<TARGET_PROPERTY:MobiusSelecta,INCLUDE_DIRECTORIES>)
+    target_compile_definitions(ms_plugin_tests PRIVATE $<TARGET_PROPERTY:MobiusSelecta,COMPILE_DEFINITIONS>)
+    target_link_libraries(ms_plugin_tests PRIVATE MobiusSelecta)
+    if(MSVC)
+        target_compile_options(ms_plugin_tests PRIVATE /utf-8)
+    endif()
+    add_test(NAME plugin COMMAND ms_plugin_tests)
 endif()
 
 option(MS_BUILD_SNAPSHOT "Build a tool that renders the editor to a PNG" OFF)

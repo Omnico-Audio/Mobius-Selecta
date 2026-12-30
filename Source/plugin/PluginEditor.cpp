@@ -37,9 +37,75 @@ void MobiusLookAndFeel::positionComboBoxText (juce::ComboBox& b, juce::Label& l)
 }
 
 // ---------------------------------------------------------------- view
-MobiusView::MobiusView (MobiusProcessor& p) : proc (p)
+/** The shared action lists, less what Mobius has no use for, in Mobius's words. */
+static std::vector<selecta::Action> stepList()
+{
+    std::vector<selecta::Action> v;
+    for (auto a : selecta::stepActions()) if (a.id == "step.velocity" || a.id == "step.accent" || a.id == "step.probability" || a.id == "step.ratchet" || a.id == "step.clear")
+    {
+        a.shortcut = a.id == "step.accent" ? "right-click" : a.id == "step.velocity" ? "drag" : "";
+        if (a.id == "step.clear") v.push_back ({ "step.length", "Note length", "How long this step rings. RINGS in the M\xC3\xB6" "bius tab swaps long and short on pass B.", "", false });
+        v.push_back (a);
+    }
+    return v;
+}
+static std::vector<selecta::Action> laneList()
+{
+    std::vector<selecta::Action> v;
+    for (auto a : selecta::laneActions()) if (a.id != "lane.length" && a.id != "lane.resolution" && a.id != "lane.output" && a.id != "lane.midi")
+    {
+        a.shortcut = "";
+        if (a.id == "lane.lock") { a.label = "Anchor"; a.tooltip = "An anchored lane never flips. The kick starts anchored."; }
+        v.push_back (a);
+    }
+    v.push_back ({ "lane.route", "Output and MIDI", "Where this lane's sound and notes go.", "", false });
+    return v;
+}
+
+MobiusView::MobiusView (MobiusProcessor& p) : proc (p), perform (p.apvts, p.learn.get())
 {
     setLookAndFeel (&lnf);
+    stepStrip = std::make_unique<selecta::ui::ActionStrip> (stepList());
+    laneStrip = std::make_unique<selecta::ui::ActionStrip> (laneList());
+    for (auto* c : std::initializer_list<juce::Component*> { &undoB, &redoB, &dragPhrase, &dragPlayed, stepStrip.get(), laneStrip.get() }) { c->setLookAndFeel (&look); addAndMakeVisible (c); }
+    for (auto* c : std::initializer_list<juce::Component*> { &perform, &floor, &startList }) { c->setLookAndFeel (&look); addChildComponent (c); }
+    undoB.onClick = [this] { const auto t = proc.undoText(); proc.undo(); say (t + "."); refreshShared(); };
+    redoB.onClick = [this] { const auto t = proc.redoText(); proc.redo(); say (t + "."); refreshShared(); };
+    dragPhrase.makeFile = [this] { return proc.makeClip (false); };
+    dragPhrase.setTooltip ("Drag onto a MIDI track: one phrase as it plays now, flips written out.");
+    dragPlayed.makeFile = [this] { const auto f = proc.makeClip (true); if (! f.existsAsFile()) say ("Play a bar first: this drops what you heard."); return f; };
+    dragPlayed.setTooltip ("Drag onto a MIDI track: the last 8 bars you heard, with every change you made.");
+    stepStrip->onAction = [this] (const std::string& id) { stepAction (id); };
+    stepStrip->isOn = [this] (const std::string& id) { const auto& st = proc.pattern().rows[(size_t) selLane].steps; const auto it = st.find (selStep); return id == "step.accent" && it != st.end() && it->second.accent; };
+    laneStrip->onAction = [this] (const std::string& id) { laneAction (id); };
+    laneStrip->isOn = [this] (const std::string& id) {
+        return id == "lane.lock" ? proc.pattern().mobius.lanes[(size_t) selLane].anchor : id == "lane.mute" ? proc.muted (selLane) : id == "lane.solo" && proc.soloed (selLane); };
+    // the shared Perform row, in Mobius's words: side B is the flip
+    for (auto* c : perform.getChildren())
+    {
+        if (auto* b = dynamic_cast<juce::TextButton*> (c))
+        {
+            if (b->getButtonText() == "Hold to change")  { b->setButtonText ("Flip now (hold)"); b->setTooltip ("Hold to hear every lane that isn't anchored flipped, right away. Let go and it returns on the next bar."); }
+            if (b->getButtonText() == "Keep the change") { b->setButtonText ("Keep it flipped"); b->setTooltip ("Turn on while holding to stay flipped after you let go."); }
+        }
+        if (auto* sl = dynamic_cast<juce::Slider*> (c)) sl->setTooltip ("Brings the flip in hit by hit: A is the loop as written, B is all flipped. Quiet hits change first, and the kick changes only on a bar line.");
+    }
+    perform.onStore = [this] (int i) { proc.storeSnapshot (i); say ("Saved to snapshot " + String (i + 1) + ": pattern, flips, sounds and mutes."); };
+    perform.isFilled = [this] (int i) { return proc.snapshotFilled (i); };
+    {
+        std::vector<selecta::PresetFacts> facts;
+        const auto& ps = proc.presets();
+        for (size_t i = 0; i < ps.size(); ++i)
+        {
+            const auto bar = barTicks (ps[i]); std::vector<selecta::Hit> h;
+            for (auto& e : render (ps[i], 0, 4 * bar, allCycles (ps[i]))) h.push_back (toHit (e));
+            const auto rd = selecta::readFloor (h, kSelectaRoles, 4, bar);
+            int used = 0; for (auto& row : ps[i].rows) used += ! row.steps.empty();
+            facts.push_back ({ (int) i, ps[i].name, presetFunction (ps[i]), ps[i].bpm, (double) h.size() / 4, used, rd.score, rd.kicks > 0, rd.backbeats > 0 });
+        }
+        startList.set (facts, selecta::startHere (facts));
+        startList.onPick = [this] (int i) { proc.loadPreset (i); presetBox.setSelectedId (i + 1, juce::dontSendNotification); say ("Loaded " + utf8 (proc.pattern().name.c_str()) + "."); };
+    }
     addAndMakeVisible (presetBox);
     presetBox.setLookAndFeel (&lnf);
     presetBox.onChange = [this] {
@@ -47,9 +113,15 @@ MobiusView::MobiusView (MobiusProcessor& p) : proc (p)
         if (id > 0 && id - 1 != proc.presetIndex()) { proc.loadPreset (id - 1); say ("Loaded " + utf8 (proc.pattern().name.c_str()) + "."); }
     };
     rebuildPresetBox();
+    showTab (tMobius);
+    refreshShared();
     startTimerHz (30);
 }
-MobiusView::~MobiusView() { presetBox.setLookAndFeel (nullptr); setLookAndFeel (nullptr); }
+MobiusView::~MobiusView()
+{
+    stopTimer();
+    for (auto* c : std::initializer_list<juce::Component*> { &undoB, &redoB, &dragPhrase, &dragPlayed, stepStrip.get(), laneStrip.get(), &perform, &floor, &startList }) c->setLookAndFeel (nullptr);
+    presetBox.setLookAndFeel (nullptr); setLookAndFeel (nullptr); }
 
 void MobiusView::rebuildPresetBox()
 {
@@ -70,7 +142,72 @@ void MobiusView::rebuildPresetBox()
     presetBox.setSelectedId (proc.presetIndex() + 1, juce::dontSendNotification);
 }
 
-void MobiusView::resized() { presetBox.setBounds (70, 46, 380, 26); }
+void MobiusView::resized()
+{
+    presetBox.setBounds (70, 46, 380, 26);
+    juce::Component* top[] { &undoB, &redoB, &dragPhrase, &dragPlayed };
+    selecta::ui::flow (top, { W - 34 - 500, 76, 500, 22 }, 22);
+    stepStrip->setBounds (160, 494, W - 194, 24);
+    laneStrip->setBounds (160, 520, W - 194, 24);
+    perform.setBounds (34, 594, W - 68, selecta::ui::PerformRow::kHeight);
+    floor.setBounds (34, 726, W - 68 - 130, 74);
+    startList.setBounds (34, 624, W - 68, 100);
+}
+
+void MobiusView::showTab (int t)
+{
+    tab = t;
+    perform.setVisible (t == tPerform); floor.setVisible (t == tPerform); startList.setVisible (t == tStart);
+    repaint();
+}
+void MobiusView::refreshShared()
+{
+    undoB.setEnabled (proc.canUndo()); undoB.setTooltip (proc.undoText());
+    redoB.setEnabled (proc.canRedo()); redoB.setTooltip (proc.redoText());
+    stepStrip->setEnabled (proc.pattern().rows[(size_t) selLane].steps.count (selStep) > 0);
+    stepStrip->refresh(); laneStrip->refresh();
+    if (presetBox.getSelectedId() != proc.presetIndex() + 1) presetBox.setSelectedId (proc.presetIndex() + 1, juce::dontSendNotification);
+    if (const auto s = proc.floorSerial(); s != floorSeen) { floorSeen = s; floor.setBar (proc.barInPhrase(), proc.barsInPhrase(), proc.floorResult().after); }
+}
+void MobiusView::select (int lane, int step) { selLane = lane; selStep = step; refreshShared(); }
+
+void MobiusView::stepAction (const std::string& id)
+{
+    const int li = selLane, s = selStep;
+    const auto& steps = proc.pattern().rows[(size_t) li].steps; const auto it = steps.find (s);
+    if (it == steps.end()) { say ("Click a hit in the grid first."); return; }
+    Step st = it->second; const String who = String (kRoles[li]) + " step " + String (s + 1);
+    if (id == "step.clear") { proc.clearStep (li, s); say (who + " removed." + explainLane (li)); return; }
+    if (id == "step.accent") { st.accent = ! st.accent; proc.setStep (li, s, st); say (who + (st.accent ? " accented." : ": accent off.") + explainLane (li)); return; }
+    std::vector<std::pair<int, String>> items; int now = 0;
+    if (id == "step.velocity") { now = (int) st.velocity; for (int v : { 127, 110, 100, 85, 70, 55, 40, 25 }) items.push_back ({ v, String (v) }); }
+    else if (id == "step.probability") { now = (int) st.probability; for (int v : { 100, 75, 50, 33, 25, 10 }) items.push_back ({ v, String (v) + "%" }); }
+    else if (id == "step.ratchet") { now = st.ratchet; for (int v = 1; v <= 8; ++v) items.push_back ({ v, v == 1 ? String ("Once") : String (v) + " times" }); }
+    else if (id == "step.length") { now = (int) st.gate; for (int v : { 100, 75, 50, 30, 15 }) items.push_back ({ v, v == 100 ? String ("Full sound") : String (v) + "%" }); }
+    juce::PopupMenu m; m.setLookAndFeel (&lnf);
+    for (auto& [v, label] : items) m.addItem (v, label, true, v == now);
+    m.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (stepStrip.get()).withMousePosition(), [safe = juce::Component::SafePointer (this), li, s, id, who] (int v)
+    {
+        if (v <= 0 || safe == nullptr) return;
+        const auto& now2 = safe->proc.pattern().rows[(size_t) li].steps; const auto at = now2.find (s);
+        if (at == now2.end()) return;
+        Step n = at->second;
+        if (id == "step.velocity") n.velocity = v; else if (id == "step.probability") n.probability = v; else if (id == "step.ratchet") n.ratchet = v; else n.gate = v;
+        safe->proc.setStep (li, s, n); safe->say (who + " changed." + safe->explainLane (li));
+    });
+}
+
+void MobiusView::laneAction (const std::string& id)
+{
+    const int li = selLane; const String who (kRoles[li]);
+    if (id == "lane.prevSound" || id == "lane.nextSound") { proc.setSound (li, (proc.sound (li) + (id == "lane.nextSound" ? 1 : kSoundsPerLane - 1)) % kSoundsPerLane); proc.audition (li); }
+    else if (id == "lane.lock") { const bool a = proc.pattern().mobius.lanes[(size_t) li].anchor; proc.editParam ("anchor_" + MobiusProcessor::laneKey (li), a ? 0.f : 1.f, who + " anchor"); say (who + (a ? " flips again." : " is anchored: it never flips.")); }
+    else if (id == "lane.mute") proc.toggleMute (li);
+    else if (id == "lane.solo") proc.toggleSolo (li);
+    else if (id == "lane.clear") { proc.clearLane (li); say (who + " cleared. Undo brings it back."); }
+    else if (id == "lane.route") showTab (tOutput);
+    repaint();
+}
 
 void MobiusView::hot (juce::Rectangle<float> r, String tip, std::function<void (const juce::MouseEvent&)> click,
                       std::function<void (const juce::MouseEvent&)> dragFn, std::function<void (const juce::MouseEvent&)> dbl)
@@ -88,7 +225,7 @@ float MobiusView::chip (juce::Graphics& g, float x, float y, const String& label
     const String t = "[" + label + "]";
     g.setFont (MCol::font (12.f));
     const float w = juce::GlyphArrangement::getStringWidth (g.getCurrentFont(), t) + 2;
-    g.setColour (! enabled ? MCol::mute.withAlpha (0.4f) : on ? MCol::acc : MCol::mute);
+    g.setColour (! enabled ? MCol::mute.withAlpha (0.4f) : on ? MCol::acc : MCol::ink2);
     g.drawText (t, juce::Rectangle<float> (x, y, w, 18), juce::Justification::centredLeft, false);
     if (enabled) hot ({ x, y, w, 18 }, tip, [fn] (const juce::MouseEvent&) { fn(); });
     return x + w + 10;
@@ -106,18 +243,21 @@ MobiusView::View MobiusView::viewFor (int li, int64_t T) const
     {
         const auto pa = passAt (p, li, T, proc.cycles());
         const auto& seg = cyc.segs[(size_t) pa.seg];
+        v.morph = proc.displayMorph();
         v.kind = pa.kind; v.seg = pa.seg; v.barOff = pa.offset / g.len; v.nBars = (int) std::max<int64_t> (1, (seg.len + g.len / 2) / g.len);
     }
     else if (showB)
         for (size_t i = 0; i < cyc.segs.size(); ++i)
             if (cyc.segs[i].kind != Kind::P) { v.kind = cyc.segs[i].kind; v.seg = (int) i; v.nBars = (int) std::max<int64_t> (1, (cyc.segs[i].len + g.len / 2) / g.len); break; }
+    if (proc.displayMorph() > 0 && ! proc.isRunning()) { v.morph = proc.displayMorph(); if (v.seg < 0) v.seg = 0; }
+    if (v.morph > 0 && v.kind == Kind::P) v.kind = flipKind (p.mobius.cycle);    // "flip now" or the morph is bringing the flip in
+    if (proc.isRunning() && v.kind != Kind::P && (guardPart (li) & proc.floorResult().restored) != 0) { v = {}; v.guarded = true; return v; }
     if (v.kind != Kind::P)
     {   // does this bar of the pass differ from pass A at all?
         const auto A = baseHits (p, li);
-        const auto& seg = cyc.segs[(size_t) v.seg];
         const int64_t off = v.barOff * g.len;
         std::vector<Hit> B;
-        for (auto h : seg.hits) if (h.t >= off && h.t < off + g.len) { h.t -= off; B.push_back (h); }
+        for (auto h : passHits (proc.shown(), li, v.seg, v.morph)) if (h.t >= off && h.t < off + g.len) { h.t -= off; B.push_back (h); }
         v.changed = B.size() != A.size();
         for (size_t i = 0; ! v.changed && i < B.size(); ++i)
             v.changed = B[i].t != A[i].t || B[i].sound != li || B[i].velocity != A[i].velocity || B[i].accent != A[i].accent || B[i].gate != A[i].gate || B[i].layer;
@@ -127,37 +267,54 @@ MobiusView::View MobiusView::viewFor (int li, int64_t T) const
 
 void MobiusView::updateViews()
 {
-    const int64_t T = (int64_t) std::floor (proc.displayTick());
     const double now = juce::Time::getMillisecondCounterHiRes();
     for (int li = 0; li < kLanes; ++li)
     {
-        const View v = viewFor (li, T);
+        const View v = viewFor (li, proc.displayLaneTick (li));
         if (proc.isRunning() && v.kind != views[(size_t) li].kind && (v.changed || views[(size_t) li].changed)) flashAt[(size_t) li] = now;
         views[(size_t) li] = v;
     }
 }
 
-void MobiusView::timerCallback() { updateViews(); repaint(); }
+void MobiusView::timerCallback() { updateViews(); refreshShared(); repaint(); }
 
 // ---------------------------------------------------------------- paint
 void MobiusView::paint (juce::Graphics& g)
 {
     hots.clear();
+    const auto& p0 = proc.pattern();
     g.fillAll (MCol::bg);
     paintTop (g);
     paintGrid (g);
     // tabs
-    const float ty = 520;
+    const float ty = 552;
     float x = 34;
-    const char* names[] = { "M\xC3\xB6" "BIUS", "MACROS", "KIT" };
-    for (int i = 0; i < 3; ++i) x = chip (g, x, ty, utf8 (names[i]), tab == i, "Show the " + utf8 (names[i]).toLowerCase() + " controls", [this, i] { tab = i; repaint(); });
+    const char* names[] = { "M\xC3\xB6" "BIUS", "PERFORM", "MACROS", "KIT", "OUTPUT", "START HERE" };
+    for (int i = 0; i < tCount; ++i) x = chip (g, x, ty, utf8 (names[i]), tab == i, "Show the " + utf8 (names[i]).toLowerCase() + " controls", [this, i] { showTab (i); });
     g.setColour (MCol::faint); g.drawHorizontalLine ((int) ty + 24, 34.f, (float) W - 34);
     const juce::Rectangle<float> area (34, ty + 34, W - 68, H - ty - 44);
-    if (tab == 0) paintMobiusTab (g, area); else if (tab == 1) paintMacrosTab (g, area); else paintKitTab (g, area);
+    if (tab == tMobius) paintMobiusTab (g, area); else if (tab == tMacros) paintMacrosTab (g, area); else if (tab == tKit) paintKitTab (g, area); else if (tab == tOutput) paintOutputTab (g, area);
+    else if (tab == tPerform)
+    {
+        const bool on = proc.param ("floorGuard") > 0.5f;
+        chip (g, W - 150, 730, on ? "guard: on" : "guard: off", on, "When a flipped bar loses the beat, the floor guard plays its kick, backbeat or hats as written. Off, every flip plays as you set it.",
+              [this, on] { proc.setParam ("floorGuard", on ? 0.f : 1.f); });
+    }
+    else
+    {
+        g.setFont (MCol::font (12.f)); g.setColour (MCol::ink2);
+        g.drawText ("One preset for each thing the flip can do. Press play, wait for pass B, and watch the grid mark what changed.", area.withHeight (18), juce::Justification::centredLeft);
+        g.drawText (utf8 ("Then try: click L beside a lane to anchor it  \xC2\xB7  PERFORM > Flip now  \xC2\xB7  drag the MIDI into your DAW"), area.withY (area.getY() + 90).withHeight (18), juce::Justification::centredLeft);
+    }
+    // what the two button rows act on
+    g.setFont (MCol::font (12.f)); g.setColour (MCol::ink2);
+    const bool hasStep = p0.rows[(size_t) selLane].steps.count (selStep) > 0;
+    g.drawText (hasStep ? String (kRoles[selLane]) + " step " + String (selStep + 1) : String ("Click a hit"), juce::Rectangle<float> (34, 494, 124, 24), juce::Justification::centredLeft);
+    g.drawText (String (kRoles[selLane]) + " lane", juce::Rectangle<float> (34, 520, 124, 24), juce::Justification::centredLeft);
     if (hoverTip.isNotEmpty())
     {
         g.setFont (MCol::font (11.f)); g.setColour (MCol::mute);
-        g.drawText (hoverTip, juce::Rectangle<float> (34, H - 18, W - 68, 14), juce::Justification::centredLeft, true);
+        g.drawText (hoverTip, juce::Rectangle<float> (34, H - 17, W - 68, 14), juce::Justification::centredLeft, true);
     }
 }
 
@@ -221,11 +378,13 @@ void MobiusView::paintTop (juce::Graphics& g)
     else st << (proc.hostIsDriving() ? "" : "Press [ PLAY ] or play your DAW.   ");
     juce::StringArray onB;
     for (int i = 0; i < kLanes; ++i) if (views[(size_t) i].kind != Kind::P && views[(size_t) i].changed) onB.add (kRoles[i]);
+    if (const int sn = proc.playingSnapshot(); sn >= 0) st << "SNAPSHOT " << (sn + 1) << "   ";
+    if (proc.isRunning()) st << utf8 (selecta::guardNote (proc.floorResult()).c_str()) << (proc.floorResult().restored ? "   " : "");
     if (onB.size()) st << "ON B " << onB.joinIntoString (", ") << "   ";
+    if (msg.isNotEmpty()) st << msg << "   ";
     st << utf8 (describe (p).c_str());
-    if (msg.isNotEmpty()) st << "   " << msg;
     g.setColour (MCol::ink2); g.setFont (MCol::font (11.f));
-    g.drawText (st, juce::Rectangle<float> (34, 80, W - 68, 16), juce::Justification::centredLeft, true);
+    g.drawText (st, juce::Rectangle<float> (34, 80, W - 68 - 510, 16), juce::Justification::centredLeft, true);
 }
 
 int MobiusView::laneAt (float y) const
@@ -278,7 +437,7 @@ void MobiusView::paintGrid (juce::Graphics& g)
         lb ("\xE2\x80\xB9", false, "Previous sound for this lane", [this, li] { proc.setSound (li, (proc.sound (li) + 5) % 6); proc.audition (li); });
         lb ("\xE2\x80\xBA", false, "Next sound for this lane", [this, li] { proc.setSound (li, (proc.sound (li) + 1) % 6); proc.audition (li); });
         lb ("L", L.anchor, "Anchor: this lane never flips (L = lock against changes)", [this, li, anchor = L.anchor] {
-            proc.setParam ("anchor_" + MobiusProcessor::laneKey (li), anchor ? 0.f : 1.f); say (String (kRoles[li]) + (anchor ? " flips again." : " is anchored: it never flips.")); });
+            proc.editParam ("anchor_" + MobiusProcessor::laneKey (li), anchor ? 0.f : 1.f, String (kRoles[li]) + " anchor"); say (String (kRoles[li]) + (anchor ? " flips again." : " is anchored: it never flips.")); });
         lb ("M", proc.muted (li), "Mute this lane", [this, li] { proc.toggleMute (li); });
         lb ("S", proc.soloed (li), "Solo this lane", [this, li] { proc.toggleSolo (li); });
         // tracks
@@ -294,7 +453,7 @@ void MobiusView::paintGrid (juce::Graphics& g)
         int ref = 0;
         for (int i = 0; i < kLanes; ++i) if (! p.mobius.lanes[(size_t) i].anchor && ! p.rows[(size_t) i].steps.empty()) { ref = i; break; }
         const auto gm = laneGeom (p, ref);
-        const auto pa = passAt (p, ref, (int64_t) std::floor (proc.displayTick()), proc.cycles());
+        const auto pa = passAt (p, ref, proc.displayLaneTick (ref), proc.cycles());
         const float x = gridArea.getX() + (float) ((double) (pa.offset % gm.len) / (double) gm.len) * gridArea.getWidth();
         g.setColour (MCol::acc); g.drawVerticalLine ((int) x, gridArea.getY(), gridArea.getBottom());
     }
@@ -307,6 +466,8 @@ void MobiusView::paintGrid (juce::Graphics& g)
         const int li = laneAt (e.position.y);
         if (li < 0) return;
         const int s = stepAt (li, e.position.x);
+        proc.beginGesture();
+        select (li, s);
         auto& steps = proc.pattern().rows[(size_t) li].steps;
         if (e.mods.isPopupMenu())
         {
@@ -360,11 +521,10 @@ void MobiusView::paintLane (juce::Graphics& g, int li, juce::Rectangle<float> tr
     }
     else
     {
-        const auto& seg = proc.cycles()[(size_t) li].segs[(size_t) v.seg];
         const int64_t off = v.barOff * gm.len;
         std::map<int64_t, const Hit*> aAt; for (auto& h : A) aAt[h.t] = &h;
         std::set<int64_t> bAt;
-        for (auto hc : seg.hits)
+        for (auto hc : passHits (proc.shown(), li, v.seg, v.morph))
         {
             if (hc.t < off || hc.t >= off + gm.len) continue;
             hc.t -= off; bAt.insert (hc.t);
@@ -399,6 +559,7 @@ void MobiusView::paintLane (juce::Graphics& g, int li, juce::Rectangle<float> tr
             }
     }
     else if (L.anchor && ! A.empty()) lab = "anchored";
+    if (v.guarded) lab = "held by the floor guard";
     g.setFont (MCol::font (10.f)); g.setColour (MCol::mute);
     g.drawText (lab, juce::Rectangle<float> (150, gh.getY(), 140, gh.getHeight()), juce::Justification::centredLeft, true);
 }
@@ -413,18 +574,18 @@ void MobiusView::paintMobiusTab (juce::Graphics& g, juce::Rectangle<float> a)
     const char* tips[] = { "The loop repeats as written: M\xC3\xB6" "bius off", "Pass A as written, pass B flipped: the M\xC3\xB6" "bius loop", "Pass A as written, pass B backwards (like Bach's Crab Canon)",
                            "Pass A as written, pass B flipped and backwards", "Four passes: as written, backwards, flipped, then flipped and backwards", "Every pass plays the phrase and its flip together" };
     float x = a.getX() + 110;
-    for (int i = 0; i < 6; ++i) x = chip (g, x, y, utf8 (cycleName ((Cycle) i)), ch ("cycle") == i, utf8 (tips[i]), [this, i] { proc.setParam ("cycle", (float) i); });
+    for (int i = 0; i < 6; ++i) x = chip (g, x, y, utf8 (cycleName ((Cycle) i)), ch ("cycle") == i, utf8 (tips[i]), [this, i] { proc.editParam ("cycle", (float) i, "cycle"); });
     y += 24;
     g.setFont (MCol::font (11.f)); g.setColour (MCol::mute);
     g.drawText ("TWIST EVERY", juce::Rectangle<float> (a.getX(), y, 100, 18), juce::Justification::centredLeft);
     const char* ev[] = { "1 pass", "2 passes", "4 passes", "last of 4", "last of 8" };
     x = a.getX() + 110;
-    for (int i = 0; i < 5; ++i) x = chip (g, x, y, ev[i], ch ("every") == i, i < 3 ? "Each pass of the cycle plays this many times" : "The flip plays only on the last pass, like a turnaround bar (A A A B)", [this, i] { proc.setParam ("every", (float) i); });
+    for (int i = 0; i < 5; ++i) x = chip (g, x, y, ev[i], ch ("every") == i, i < 3 ? "Each pass of the cycle plays this many times" : "The flip plays only on the last pass, like a turnaround bar (A A A B)", [this, i] { proc.editParam ("every", (float) i, "twist every"); });
     g.setFont (MCol::font (11.f)); g.setColour (MCol::mute);
     g.drawText ("LANE PAIRS", juce::Rectangle<float> (x + 30, y, 90, 18), juce::Justification::centredLeft);
     x += 120;
-    x = chip (g, x, y, utf8 ("kick\xE2\x86\x94hat"), ch ("laneTable") == 0, utf8 ("Lane flip pairs: Kick\xE2\x86\x94Hat, Snare\xE2\x86\x94Rim, Tom/Bell\xE2\x86\x94Shaker"), [this] { proc.setParam ("laneTable", 0); });
-    chip (g, x, y, utf8 ("kick\xE2\x86\x94tom"), ch ("laneTable") == 1, utf8 ("Lane flip pairs: Kick\xE2\x86\x94Tom/Bell, Snare\xE2\x86\x94Rim, Hat\xE2\x86\x94Shaker"), [this] { proc.setParam ("laneTable", 1); });
+    x = chip (g, x, y, utf8 ("kick\xE2\x86\x94hat"), ch ("laneTable") == 0, utf8 ("Lane flip pairs: Kick\xE2\x86\x94Hat, Snare\xE2\x86\x94Rim, Tom/Bell\xE2\x86\x94Shaker"), [this] { proc.editParam ("laneTable", 0, "lane pairs"); });
+    chip (g, x, y, utf8 ("kick\xE2\x86\x94tom"), ch ("laneTable") == 1, utf8 ("Lane flip pairs: Kick\xE2\x86\x94Tom/Bell, Snare\xE2\x86\x94Rim, Hat\xE2\x86\x94Shaker"), [this] { proc.editParam ("laneTable", 1, "lane pairs"); });
     y += 28;
     // the lane table
     const float cw[] = { 110, 74, 90, 110, 70, 86, 70, 80 };
@@ -444,17 +605,17 @@ void MobiusView::paintMobiusTab (juce::Graphics& g, juce::Rectangle<float> a)
         g.setColour (MCol::ink2); g.setFont (MCol::font (12.f)); g.drawText (kRoles[li], juce::Rectangle<float> (x + 12, y, 100, 17), juce::Justification::centredLeft);
         x += cw[0];
         const bool en = ! L.anchor;
-        chip (g, x, y, L.anchor ? "on" : "off", L.anchor, "An anchored lane never flips and keeps its lane partner in place", [this, k, a = L.anchor] { proc.setParam ("anchor_" + k, a ? 0.f : 1.f); }); x += cw[1];
+        chip (g, x, y, L.anchor ? "on" : "off", L.anchor, "An anchored lane never flips and keeps its lane partner in place", [this, k, a = L.anchor] { proc.editParam ("anchor_" + k, a ? 0.f : 1.f, k + " anchor"); }); x += cw[1];
         const int vi = ch ("vel_" + k);
         chip (g, x, y, velN[vi], vi != 3, "Velocity flip: range = loud becomes soft within the lane, axis = mirror about VEL AXIS, rank = mirror the lane's own levels. Click to change.",
-              [this, k, vi] { proc.setParam ("vel_" + k, (float) ((vi + 1) % 4)); }, en); x += cw[2];
+              [this, k, vi] { proc.editParam ("vel_" + k, (float) ((vi + 1) % 4), k + " velocity flip"); }, en); x += cw[2];
         const int partner = (ch ("laneTable") == 1 ? std::array<int, 7> { 4, 3, 5, 1, 0, 2, 6 } : std::array<int, 7> { 2, 3, 0, 1, 5, 4, 6 })[(size_t) li];
-        chip (g, x, y, L.lane ? utf8 ("\xE2\x86\x92 ") + String (kRoles[partner]).toLowerCase() : String ("off"), L.lane, "Pass B plays this lane on its partner's sound", [this, k, on = L.lane] { proc.setParam ("lane_" + k, on ? 0.f : 1.f); }, en); x += cw[3];
+        chip (g, x, y, L.lane ? utf8 ("\xE2\x86\x92 ") + String (kRoles[partner]).toLowerCase() : String ("off"), L.lane, "Pass B plays this lane on its partner's sound", [this, k, on = L.lane] { proc.editParam ("lane_" + k, on ? 0.f : 1.f, k + " lane flip"); }, en); x += cw[3];
         chip (g, x, y, L.rests ? "on" : "off", L.rests, "Pass B plays in this lane's gaps instead of its hits, never more hits than written", [this, li, on = L.rests] { proc.setLaneFlag (li, "rests", ! on); }, en); x += cw[4];
         chip (g, x, y, L.back ? "on @" + String (L.backAt + 1) : String ("off"), L.back, "Backwards in cycles that include back. Click: on/off. Shift-click: move the mirror step (on step 15, son clave 3-2 becomes 2-3).",
               [this, li, k, on = L.back, at = L.backAt] {
                   if (juce::ModifierKeys::currentModifiers.isShiftDown() && on) proc.setLaneBackAt (li, (at + 1) % laneGeom (proc.pattern(), li).n);
-                  else proc.setParam ("back_" + k, on ? 0.f : 1.f); }, en); x += cw[5];
+                  else proc.editParam ("back_" + k, on ? 0.f : 1.f, k + " back"); }, en); x += cw[5];
         chip (g, x, y, L.rings ? "on" : "off", L.rings, "Long notes become short and short become long", [this, li, on = L.rings] { proc.setLaneFlag (li, "rings", ! on); }, en); x += cw[6];
         chip (g, x, y, L.gaps ? gapN[(int) L.gapLen] : "off", L.gaps, "Gaps mirrored on the note-value ladder. bars: pass B padded to whole bars; run: its own length; fit: squeezed into the loop. Click to change.",
               [this, li, on = L.gaps, gl = (int) L.gapLen] {
@@ -487,10 +648,78 @@ void MobiusView::paintMacrosTab (juce::Graphics& g, juce::Rectangle<float> a)
         g.setColour (MCol::acc); g.fillRoundedRectangle (bar.withWidth (w * prm->getValue()), 3);
         const String id = ms[i].id; const float def = ms[i].def;
         auto start = std::make_shared<float> (0.f);
+        const String nm = String (ms[i].name).toLowerCase();
         hot ({ x, y, w, 40 }, String (ms[i].tip) + " Drag left or right; double-click to reset.",
-             [this, prm, start] (const juce::MouseEvent&) { *start = prm->getValue(); prm->beginChangeGesture(); gestureParam = prm; },
-             [prm, start, w] (const juce::MouseEvent& e) { prm->setValueNotifyingHost (juce::jlimit (0.f, 1.f, *start + e.getDistanceFromDragStartX() / w * (e.mods.isShiftDown() ? 0.25f : 1.f))); },
-             [this, id, def] (const juce::MouseEvent&) { proc.setParam (id, def); });
+             [this, prm, start] (const juce::MouseEvent&) { proc.beginGesture(); *start = prm->getValue(); },
+             [this, prm, start, w, id, nm] (const juce::MouseEvent& e) { proc.editParam (id, prm->convertFrom0to1 (juce::jlimit (0.f, 1.f, *start + e.getDistanceFromDragStartX() / w * (e.mods.isShiftDown() ? 0.25f : 1.f))), nm); },
+             [this, id, def, nm] (const juce::MouseEvent&) { proc.editParam (id, def, nm); });
+        const bool armed = proc.learn->learning() == id;
+        chip (g, x, y + 46, armed ? "move a knob..." : "MIDI learn", armed, "Click, then move a knob on your controller. Click again to cancel.",
+              [this, id, armed] { if (armed) proc.learn->cancel(); else proc.learn->learn (id, selecta::MidiLearn::Mode::Knob); });
+    }
+}
+
+void MobiusView::number (juce::Graphics& g, juce::Rectangle<float> r, const String& text, const String& tip, double value, double lo, double hi, double per, std::function<void (double)> set, double reset)
+{
+    g.setFont (MCol::font (12.f)); g.setColour (MCol::ink);
+    g.drawText (text, r, juce::Justification::centredLeft);
+    hot (r, tip + " Drag up or down (Shift for fine), double-click to reset.", [] (const juce::MouseEvent&) {},
+         [value, lo, hi, per, set] (const juce::MouseEvent& e) { set (juce::jlimit (lo, hi, value - e.getDistanceFromDragStartY() * per * (e.mods.isShiftDown() ? 0.2 : 1.0))); },
+         [set, reset] (const juce::MouseEvent&) { set (reset); });
+}
+void MobiusView::paramNumber (juce::Graphics& g, juce::Rectangle<float> r, const String& id, const String& text, const String& tip, double per)
+{
+    auto* prm = proc.apvts.getParameter (id); const auto& range = prm->getNormalisableRange();
+    number (g, r, text, tip, proc.param (id), range.start, range.end, per, [this, id] (double v) { proc.setParam (id, (float) v); }, prm->convertFrom0to1 (prm->getDefaultValue()));
+}
+
+void MobiusView::paintOutputTab (juce::Graphics& g, juce::Rectangle<float> a)
+{
+    using namespace selecta;
+    const auto& r = proc.routing(); float x = a.getX(), y = a.getY();
+    const auto label = [&] (const char* t, float w) { g.setFont (MCol::font (11.f)); g.setColour (MCol::mute); g.drawText (t, juce::Rectangle<float> (x, y, w, 18), juce::Justification::centredLeft); x += w; };
+    const auto put = [this] (auto change) { auto n = proc.routing(); change (n); proc.setRouting (n); repaint(); };
+    label ("PLAY", 44);
+    x = chip (g, x, y, "Mobius notes", false, "The notes Mobius has always sent, on channel 10.", [this, put] { put ([] (auto& n) { n.routes = MobiusProcessor::defaultRouting().routes; }); say ("Sending Mobius's own notes on channel 10."); });
+    for (int d = 0; d < (int) Device::Count; ++d)
+        x = chip (g, x, y, deviceName ((Device) d), false, deviceSetup ((Device) d), [this, put, d] { put ([d] (auto& n) { applyDevice ((Device) d, kSelectaRoles, n.routes); }); say (deviceSetup ((Device) d)); });
+    const bool midi = proc.param ("midiOut") > 0.5f, in = proc.param ("internal") > 0.5f;
+    x += 14;
+    x = chip (g, x, y, "MIDI out", midi, "Send every hit as a MIDI note.", [this, midi] { proc.setParam ("midiOut", midi ? 0.f : 1.f); });
+    x = chip (g, x, y, "Mobius's sounds", in, "Off: Mobius only sends MIDI, for driving another drum kit.", [this, in] { proc.setParam ("internal", in ? 0.f : 1.f); });
+    y += 22; x = a.getX();
+    label ("OUTPUTS", 70);
+    x = chip (g, x, y, "All on Main", false, "Every lane on the main output.", [put] { put ([] (auto& n) { n.outs.allToMain(); }); });
+    x = chip (g, x, y, "One each", false, "Kick stays on Main; every other lane gets its own output. Turn the outputs on in your DAW first.", [put] { put ([] (auto& n) { n.outs.oneEach (kLanes); }); });
+    x += 14;
+    const bool dk = r.outs.duckOutput > 0;
+    x = chip (g, x, y, dk ? "Kick key on out 8" : "Kick key: off", dk, "Out 8 carries a short burst on every kick, even a muted one: feed it to a compressor's sidechain.", [put, dk] { put ([dk] (auto& n) { n.outs.duckOutput = dk ? 0 : 7; }); });
+    if (dk) chip (g, x, y, r.duck == DuckSettings::Signal::Key ? "burst" : "envelope", true, "burst: for any compressor's sidechain. envelope: a 0-1 control signal, for DAWs that modulate from audio.",
+                  [put] { put ([] (auto& n) { n.duck = n.duck == DuckSettings::Signal::Key ? DuckSettings::Signal::Envelope : DuckSettings::Signal::Key; }); });
+    y += 22;
+    const float cw[] = { 110, 90, 90, 100, 120, 110, 90, 90, 110 };
+    const char* hd[] = { "LANE", "NOTE", "CHANNEL", "SENDS MIDI", "OUTPUT", "LEVEL", "TUNE", "PAN", "MUTE" };
+    x = a.getX(); g.setFont (MCol::font (10.f)); g.setColour (MCol::mute);
+    for (int c = 0; c < 9; ++c) { g.drawText (hd[c], juce::Rectangle<float> (x, y, cw[c], 14), juce::Justification::centredLeft); x += cw[c]; }
+    y += 15;
+    for (int li = 0; li < kLanes; ++li, y += 19)
+    {
+        const auto& t = r.routes[(size_t) li]; x = a.getX(); int c = 0;
+        const auto cell = [&] { const juce::Rectangle<float> q (x, y, cw[c] - 8, 18); x += cw[c++]; return q; };
+        g.setColour (MCol::lane (li)); g.fillRect (juce::Rectangle<float> (x, y + 6, 6, 6));
+        g.setColour (MCol::ink2); g.setFont (MCol::font (12.f)); g.drawText (kRoles[li], cell().withTrimmedLeft (12), juce::Justification::centredLeft);
+        number (g, cell(), String (t.note) + " " + juce::MidiMessage::getMidiNoteName (t.note, true, true, 3), "The note this sound sends.", t.note, 0, 127, 0.25, [put, li] (double v) { put ([=] (auto& n) { n.routes[(size_t) li].note = (int) std::lround (v); }); }, MobiusProcessor::midiNoteFor (li));
+        number (g, cell(), String (t.channel), "MIDI channel.", t.channel, 1, 16, 0.1, [put, li] (double v) { put ([=] (auto& n) { n.routes[(size_t) li].channel = (int) std::lround (v); }); }, 10);
+        { const auto q = cell(); chip (g, q.getX(), y, t.send ? "yes" : "no", t.send, "Send this sound's hits as MIDI.", [put, li] { put ([=] (auto& n) { n.routes[(size_t) li].send = ! n.routes[(size_t) li].send; }); }); }
+        { const auto q = cell(); const int o = r.outs.out[(size_t) li]; chip (g, q.getX(), y, o == 0 ? String ("Main") : "Out " + String (o + 1), o > 0, "Which plugin output this sound plays on. An output your DAW has off plays on Main.", [put, li, o] { put ([=] (auto& n) { n.outs.out[(size_t) li] = (uint8_t) ((o + 1) % kOutputs); }); }); }
+        const String lv = MobiusProcessor::mixKey (li, "level"), tu = MobiusProcessor::mixKey (li, "tune"), pn = MobiusProcessor::mixKey (li, "pan"), mu = MobiusProcessor::mixKey (li, "mute");
+        const float db = juce::Decibels::gainToDecibels (proc.param (lv) / 0.8f, -60.f), pan = proc.param (pn);
+        paramNumber (g, cell(), lv, db <= -60.f ? String ("silent") : String (db, 1) + " dB", "Level. 0 dB is the kit as built.", 0.006);
+        paramNumber (g, cell(), tu, String (proc.param (tu), 1) + " st", "Tune, in semitones.", 0.1);
+        paramNumber (g, cell(), pn, std::abs (pan) < 0.01f ? String ("centre") : String ((int) std::lround (std::abs (pan) * 100)) + (pan < 0 ? " L" : " R"), "Pan.", 0.01);
+        const auto q = cell(); const bool armed = proc.learn->learning() == mu;
+        chip (g, q.getX(), y, armed ? "press a pad..." : "MIDI learn", armed, "Click, then press a pad on your controller: it mutes and unmutes this lane.",
+              [this, mu, armed] { if (armed) proc.learn->cancel(); else proc.learn->learn (mu, selecta::MidiLearn::Mode::Toggle); });
     }
 }
 
@@ -513,6 +742,17 @@ void MobiusView::paintKitTab (juce::Graphics& g, juce::Rectangle<float> a)
                       [this, li, v] { proc.setSound (li, v); proc.audition (li); });
         }
     }
+    // Club Pass, from the shared library
+    const auto& c = proc.club(); const float x0 = a.getX() + 560; float y = a.getY() + 22;
+    chip (g, x0, y, c.on ? "Club Pass: on" : "Club Pass: off", c.on, "Punch, balance and an optional sub over the whole kit. Off is the kit as built.", [this, c] { auto n = c; n.on = ! n.on; proc.setClub (n); say (n.on ? "Working the kit over: a second or two." : "Back to the kit as built."); });
+    if (proc.kitIsBuilding()) { g.setFont (MCol::font (11.f)); g.setColour (MCol::mute); g.drawText ("working...", juce::Rectangle<float> (x0 + 150, y, 100, 18), juce::Justification::centredLeft); }
+    if (! c.on) return;
+    y += 28;
+    number (g, { x0, y, 200, 18 }, "Punch  " + String ((int) std::lround (c.punch * 100)) + "%", "How hard the start of each sound hits.", c.punch, 0, 1, 0.005, [this] (double v) { auto n = proc.club(); n.punch = (float) v; proc.setClub (n); }, 0.5);
+    y += 22;
+    number (g, { x0, y, 200, 18 }, "Kick sub  " + String ((int) std::lround (c.sub * 100)) + "%", "A sine under the kick.", c.sub, 0, 1, 0.005, [this] (double v) { auto n = proc.club(); n.sub = (float) v; proc.setClub (n); }, 0);
+    y += 22;
+    number (g, { x0, y, 260, 18 }, "Tune to  " + (c.key < 0 ? String ("off") : String (selecta::keyName (c.key))), "Tunes the kick and other pitched drums to your track's key.", c.key, -1, 23, 0.1, [this] (double v) { auto n = proc.club(); n.key = (int) std::lround (v); proc.setClub (n); }, -1);
 }
 
 juce::String MobiusView::explainLane (int li) const
@@ -538,7 +778,8 @@ juce::String MobiusView::explainLane (int li) const
 // ---------------------------------------------------------------- mouse
 void MobiusView::mouseDown (const juce::MouseEvent& e)
 {
-    active = hotAt (e.position);
+    const auto* h = hotAt (e.position);
+    active = h ? std::optional<Hot> (*h) : std::nullopt;
     if (active && active->click) active->click (e);
     repaint();
 }
@@ -553,12 +794,11 @@ void MobiusView::mouseUp (const juce::MouseEvent& e)
         else if (msg.isNotEmpty()) say (msg + explainLane (li));
         drag = {};
     }
-    // end any open macro gesture
-    if (gestureParam != nullptr) { gestureParam->endChangeGesture(); gestureParam = nullptr; }
-    active = nullptr;
+    proc.endGesture();
+    active.reset();
     juce::ignoreUnused (e);
 }
-void MobiusView::mouseDoubleClick (const juce::MouseEvent& e) { if (auto* h = hotAt (e.position); h && h->dbl) h->dbl (e); repaint(); }
+void MobiusView::mouseDoubleClick (const juce::MouseEvent& e) { if (auto* h = hotAt (e.position); h && h->dbl) { const auto f = h->dbl; f (e); } repaint(); }
 void MobiusView::mouseMove (const juce::MouseEvent& e)
 {
     const auto* h = hotAt (e.position);

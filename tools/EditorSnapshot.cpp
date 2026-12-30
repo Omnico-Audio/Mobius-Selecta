@@ -27,7 +27,7 @@ int main (int argc, char** argv)
     std::unique_ptr<juce::AudioProcessorEditor> ed (p.createEditor());
     ed->setSize (MobiusView::W, MobiusView::H);
     juce::MessageManager::getInstance()->runDispatchLoopUntil (100);
-    if (argc > 4) if (auto* v = dynamic_cast<MobiusView*> (ed->getChildComponent (0))) juce::ignoreUnused (v);
+    if (argc > 4) if (auto* v = dynamic_cast<MobiusView*> (ed->getChildComponent (0))) { v->showTab (juce::String (argv[4]).getIntValue()); juce::MessageManager::getInstance()->runDispatchLoopUntil (100); }
     auto img = ed->createComponentSnapshot (ed->getLocalBounds(), true, 1.0f);
     juce::File out (juce::File::getCurrentWorkingDirectory().getChildFile (argv[1]));
     out.deleteFile();

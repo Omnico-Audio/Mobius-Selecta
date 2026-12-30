@@ -109,6 +109,12 @@ std::vector<Event> render (const Pattern& p, int64_t t0, int64_t t1, const Cycle
     Returns how many were written (extra events past `cap` are dropped). */
 int renderInto (const Pattern& p, int64_t t0, int64_t t1, const Cycles& cycles, Event* out, int cap);
 
+/** One lane of renderInto, unsorted, for callers that place each lane themselves (Phrase Lock). */
+int renderLaneInto (const Pattern& p, int lane, int64_t t0, int64_t t1, const LaneCycle& cycle, Event* out, int cap);
+void sortEvents (Event* events, int count);
+/** The velocity an event sends: rounded, 1..127, with each repeat (k) 8% softer. */
+int eventVelocity (double velocity, int k);
+
 struct PassInfo { Kind kind = Kind::P; int64_t pass = 0, offset = 0; int seg = 0; };
 PassInfo passAt (const Pattern& p, int li, int64_t T, const Cycles& cycles);
 

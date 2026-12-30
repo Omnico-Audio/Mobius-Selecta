@@ -6,7 +6,7 @@ A drum sequencer whose loop comes back changed. On pass A you hear what you wrot
 
 ## Status
 
-**Phase 1 plugin (0.3.1), first build.** VST3 and CLAP for Windows, macOS and Linux, plus a standalone app, built with JUCE. It plays the 56 presets on a built-in kit, follows your DAW's tempo and transport, sends the pattern out as MIDI on channel 10, and has the sketch's grid, pass-B view and Möbius lane table. Loading your own recordings comes later.
+**Phase 1 plugin (0.4).** VST3 and CLAP for Windows, macOS and Linux, AU for macOS, plus a standalone app, built with JUCE. It plays the 56 presets on a built-in kit, follows your DAW's tempo and transport, sends the pattern out as MIDI, and has the sketch's grid, pass-B view and Möbius lane table. Loading your own recordings comes later.
 
 Downloads: every push to `main` builds all three platforms and replaces the **preview** release on the [Releases page](https://github.com/Omnico-Audio/Mobius-Selecta/releases). `docs/INSTALL.md` (also in each zip) says where the files go.
 
@@ -42,6 +42,17 @@ ctest --test-dir build                      # C++ engine against the sketch's go
 ```
 
 Use `-DMS_JUCE_DIR=… -DMS_CLAP_DIR=…` to build against local checkouts, and `-DMS_BUILD_PLUGIN=OFF` to build only the engine and its test. `prototype/index.html` is generated: edit `index.src.html`, `engine.js`, `presets.js`, `app.js` and the genre library in `prototype/library/*.json`, then rebuild.
+
+### Shared modules, and what they must not change
+
+`libs/selecta-core` is an unmodified copy of selecta-core 0.1.0, the library all Selecta plugins share. Don't edit it here. `Source/engine/Performance.*` connects it to the Mobius engine, and `tests/PerformanceTests.cpp` holds the line on every preset:
+
+- With the morph at 0, Phrase Lock off and the guard off, the events are exactly the Mobius engine's.
+- Side B of the shared morph is the flip. An anchored lane plays the same whatever the morph does.
+- The grid draws what plays, morph included.
+- The guard only puts written hits back; it never invents one.
+
+`tests/PluginTests.cpp` drives the whole plugin the way a DAW does.
 
 ### Engine rules (shared with the Selecta family)
 

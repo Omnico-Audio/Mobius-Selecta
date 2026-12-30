@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.4.0
+
+The shared Selecta modules (selecta-core 0.1.0, in `libs/selecta-core`) are in. They sit around the Mobius engine, not inside it, and every one starts neutral: all 56 presets render the same audio as 0.3, sample for sample, until you switch something on. It installs as **Mobius Selecta 0.4**, next to 0.3.
+
+**New, in Mobius's own terms**
+
+- **Flip now.** Hold it and every lane that isn't anchored plays its flip straight away; let go and the loop returns on the next bar. "Keep it flipped" holds it.
+- **Morph into the flip.** The shared A-to-B morph runs from the loop as written to its flip, hit by hit, quiet hits first. Anchored lanes never move. The grid draws what the morph is playing, with the same marks as pass B.
+- **Snapshots.** Eight, each holding a pattern with its flips, sounds and mutes. They change on the next beat, bar or phrase, and a DAW can automate them.
+- **Drag MIDI out,** with the flips written out: one phrase as it plays now, or the last 8 bars you heard.
+- **Undo and redo** for every edit to the grid, flips, sounds, seed, presets and snapshots.
+- **Eight outputs,** with level, pan, tune and mute per sound, and a kick key output for sidechains that works with the kick muted.
+- **MIDI out** has a note, channel and on/off per sound, with profiles for General MIDI, TR-8S and Digitakt. The notes Mobius has always sent are the default. MIDI learn for the macros, morph, flip now and lane mutes.
+- **Phrase Lock:** 8, 16 or 32 bars, after which every cycle starts again from pass A. Off by default.
+- **Floor meter and guard.** The meter reads every bar. The guard, off by default, plays a flipped bar's kick, backbeat or hats as written when the beat gets lost.
+- **Club Pass** over the built-in kit: punch, kick sub, tuning to a key. Off by default.
+- **START HERE:** one preset for each thing a flip can do. Buttons for everything that was only on right-click, plus note length per step, which RINGS needed. Labels are easier to read.
+- **AU build** for Logic and GarageBand on the Mac.
+
+**Fixed**
+
+- MIDI out follows the sound you hear. In 0.3 a kick that flipped onto the hat still went out as a kick, so "sounds swap" presets didn't flip over MIDI.
+- Dragging a macro or the tempo moves from where it was. In 0.3 the value could jump, because the window redrew under the mouse.
+- A project saved at the moment automation moves a flip setting no longer stores the old value beside the new one.
+
+**Not used from the library:** mute groups (Mobius has one sound per role, so a group would be a mute), the built-in morph recorder (DAWs record the morph as automation) and the "Pattern" control (presets and snapshots cover it).
+
 ## 0.3.1
 
 - Licence: © Omnico Audio, all rights reserved, the same as the other Selecta plugins. JUCE is used under its commercial licence (Starter tier) instead of the AGPLv3. Copies of 0.1 to 0.3 keep the AGPL they were marked with; from 0.3.1 it no longer applies. No change to the plugin itself, which still installs as Mobius Selecta 0.3.
