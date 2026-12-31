@@ -21,7 +21,8 @@ struct Head : juce::AudioPlayHead
 struct Note { double tick; int note, vel; };
 struct Rig
 {
-    MobiusProcessor p; Head head; juce::AudioBuffer<float> buf; int block; std::vector<Note> notes; std::multiset<int> held; int stuck = 0, midiEvents = 0; std::vector<float> peak;
+    std::unique_ptr<MobiusProcessor> owned = std::make_unique<MobiusProcessor>(); MobiusProcessor& p = *owned; // on the heap: Windows gives a program 1 MB of stack
+    Head head; juce::AudioBuffer<float> buf; int block; std::vector<Note> notes; std::multiset<int> held; int stuck = 0, midiEvents = 0; std::vector<float> peak;
     explicit Rig (int b = 512, bool outs = false) : block (b)
     {
         if (outs) { auto l = p.getBusesLayout(); for (auto& o : l.outputBuses) o = juce::AudioChannelSet::stereo(); ok (p.setBusesLayout (l), "eight stereo outputs are accepted"); }
