@@ -14,7 +14,7 @@ permissions:
   contents: write # lets builds of main publish the preview release
 
 env:
-  ZIP_NAME: MobiusSelecta
+  ZIP_NAME: Mobius-Selecta
 
 jobs:
   windows:
@@ -54,8 +54,8 @@ jobs:
       - name: Zip
         shell: pwsh
         run: Compress-Archive -Path "dist/Mobius Selecta $env:MS_VERSION" -DestinationPath "dist/$env:ZIP_NAME-$env:MS_VERSION-Windows-x64.zip"
-      - uses: actions/upload-artifact@v4
-        with: { name: windows-zip, path: 'dist/*.zip' }
+      - uses: actions/upload-artifact@v7 # uploaded as it is, so the download carries the plugin's name
+        with: { path: 'dist/*.zip', archive: false }
 
   macos:
     name: macOS (Apple Silicon and Intel)
@@ -109,8 +109,8 @@ jobs:
         with: { name: pluginval-log-macos, path: pluginval-log, if-no-files-found: ignore }
       - name: Zip
         run: cd dist && ditto -c -k --keepParent "Mobius Selecta $MS_VERSION" "$ZIP_NAME-$MS_VERSION-macOS.zip"
-      - uses: actions/upload-artifact@v4
-        with: { name: macos-zip, path: 'dist/*.zip' }
+      - uses: actions/upload-artifact@v7 # uploaded as it is, so the download carries the plugin's name
+        with: { path: 'dist/*.zip', archive: false }
 
   linux:
     name: Linux (x64)
@@ -165,8 +165,8 @@ jobs:
         with: { name: pluginval-log-linux, path: pluginval-log, if-no-files-found: ignore }
       - name: Zip
         run: cd dist && zip -qry "$ZIP_NAME-$MS_VERSION-Linux-x64.zip" "Mobius Selecta $MS_VERSION"
-      - uses: actions/upload-artifact@v4
-        with: { name: linux-zip, path: 'dist/*.zip' }
+      - uses: actions/upload-artifact@v7 # uploaded as it is, so the download carries the plugin's name
+        with: { path: 'dist/*.zip', archive: false }
 
   release:
     name: Publish
@@ -181,8 +181,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v4
-        with: { pattern: '*-zip', path: dist, merge-multiple: true }
+      - uses: actions/download-artifact@v8
+        with: { pattern: 'Mobius-Selecta-*', path: dist, merge-multiple: true, skip-decompress: true }
       # (download-artifact skips the Mac zip when that build didn't run)
       - name: Publish
         env:
@@ -190,7 +190,7 @@ jobs:
           MS_VERSION: ${{ needs.linux.outputs.version }}
           MAC_RESULT: ${{ needs.macos.result }}
         run: |
-          zips=$(ls dist/*.zip)
+          zips=$(find dist -name "*.zip")
           notes="Install.md in each zip says where the files go. Windows: copy the .vst3 folder to C:\\Program Files\\Common Files\\VST3 and the .clap file to C:\\Program Files\\Common Files\\CLAP, then rescan in your DAW."
           if [ "$GITHUB_REF" = "refs/heads/main" ]; then
             tag="v$MS_VERSION-preview"
